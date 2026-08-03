@@ -1,0 +1,60 @@
+[
+  {
+    "title": "AEGIS Mission Control",
+    "type": "AI Hardware",
+    "description": "AEGIS Mission Control is a comprehensive, full-stack campus safety and infrastructure monitoring platform.",
+    "tags": ["Flutter", "IoT", "React JS", "ESP32", "Ollama", "MongoDB", "Firebase", "Node JS", "OpenCV"],
+    "backgroundColor": "green",
+    "style": "desktop-mobile",
+    "image": "/src/assets/projects/AEGIS.png",
+    "mobileImage": "/src/assets/projects/AEGIS_mobile.png",
+    "githubUrl": "#",
+    "demoUrl": "#"
+  },
+  {
+    "title": "CropIntel",
+    "type": "AI Hardware",
+    "description": "A multilingual voice assistant for smart farming, featuring real-time crop monitoring and image-based health analysis.",
+    "tags": ["Python", "Local LLMs", "Hardware", "Flutter", "ESP32", "Ollama", "Firebase","MongoDB","FastAPI"],
+    "backgroundColor": "blue",
+    "style": "desktop-only",
+    "image": "/src/assets/projects/CropIntel.png",
+    "mobileImage": "",
+    "githubUrl": "#",
+    "demoUrl": "#"
+  },
+  {
+    "title": "AI-Based Child Safety System",
+    "type": "Safety System",
+    "description": "An intelligent System for secure and automated child check-in and check-out in schools / daycare centers.",
+    "tags": ["AI","Google Cloud", "OpenCV", "Arduino UNO", "Python", "Hardware"],
+    "backgroundColor": "violet",
+    "style": "desktop-only",
+    "image": "/src/assets/projects/Child_safety.png",
+    "mobileImage": "",
+    "githubUrl": "#",
+    "demoUrl": "#"
+  },
+  {
+    "title": "MoneyMirror AI",
+    "type": "Fintech",
+    "description": "Upload Your Transactions → Understand Your Future in Under 60 Seconds",
+    "tags": ["React", "TypeScript", "Python","FastAPI","MongoDB","AI","Gemini","Grok"],
+    "backgroundColor": "red",
+    "style": "desktop-only",
+    "image": "src/assets/projects/moneymirror.png",
+    "githubUrl": "#",
+    "demoUrl": "#"
+  },
+  {
+    "title": "Aetherium",
+    "type": "Fintech",
+    "description": "Upload Your Transactions → Understand Your Future in Under 60 Seconds",
+    "tags": ["React", "TypeScript", "Python","FastAPI","MongoDB","AI"],
+    "backgroundColor": "red",
+    "style": "desktop-only",
+    "image": "src/assets/projects/Aetherium.png",
+    "githubUrl": "#",
+    "demoUrl": "#"
+  }
+]
