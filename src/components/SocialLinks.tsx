@@ -1,4 +1,5 @@
-import { Github, Linkedin, Youtube, Twitter, Instagram, Globe, ExternalLink } from "lucide-react";
+import { Github, Linkedin, Youtube, Twitter, Instagram, Globe, Mail } from "lucide-react";
+import { SiDiscord } from "react-icons/si";
 import socials from "../data/socials.json";
 
 export interface SocialLinkData {
@@ -7,6 +8,7 @@ export interface SocialLinkData {
   username?: string;
   url: string;
   icon: string;
+  type: "social" | "contact";
   enabled: boolean;
   order: number;
 }
@@ -14,6 +16,8 @@ export interface SocialLinkData {
 const iconMap: Record<string, any> = {
   github: Github,
   linkedin: Linkedin,
+  discord: SiDiscord,
+  mail: Mail,
   youtube: Youtube,
   twitter: Twitter,
   instagram: Instagram,
@@ -26,8 +30,11 @@ export function getSocials(): SocialLinkData[] {
     .sort((a, b) => a.order - b.order);
 }
 
-export function SocialLinks({ variant = "icon-only" }: { variant?: "icon-only" | "contact-card" | "hero" }) {
-  const links = getSocials();
+export function SocialLinks({ variant = "icon-only", type }: { variant?: "icon-only" | "contact-card" | "hero", type?: "social" | "contact" }) {
+  let links = getSocials();
+  if (type) {
+    links = links.filter((link) => link.type === type);
+  }
 
   if (variant === "hero") {
     return (

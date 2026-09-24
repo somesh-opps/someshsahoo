@@ -131,15 +131,15 @@ function HeroSection() {
           </p>
           <div className="mt-8 flex gap-6 border-t border-primary/10 pt-6 lg:gap-[28px]">
             <div className="text-right">
-              <div className="font-serif text-[38px] leading-none text-foreground">20<span className="text-[18px] text-primary">+</span></div>
+              <div className="font-serif text-[38px] leading-none text-foreground">10<span className="text-[18px] text-primary">+</span></div>
               <div className="mt-2 text-[11px] uppercase tracking-[0.14em] text-muted-foreground">Projects</div>
             </div>
             <div className="text-right">
-              <div className="font-serif text-[38px] leading-none text-foreground">3<span className="text-[18px] text-primary">yr</span></div>
-              <div className="mt-2 text-[11px] uppercase tracking-[0.14em] text-muted-foreground">Experience</div>
+              <div className="font-serif text-[38px] leading-none text-foreground">15<span className="text-[18px] text-primary">+</span></div>
+              <div className="mt-2 text-[11px] uppercase tracking-[0.14em] text-muted-foreground">Hackathons</div>
             </div>
             <div className="text-right">
-              <div className="font-serif text-[38px] leading-none text-foreground">10<span className="text-[18px] text-primary">+</span></div>
+              <div className="font-serif text-[38px] leading-none text-foreground">20<span className="text-[18px] text-primary">+</span></div>
               <div className="mt-2 text-[11px] uppercase tracking-[0.14em] text-muted-foreground">Tech Stack</div>
             </div>
           </div>
@@ -169,7 +169,7 @@ function HeroSection() {
               <img src={profileImage} alt="Somesh Kumar Sahoo" className="block h-full w-full object-cover object-[center_8%]" />
               <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,hsl(var(--primary)/0.08)_0%,transparent_55%),linear-gradient(to_bottom,transparent_55%,hsl(var(--background)/0.6)_100%)]" />
               <div className="absolute bottom-0 left-0 right-0 z-10 px-[18px] pb-[18px] pt-[22px] text-center">
-                <div className="font-serif text-[16px] font-normal tracking-[0.08em] text-foreground">Somesh Kumar</div>
+                <div className="font-serif text-[16px] font-normal tracking-[0.08em] text-foreground">Somesh</div>
                 <div className="mt-[3px] text-[8px] uppercase tracking-[0.2em] text-primary">Developer</div>
               </div>
             </div>
@@ -186,7 +186,7 @@ function HeroSection() {
               initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8, delay: 1.6, ease: [0.22, 1, 0.36, 1] }}
             >
               <span className="mb-[2px] block text-[8px] uppercase tracking-[0.16em] text-muted-foreground">Location</span>
-              <div className="text-[12px] text-foreground">India <small className="text-[9px] text-primary">Odisha</small></div>
+              <div className="text-[12px] text-foreground">India <small className="text-[9px] text-primary">Kolkata</small></div>
             </motion.div>
             <motion.div 
               className="absolute -right-[132px] top-1/2 -translate-y-1/2 rounded border border-muted/20 bg-background-2/90 px-[13px] py-[9px] backdrop-blur-md"
@@ -225,7 +225,7 @@ function HeroSection() {
           </div>
 
           <div className="mt-[38px] flex flex-col gap-[12px] border-t border-primary/10 pt-[28px] items-center lg:items-start">
-            <SocialLinks variant="hero" />
+            <SocialLinks variant="hero" type="social" />
           </div>
         </motion.div>
       </div>
@@ -732,14 +732,6 @@ function ContactSection() {
 
         <div className="grid gap-10 lg:grid-cols-2 max-w-4xl mx-auto">
           <div className="space-y-4">
-            <a href="mailto:someshkumarsahoo@example.com" className="flex min-h-[74px] items-center gap-4 rounded-xl border border-foreground/10 bg-card/35 px-5 transition hover:border-primary/35 hover:bg-card/55" aria-label="Send an email to Somesh">
-              <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-primary/10 text-primary"><Mail className="h-5 w-5" /></span>
-              <span>
-                <span className="block font-semibold text-foreground">Email</span>
-                <span className="mt-1 block text-sm text-muted-foreground">someshkumarsahoo@example.com</span>
-              </span>
-            </a>
-            
             <SocialLinks variant="contact-card" />
           </div>
 
@@ -760,7 +752,6 @@ function ContactSection() {
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 text-sm text-muted-foreground sm:flex-row">
           <p>© 2026 Somesh Kumar Sahoo. Crafted with precision.</p>
           <div className="flex items-center gap-7">
-            <a aria-label="Email" href="mailto:someshkumarsahoo@example.com" className="transition hover:text-primary"><Mail className="h-4 w-4" /></a>
             <SocialLinks variant="icon-only" />
           </div>
         </div>

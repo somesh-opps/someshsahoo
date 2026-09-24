@@ -5,8 +5,9 @@
     "username": "@somesh-opps",
     "url": "https://github.com/somesh-opps",
     "icon": "github",
+    "type": "social",
     "enabled": true,
-    "order": 1
+    "order": 2
   },
   {
     "id": "linkedin",
@@ -14,7 +15,28 @@
     "username": "someshkumarsahoo",
     "url": "https://linkedin.com/in/someshkumarsahoo",
     "icon": "linkedin",
+    "type": "social",
     "enabled": true,
-    "order": 2
+    "order": 3
+  },
+  {
+    "id": "discord",
+    "name": "Discord",
+    "username": "someshsahoo",
+    "url": "https://discord.com/users/someshsahoo",
+    "icon": "discord",
+    "type": "social",
+    "enabled": true,
+    "order": 4
+  },
+  {
+    "id": "email",
+    "name": "Email",
+    "username": "someshkumarsahoo28@gmail.com",
+    "url": "mailto:someshkumarsahoo28@gmail.com",
+    "icon": "mail",
+    "type": "contact",
+    "enabled": true,
+    "order": 1
   }
 ]
