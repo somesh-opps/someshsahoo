@@ -1,13 +1,13 @@
-import { FormEvent, ReactNode, useEffect, useMemo, useRef, useState } from "react";
+import { ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, BookOpen, Brain, Calendar, ChevronDown, Code2, Cpu, Database, ExternalLink, Github, GraduationCap, Globe2, Link2, Linkedin, Mail, Moon, Package, PenTool, Send, Server, Sparkles, Terminal, Trophy } from "lucide-react";
+import { ArrowRight, BookOpen, Brain, Code2, Cpu, Database, ExternalLink, Github, Link2, Linkedin, Mail, Moon, Package, Send, Server, Sparkles, Trophy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SkillSphere } from "@/components/SkillSphere";
 import { Link } from "react-router-dom";
 import profileImage from "../../assets/profileimage.jpeg";
-import projectsData from "../../data/projects.json";
+import { projects as projectsData } from "../../data/projects";
 import { ProjectVisual } from "./project-styles/ProjectVisual";
-import { SiJavascript, SiTypescript, SiReact, SiVite, SiTailwindcss, SiFramer, SiFlutter, SiPython, SiNodedotjs, SiMongodb, SiExpress, SiGit, SiDocker, SiLinux, SiVercel, SiRaspberrypi, SiEspressif, SiOllama, SiFigma, SiDart, SiGooglecloud, SiArduino, SiPytorch, SiFirebase, SiFastapi, SiOpencv } from "react-icons/si";
+import { SiJavascript, SiTypescript, SiReact, SiVite, SiTailwindcss, SiFlutter, SiPython, SiMongodb, SiGit, SiDocker, SiLinux, SiVercel, SiRaspberrypi, SiEspressif, SiOllama, SiFigma, SiDart, SiGooglecloud, SiArduino, SiPytorch, SiFirebase, SiFastapi, SiOpencv } from "react-icons/si";
 import { FaJava, FaAws, FaBrain, FaDatabase } from "react-icons/fa6";
 
 const fadeUp = {
@@ -69,33 +69,36 @@ function scrollToSection(id: string) {
 }
 
 function FloatingNav() {
-  const items = useMemo(
+  const scrollItems = useMemo(
     () => [
-      { label: "Home", id: "home" },
       { label: "About", id: "about" },
       { label: "Skills", id: "skills" },
       { label: "Projects", id: "projects" },
-      { label: "Other", id: "others" },
+      { label: "Contact", id: "contact" },
     ],
     [],
   );
 
-  const [activeId, setActiveId] = useState(items[0].id);
+  const pageLinks = [
+    { label: "Work", path: "/projects" },
+    { label: "Experience", path: "/experience" },
+    { label: "Achievements", path: "/achievements" },
+    { label: "Certificates", path: "/certificates" },
+    { label: "Guestbook", path: "/guestbook" },
+  ];
+
+  const [activeId, setActiveId] = useState(scrollItems[0].id);
+  const [showPageLinks, setShowPageLinks] = useState(false);
 
   useEffect(() => {
     const updateActiveFromScroll = () => {
       const triggerLine = window.scrollY + window.innerHeight * 0.33;
-      let closestId = items[0].id;
+      let closestId = scrollItems[0].id;
 
-      for (const item of items) {
+      for (const item of scrollItems) {
         const section = document.getElementById(item.id);
-        if (!section) {
-          continue;
-        }
-
-        if (section.offsetTop <= triggerLine) {
-          closestId = item.id;
-        }
+        if (!section) continue;
+        if (section.offsetTop <= triggerLine) closestId = item.id;
       }
 
       setActiveId(closestId);
@@ -103,29 +106,30 @@ function FloatingNav() {
 
     updateActiveFromScroll();
     window.addEventListener("scroll", updateActiveFromScroll, { passive: true });
-
-    return () => {
-      window.removeEventListener("scroll", updateActiveFromScroll);
-    };
-  }, [items]);
+    return () => window.removeEventListener("scroll", updateActiveFromScroll);
+  }, [scrollItems]);
 
   return (
     <header className="fixed inset-x-0 top-6 z-50 px-5 sm:px-8 lg:px-12">
       <nav className="mx-auto grid max-w-7xl grid-cols-[auto_1fr_auto] items-center gap-4">
-        <button aria-label="Toggle theme" className="flex h-11 w-11 items-center justify-center rounded-full border border-foreground/10 bg-card/75 text-foreground shadow-[0_16px_45px_hsl(var(--background)/0.45)] backdrop-blur-xl transition hover:border-primary/35 hover:text-primary">
+        <button 
+          aria-label="Toggle pages menu" 
+          onClick={() => setShowPageLinks(!showPageLinks)}
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-foreground/10 bg-card/75 text-foreground shadow-[0_16px_45px_hsl(var(--background)/0.45)] backdrop-blur-xl transition hover:border-primary/35 hover:text-primary"
+        >
           <Moon className="h-5 w-5" />
         </button>
 
         <div className="justify-self-center overflow-x-auto rounded-full border border-foreground/10 bg-card/75 p-1.5 shadow-[0_16px_45px_hsl(var(--background)/0.45)] backdrop-blur-xl">
           <div className="flex min-w-max items-center gap-1.5">
-            {items.map((item) => (
+            {scrollItems.map((item) => (
               <button
                 key={item.id}
                 onClick={() => {
                   setActiveId(item.id);
                   scrollToSection(item.id);
                 }}
-                className={`relative rounded-full px-5 py-2.5 text-sm font-semibold transition hover:text-foreground ${item.id === activeId ? "text-foreground" : "text-muted-foreground"}`}
+                className={`relative rounded-full px-4 py-2.5 text-sm font-semibold transition hover:text-foreground ${item.id === activeId ? "text-foreground" : "text-muted-foreground"}`}
               >
                 {item.id === activeId && (
                   <motion.span
@@ -137,11 +141,21 @@ function FloatingNav() {
                 <span className="relative z-[1]">{item.label}</span>
               </button>
             ))}
+            <span className="h-4 w-px bg-foreground/15 mx-1" />
+            {pageLinks.map((link) => (
+              <Link
+                key={link.path}
+                to={link.path}
+                className="relative rounded-full px-4 py-2.5 text-sm font-semibold text-muted-foreground transition hover:text-foreground hidden lg:block"
+              >
+                {link.label}
+              </Link>
+            ))}
           </div>
         </div>
 
-        <Button onClick={() => scrollToSection("contact")} className="hidden h-11 rounded-full border border-foreground/10 bg-card/75 px-6 text-sm text-foreground shadow-[0_16px_45px_hsl(var(--background)/0.45)] backdrop-blur-xl hover:border-primary/35 hover:bg-card sm:inline-flex">
-          <Calendar className="mr-1.5 h-4 w-4" /> Book a Call
+        <Button asChild className="hidden h-11 rounded-full border border-primary/20 bg-primary/10 text-primary px-6 text-sm backdrop-blur-xl hover:bg-primary/20 sm:inline-flex">
+          <Link to="/resume">Resume</Link>
         </Button>
       </nav>
     </header>
@@ -326,12 +340,22 @@ function HeroSection() {
           />
         </div>
       </motion.div>
+
+      <motion.div
+        className="absolute bottom-10 right-12 z-20 hidden lg:flex items-center gap-4 bg-card/60 backdrop-blur-md border border-foreground/10 px-6 py-3 rounded-2xl shadow-xl"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, delay: 2.2 }}
+      >
+        <Trophy className="h-5 w-5 text-project-orange" />
+        <span className="text-xs font-bold uppercase tracking-widest text-foreground">Won 3 Major Competitions</span>
+      </motion.div>
     </section>
   );
 }
 
 function AboutSection() {
-  const tags = ["React / Next.js", "TypeScript", "Three.js", "GSAP", "Tailwind", "Framer Motion", "Node.js", "PostgreSQL"];
+  const tags = ["Python", "TensorFlow", "Flutter", "React", "FastAPI", "ESP32", "Computer Vision", "IoT"];
 
   return (
     <section id="about" className="relative flex min-h-screen items-center justify-center overflow-hidden px-6 py-28 sm:px-12 lg:px-16">
@@ -387,10 +411,10 @@ function AboutSection() {
 
           {/* Body */}
           <p className="mb-4 text-[14px] font-light leading-[1.9] text-muted-foreground">
-            I'm a passionate creative developer based in India, obsessed with the intersection of beautiful design and clean, performant code. I turn complex ideas into seamless digital experiences.
+            I'm an AI & Full-Stack Developer based in India, focused on building intelligent systems that bridge the gap between AI, IoT, and practical applications. From edge devices to cloud backends, I turn complex engineering challenges into working solutions.
           </p>
           <p className="mb-4 text-[14px] font-light leading-[1.9] text-muted-foreground">
-            When I'm not pushing pixels, you'll find me exploring new animation techniques, contributing to open source, or mentoring junior developers.
+            Currently pursuing B.Tech in Computer Science at IEM Kolkata, I've built tamper-resistant attendance systems, space weather monitoring tools, and AI-powered farming assistants.
           </p>
 
           {/* Tags */}
@@ -403,6 +427,27 @@ function AboutSection() {
                 {tag}
               </span>
             ))}
+          </div>
+
+          {/* Experience Preview */}
+          <div className="mt-12 border-t border-foreground/10 pt-8">
+             <div className="mb-4 flex items-center gap-3 text-[9px] uppercase tracking-[0.28em] text-primary">
+                <span className="h-px w-8 bg-primary" />
+                Latest Role
+             </div>
+             <div className="bg-card/40 border border-foreground/10 p-5 rounded-xl">
+               <div className="flex justify-between items-baseline mb-1">
+                 <h3 className="font-bold text-base text-foreground">Research Intern</h3>
+                 <span className="text-xs text-muted-foreground whitespace-nowrap">Dec 2025 — Jan 2026</span>
+               </div>
+               <p className="text-primary font-medium text-xs mb-3">IEDC Lab, UEM Kolkata</p>
+               <p className="text-xs leading-relaxed text-muted-foreground mb-4">
+                 Designed and prototyped a BLE multi-beacon spatial quorum system using ESP32 to eliminate proxy attendance.
+               </p>
+               <Link to="/experience" className="text-xs font-semibold text-primary flex items-center gap-1 hover:underline">
+                 View Full Experience <ArrowRight className="h-3 w-3"/>
+               </Link>
+             </div>
           </div>
         </motion.div>
       </div>
@@ -442,6 +487,39 @@ function SkillsSection() {
         >
           <SkillSphere skills={skills} />
         </motion.div>
+
+        {/* Engineering Focus */}
+        <motion.div 
+          className="mt-20 border-t border-foreground/10 pt-16 max-w-4xl mx-auto"
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+        >
+          <div className="text-center mb-10">
+            <h3 className="text-sm font-semibold uppercase tracking-widest text-primary mb-2">Engineering Focus</h3>
+            <p className="text-muted-foreground">My expertise crosses the boundaries between intelligence, hardware, and user experience.</p>
+          </div>
+          
+          <div className="relative flex flex-col md:flex-row justify-between items-center gap-6">
+            <div className="absolute top-1/2 left-0 w-full h-0.5 bg-foreground/10 hidden md:block -translate-y-1/2" />
+            
+            {[
+              { label: "AI / ML", icon: Brain },
+              { label: "IoT / Edge AI", icon: Cpu },
+              { label: "Backend Systems", icon: Server },
+              { label: "Applications", icon: Package }
+            ].map((focus, i) => (
+              <div key={i} className="relative z-10 flex flex-col items-center group">
+                <div className="h-16 w-16 rounded-2xl bg-card/80 border border-foreground/10 flex items-center justify-center mb-4 transition-all group-hover:border-primary/50 group-hover:shadow-[0_0_20px_hsl(var(--primary)/0.2)]">
+                  <focus.icon className="h-7 w-7 text-primary" />
+                </div>
+                <span className="text-xs font-bold uppercase tracking-wider text-foreground">{focus.label}</span>
+              </div>
+            ))}
+          </div>
+        </motion.div>
+
       </div>
     </section>
   );
@@ -458,8 +536,7 @@ const projectColorMap: Record<string, string> = {
 };
 
 function ProjectsSection() {
-  const [showAll, setShowAll] = useState(false);
-  const displayedProjects = showAll ? projectsData : projectsData.slice(0, 4);
+  const displayedProjects = projectsData.filter(p => p.featured).slice(0, 4);
 
   return (
     <section id="projects" className="relative overflow-hidden px-5 pb-24 pt-16 sm:px-8 sm:pt-20 lg:px-12 lg:pb-28 lg:pt-20">
@@ -528,26 +605,24 @@ function ProjectsSection() {
         })}
         </div>
 
-        {projectsData.length > 4 && (
-          <motion.div 
-            className="mt-16 flex justify-center lg:mt-20"
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+        <motion.div 
+          className="mt-16 flex justify-center lg:mt-20"
+          initial={{ opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+        >
+          <Button
+            variant="outline"
+            size="lg"
+            asChild
+            className="h-12 min-w-[160px] rounded-full border-primary/20 bg-background/50 backdrop-blur hover:border-primary/50 hover:bg-primary/5 hover:text-primary"
           >
-            <Button
-              variant="outline"
-              size="lg"
-              className="h-12 min-w-[160px] rounded-full border-primary/20 bg-background/50 backdrop-blur hover:border-primary/50 hover:bg-primary/5 hover:text-primary"
-              onClick={() => setShowAll(!showAll)}
-            >
-              <span className="text-sm font-semibold tracking-wide">{showAll ? "Show Less" : "More Projects"}</span>
-              <motion.div animate={{ rotate: showAll ? 180 : 0 }} className="ml-2 inline-block">
-                <ChevronDown className="h-4 w-4" />
-              </motion.div>
-            </Button>
-          </motion.div>
-        )}
+            <Link to="/projects">
+              <span className="text-sm font-semibold tracking-wide">View All Projects</span>
+              <ArrowRight className="ml-2 h-4 w-4" />
+            </Link>
+          </Button>
+        </motion.div>
       </motion.div>
     </section>
   );
@@ -565,9 +640,9 @@ function ContactField({ placeholder, name, type = "text", multiline = false }: {
 
 function OthersSection() {
   const resources = [
-    { title: "Guestbook", description: "Leave your mark and see what others have to say", label: "Explore →", icon: BookOpen, tone: "primary", href: "#" },
+    { title: "Guestbook", description: "Leave your mark and see what others have to say", label: "Explore →", icon: BookOpen, tone: "primary", href: "/guestbook" },
     { title: "Achievements", description: "Milestones and accomplishments", label: "Explore →", icon: Trophy, tone: "orange", href: "/achievements" },
-    { title: "Certifications", description: "Validated skills for a competitive edge", label: "Explore →", icon: Link2, tone: "primary", href: "#" },
+    { title: "Certifications", description: "Validated skills for a competitive edge", label: "Explore →", icon: Link2, tone: "primary", href: "/certificates" },
   ];
 
   return (
@@ -617,32 +692,12 @@ function OthersSection() {
 }
 
 function ContactSection() {
-  const [sent, setSent] = useState(false);
-  const [error, setError] = useState("");
+  // TODO: Replace placeholder URLs with actual GitHub, LinkedIn, and email
   const contactLinks = [
-    { label: "GitHub", value: "@someshkumar", href: "#", icon: Github },
-    { label: "LinkedIn", value: "somesh-kumar-sahoo", href: "#", icon: Linkedin },
-    { label: "Email", value: "somesh@example.com", href: "mailto:somesh@example.com", icon: Mail },
+    { label: "GitHub", value: "@someshkumar", href: "https://github.com/someshkumar", icon: Github },
+    { label: "LinkedIn", value: "somesh-kumar-sahoo", href: "https://linkedin.com/in/somesh-kumar-sahoo", icon: Linkedin },
+    { label: "Email", value: "someshkumarsahoo@example.com", href: "mailto:someshkumarsahoo@example.com", icon: Mail },
   ];
-
-  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    const name = String(formData.get("name") ?? "").trim();
-    const email = String(formData.get("email") ?? "").trim();
-    const message = String(formData.get("message") ?? "").trim();
-    const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-
-    if (!name || name.length > 100 || !validEmail || email.length > 255 || !message || message.length > 1000) {
-      setSent(false);
-      setError("Please enter a valid name, email, and message.");
-      return;
-    }
-
-    setError("");
-    setSent(true);
-    event.currentTarget.reset();
-  };
 
   return (
     <section id="contact" className="relative overflow-hidden px-5 pb-0 pt-20 sm:px-8 lg:px-12">
@@ -656,7 +711,7 @@ function ContactSection() {
           <p className="mx-auto mt-5 max-w-[560px] text-base leading-7 text-muted-foreground">Have a project idea, collaboration, or just want to say hello? I'd love to hear from you.</p>
         </div>
 
-        <div className="grid gap-10 lg:grid-cols-[0.78fr_1.22fr]">
+        <div className="grid gap-10 lg:grid-cols-2 max-w-4xl mx-auto">
           <div className="space-y-4">
             {contactLinks.map(({ label, value, href, icon: Icon }) => (
               <a key={label} href={href} className="flex min-h-[74px] items-center gap-4 rounded-xl border border-foreground/10 bg-card/35 px-5 transition hover:border-primary/35 hover:bg-card/55" aria-label={label}>
@@ -667,25 +722,19 @@ function ContactSection() {
                 </span>
               </a>
             ))}
-            <div className="rounded-xl border border-foreground/10 bg-card/35 p-5 text-base leading-7 text-muted-foreground">
-              Currently exploring <span className="font-semibold text-primary">internship and project collaboration</span> opportunities in AI, IoT, and full-stack development.
-            </div>
           </div>
 
-          <motion.form onSubmit={onSubmit} className="rounded-xl border border-foreground/10 bg-card/35 p-8 shadow-[0_0_60px_hsl(var(--primary)/0.06)]" variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} transition={{ ...sectionTransition, delay: 0.08 }}>
-            <div className="grid gap-5 sm:grid-cols-2">
-              <ContactField name="name" placeholder="Your Name" />
-              <ContactField name="email" placeholder="Email Address" type="email" />
-            </div>
-            <div className="mt-5">
-              <ContactField name="message" placeholder="Your Message" multiline />
-            </div>
-            <Button className="mt-7 h-[52px] w-full rounded-xl bg-gradient-to-r from-primary to-secondary text-base font-semibold text-primary-foreground shadow-[0_12px_30px_hsl(var(--primary)/0.22)] hover:opacity-95" type="submit">
-              <Send className="h-4 w-4" /> Send Message
+          <div className="rounded-xl border border-foreground/10 bg-card/35 p-8 shadow-[0_0_60px_hsl(var(--primary)/0.06)] flex flex-col items-center justify-center text-center">
+            <Mail className="h-12 w-12 text-primary mb-6" />
+            <h3 className="text-2xl font-bold mb-3">Drop me an email</h3>
+            <p className="text-muted-foreground mb-8">Currently exploring internship and project collaboration opportunities in AI, IoT, and full-stack development. I usually respond within 24 hours.</p>
+            {/* TODO: Replace with actual email address */}
+            <Button asChild className="h-[52px] w-full rounded-xl bg-gradient-to-r from-primary to-secondary text-base font-semibold text-primary-foreground shadow-[0_12px_30px_hsl(var(--primary)/0.22)] hover:opacity-95">
+              <a href="mailto:someshkumarsahoo@example.com">
+                <Send className="mr-2 h-4 w-4" /> Open Mail Client
+              </a>
             </Button>
-            {error && <p className="mt-4 text-sm text-destructive">{error}</p>}
-            {sent && <p className="mt-4 text-sm text-primary">Message captured. Please connect via email for direct delivery.</p>}
-          </motion.form>
+          </div>
         </div>
       </motion.div>
       <footer className="mt-24 py-8">
@@ -705,12 +754,17 @@ function CustomCursor() {
   const ringRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    
+    if (isTouchDevice || prefersReducedMotion) return;
+
     let dotX = window.innerWidth / 2;
     let dotY = window.innerHeight / 2;
     let ringX = dotX;
     let ringY = dotY;
     let requestRef: number;
-
+    
     const onMouseMove = (e: MouseEvent) => {
       dotX = e.clientX;
       dotY = e.clientY;

@@ -6,15 +6,21 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { CursorAura } from "@/components/CursorAura";
 import { InitialLoader } from "@/components/InitialLoader";
-import Achievements from "./pages/Achievements.tsx";
-import Index from "./pages/Index.tsx";
-import NotFound from "./pages/NotFound.tsx";
+import { Navigation } from "@/components/Navigation";
+import Achievements from "./pages/Achievements";
+import Certificates from "./pages/Certificates";
+import Experience from "./pages/Experience";
+import Guestbook from "./pages/Guestbook";
+import Projects from "./pages/Projects";
+import ProjectCaseStudy from "./pages/ProjectCaseStudy";
+import Resume from "./pages/Resume";
+import Index from "./pages/Index";
+import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
 
 const App = () => {
-  // const [isLoading, setIsLoading] = useState(true);
-  const [isLoading, setIsLoading] = useState(false); // Disabled for now
+  const [isLoading, setIsLoading] = useState(false);
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -22,15 +28,21 @@ const App = () => {
         <InitialLoader onComplete={() => setIsLoading(false)} />
       ) : (
         <>
-          {/* <CursorAura /> */}
+          <CursorAura />
           <TooltipProvider>
             <Toaster />
             <Sonner />
             <BrowserRouter>
+              <Navigation />
               <Routes>
                 <Route path="/" element={<Index />} />
                 <Route path="/achievements" element={<Achievements />} />
-                {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+                <Route path="/certificates" element={<Certificates />} />
+                <Route path="/experience" element={<Experience />} />
+                <Route path="/guestbook" element={<Guestbook />} />
+                <Route path="/projects" element={<Projects />} />
+                <Route path="/projects/:slug" element={<ProjectCaseStudy />} />
+                <Route path="/resume" element={<Resume />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </BrowserRouter>
