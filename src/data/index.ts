@@ -97,6 +97,15 @@ export interface Certification {
   category: string;
   credentialId?: string;
   verificationUrl?: string;
+  /**
+   * Primary asset: exact filename inside src/assets/certifications/
+   * e.g. "Google AI Essentials.pdf" or "CSS (Basic) Certificate.png"
+   * Resolved at runtime via resolveCertificateAsset().
+   */
+  asset?: string;
+  /** Legacy pdf field — kept for backward compatibility. */
+  pdf?: string;
+  /** Legacy image field — kept for backward compatibility. */
   image?: string;
   description?: string;
 
@@ -198,6 +207,8 @@ export const experience = [
 export const certifications: Certification[] = (rawCertifications as any[]).map((c) => ({
   ...c,
   url: c.verificationUrl || "",
+  asset: c.asset || undefined,
+  pdf: c.pdf || undefined,
 }));
 
 export const certificates = certifications;
