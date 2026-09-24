@@ -9,7 +9,7 @@ const fadeUp = {
   visible: { opacity: 1, y: 0 },
 };
 
-function AchievementCard({ achievement, index }: { achievement: any, index: number }) {
+function AchievementCard({ achievement, index }: { achievement: any; index: number }) {
   const Icon = achievement.category === "Award" ? Trophy : achievement.category === "Competition" ? Target : Calendar;
   
   return (
@@ -21,10 +21,10 @@ function AchievementCard({ achievement, index }: { achievement: any, index: numb
       whileHover={{ y: -4, scale: 1.01 }} 
       transition={{ type: "spring", stiffness: 180, damping: 18, delay: index * 0.06 }}
     >
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,hsl(var(--project-orange)/0.08),transparent_50%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,hsl(var(--primary)/0.05),transparent_50%)]" />
       
       <div className="relative z-10 flex flex-col h-full">
-        <div className="mb-6 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-project-orange/10 text-project-orange">
+        <div className="mb-6 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
           <Icon className="h-6 w-6" />
         </div>
         
@@ -42,7 +42,7 @@ function AchievementCard({ achievement, index }: { achievement: any, index: numb
 
 function titleFormatter(title: string, event: string) {
   if (title === "Winner") {
-    return <>{title} <span className="text-project-orange">at</span> {event}</>;
+    return <>{title} <span className="text-primary">at</span> {event}</>;
   }
   return <>{title}</>;
 }
@@ -57,16 +57,19 @@ export default function Achievements() {
   const milestones = achievements.filter(a => a.category === "Milestone");
 
   return (
-    <main className="min-h-screen overflow-hidden bg-background text-foreground pt-32 pb-24">
+    <main className="relative min-h-screen overflow-hidden bg-background text-foreground pt-32 pb-24">
+      {/* Ambient light / soft golden halo starting from the VERY TOP EDGE of the viewport */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,hsl(var(--primary)/0.09),transparent_45%),radial-gradient(circle_at_85%_15%,hsl(var(--primary)/0.05),transparent_35%)]" />
+
+      {/* Subtle grid texture starting from the VERY TOP EDGE of the viewport */}
+      <div className="hero-grid absolute inset-0 opacity-25 pointer-events-none" />
+
       <section className="relative px-5 sm:px-8 lg:px-12">
-        <div className="hero-grid absolute inset-0 opacity-25" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,hsl(var(--project-orange)/0.13),transparent_42%)] pointer-events-none" />
-        
         <motion.div className="relative z-10 mx-auto max-w-6xl" initial="hidden" animate="visible" variants={fadeUp} transition={{ duration: 0.7, ease: "easeOut" }}>
           
           <div className="mb-16 text-center">
-            <p className="mb-5 text-xs font-bold uppercase tracking-[0.28em] text-project-orange">Milestones & Victories</p>
-            <h1 className="text-5xl font-bold leading-none text-foreground sm:text-7xl">My <span className="text-project-orange">Achievements</span></h1>
+            <p className="mb-5 text-xs font-bold uppercase tracking-[0.28em] text-primary">Milestones & Victories</p>
+            <h1 className="text-5xl font-bold leading-none text-foreground sm:text-7xl">My <span className="text-primary">Achievements</span></h1>
             <p className="mx-auto mt-7 max-w-2xl text-base text-muted-foreground">From hackathons to personal endurance, every achievement tells a story of dedication, applied intelligence, and persistence.</p>
           </div>
 

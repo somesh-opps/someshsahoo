@@ -32,10 +32,9 @@ export default function Certificates() {
   const activeCert = certificates.find((c) => c.id === selectedCert);
 
   return (
-    <main className="min-h-screen overflow-hidden bg-background text-foreground pt-32 pb-24">
+    <main className="relative min-h-screen overflow-hidden bg-background text-foreground pt-32 pb-24">
+      <div className="hero-grid absolute inset-0 opacity-25 pointer-events-none" />
       <section className="relative px-5 sm:px-8 lg:px-12">
-        <div className="hero-grid absolute inset-0 opacity-25" />
-        
         <div className="relative z-10 mx-auto max-w-7xl">
           <div className="mb-12 text-center">
             <p className="mb-5 text-xs font-bold uppercase tracking-[0.28em] text-primary">Continuous Learning</p>

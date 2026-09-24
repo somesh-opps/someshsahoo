@@ -1,6 +1,6 @@
-import { ReactNode, useEffect, useMemo, useRef, useState } from "react";
+import { ReactNode, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, BookOpen, Brain, Code2, Cpu, Database, ExternalLink, Github, Link2, Linkedin, Mail, Moon, Package, Send, Server, Sparkles, Trophy } from "lucide-react";
+import { ArrowRight, BookOpen, Brain, Code2, Cpu, Database, ExternalLink, Github, Link2, Linkedin, Mail, Package, Send, Server, Sparkles, Trophy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SkillSphere } from "@/components/SkillSphere";
 import { Link } from "react-router-dom";
@@ -69,98 +69,7 @@ function scrollToSection(id: string) {
   document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-function FloatingNav() {
-  const scrollItems = useMemo(
-    () => [
-      { label: "About", id: "about" },
-      { label: "Experience", id: "experience" },
-      { label: "Skills", id: "skills" },
-      { label: "Projects", id: "projects" },
-      { label: "Contact", id: "contact" },
-    ],
-    [],
-  );
-
-  const pageLinks = [
-    { label: "Achievements", path: "/achievements" },
-    { label: "Certificates", path: "/certificates" },
-    { label: "Guestbook", path: "/guestbook" },
-  ];
-
-  const [activeId, setActiveId] = useState(scrollItems[0].id);
-  const [showPageLinks, setShowPageLinks] = useState(false);
-
-  useEffect(() => {
-    const updateActiveFromScroll = () => {
-      const triggerLine = window.scrollY + window.innerHeight * 0.33;
-      let closestId = scrollItems[0].id;
-
-      for (const item of scrollItems) {
-        const section = document.getElementById(item.id);
-        if (!section) continue;
-        if (section.offsetTop <= triggerLine) closestId = item.id;
-      }
-
-      setActiveId(closestId);
-    };
-
-    updateActiveFromScroll();
-    window.addEventListener("scroll", updateActiveFromScroll, { passive: true });
-    return () => window.removeEventListener("scroll", updateActiveFromScroll);
-  }, [scrollItems]);
-
-  return (
-    <header className="fixed inset-x-0 top-6 z-50 px-5 sm:px-8 lg:px-12">
-      <nav className="mx-auto grid max-w-7xl grid-cols-[auto_1fr_auto] items-center gap-4">
-        <button 
-          aria-label="Toggle pages menu" 
-          onClick={() => setShowPageLinks(!showPageLinks)}
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-foreground/10 bg-card/75 text-foreground shadow-[0_16px_45px_hsl(var(--background)/0.45)] backdrop-blur-xl transition hover:border-primary/35 hover:text-primary"
-        >
-          <Moon className="h-5 w-5" />
-        </button>
-
-        <div className="justify-self-center overflow-x-auto rounded-full border border-foreground/10 bg-card/75 p-1.5 shadow-[0_16px_45px_hsl(var(--background)/0.45)] backdrop-blur-xl">
-          <div className="flex min-w-max items-center gap-1.5">
-            {scrollItems.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => {
-                  setActiveId(item.id);
-                  scrollToSection(item.id);
-                }}
-                className={`relative rounded-full px-4 py-2.5 text-sm font-semibold transition hover:text-foreground ${item.id === activeId ? "text-foreground" : "text-muted-foreground"}`}
-              >
-                {item.id === activeId && (
-                  <motion.span
-                    layoutId="floating-nav-active-pill"
-                    className="absolute inset-0 rounded-full bg-secondary/25"
-                    transition={{ type: "spring", stiffness: 380, damping: 34 }}
-                  />
-                )}
-                <span className="relative z-[1]">{item.label}</span>
-              </button>
-            ))}
-            <span className="h-4 w-px bg-foreground/15 mx-1" />
-            {pageLinks.map((link) => (
-              <Link
-                key={link.path}
-                to={link.path}
-                className="relative rounded-full px-4 py-2.5 text-sm font-semibold text-muted-foreground transition hover:text-foreground hidden lg:block"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </div>
-        </div>
-
-        <Button asChild className="hidden h-11 rounded-full border border-primary/20 bg-primary/10 text-primary px-6 text-sm backdrop-blur-xl hover:bg-primary/20 sm:inline-flex">
-          <Link to="/resume">Resume</Link>
-        </Button>
-      </nav>
-    </header>
-  );
-}
+// FloatingNav removed — GlobalNavbar in App.tsx is the single source of truth for navigation.
 
 function SectionShell({ id, eyebrow, title, children }: { id: string; eyebrow: string; title: string; children: ReactNode }) {
   return (
@@ -941,7 +850,6 @@ export function PortfolioPage() {
   return (
     <main className="min-h-screen overflow-hidden bg-background text-foreground">
       <CustomCursor />
-      <FloatingNav />
       <HeroSection />
       <AboutSection />
       <ExperienceSection />
