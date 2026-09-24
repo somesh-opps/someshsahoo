@@ -1,0 +1,52 @@
+Original Project Presentation Style Restored
+The Featured Projects section on the homepage and the /projects archive page have been restored to match your original editorial showcase style.
+
+Key Adjustments Implemented
+Restored Original Section Header:
+
+Eyebrow: "PORTFOLIO"
+Main Heading: "Featured Projects"
+Supporting Subtext: "A curated selection of projects that made me confident in building software."
+2-Column Editorial Grid:
+
+Clean 2-column layout on desktop and tablet.
+1-column layout on mobile devices.
+Ample vertical spacing between project rows.
+Restored Project Presentation & Card Structure (ProjectEditorialCard):
+
+Index Number & Category: Index (01, 02, 03, 04) with category label.
+Editorial Title: Restrained, large serif title set in Cormorant Garamond (font-light).
+Image Container: rounded-xl with thin border, visual card treatment, and smooth 1.03 scale transition on hover.
+Compact Tags: Restrained DM Sans metadata tags with subtle dark/glass background and borders.
+Lightweight Structure: No heavy card boxes or generic SaaS dashboard styling. Visual focus remains on the project visual.
+Preferred Featured Projects Sequence:
+
+01 — AEGIS Mission Control (
+
+/projects/a-larm
+)
+02 — CropIntel (
+
+/projects/cropintel
+)
+03 — AI-Based Child Safety System (
+
+/projects/ai-child-safety
+)
+04 — MoneyMirror AI (
+
+/projects/moneymirror-ai
+)
+Shared Visual Language on /projects Archive:
+
+The 
+
+Projects.tsx
+ archive page reuses 
+
+ProjectEditorialCard
+ for complete visual consistency across the entire site.
+Verification
+Production Build: Executed npx tsc --noEmit && npm run build — built in 5.33s with zero errors or warnings.
+Routes Verified: /, /projects, /projects/a-larm, /projects/cropintel, /projects/ai-child-safety, /projects/tamper-resistant-smart-attendance.
+

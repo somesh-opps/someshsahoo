@@ -6,7 +6,7 @@ import { SkillSphere } from "@/components/SkillSphere";
 import { Link } from "react-router-dom";
 import profileImage from "../../assets/profileimage.jpeg";
 import { projects as projectsData } from "../../data/projects";
-import { ProjectVisual } from "./project-styles/ProjectVisual";
+import { ProjectEditorialCard } from "./ProjectEditorialCard";
 import { SiJavascript, SiTypescript, SiReact, SiVite, SiTailwindcss, SiFlutter, SiPython, SiMongodb, SiGit, SiDocker, SiLinux, SiVercel, SiRaspberrypi, SiEspressif, SiOllama, SiFigma, SiDart, SiGooglecloud, SiArduino, SiPytorch, SiFirebase, SiFastapi, SiOpencv } from "react-icons/si";
 import { FaJava, FaAws, FaBrain, FaDatabase } from "react-icons/fa6";
 
@@ -561,46 +561,16 @@ function ProjectsSection() {
           </p>
         </div>
 
-        <div className="grid gap-x-14 gap-y-14 lg:grid-cols-2">
+        <div className="grid gap-x-14 gap-y-20 lg:grid-cols-2">
         {displayedProjects.map((project, index) => {
-          const mappedColor = projectColorMap[project.backgroundColor?.toLowerCase()] || project.backgroundColor || "hsl(var(--project-surface))";
           const isLastAndOdd = index === displayedProjects.length - 1 && displayedProjects.length % 2 !== 0;
 
           return (
-            <motion.article key={project.title} className={`group mx-auto w-full max-w-[28rem] ${isLastAndOdd ? "lg:col-span-2" : ""}`} variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }} transition={{ ...sectionTransition, delay: index * 0.06 }}>
-              <div className="mb-4 flex items-center gap-4 text-[0.68rem] font-medium uppercase tracking-[0.22em] text-muted-foreground">
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                <span className="h-px w-8 bg-foreground/15" />
-                <span>{project.type}</span>
-              </div>
-              <div className="mb-5 flex items-start justify-between gap-5">
-                <h3 className="text-3xl font-bold leading-none text-foreground sm:text-[2.2rem]">{project.title}</h3>
-                <div className="flex shrink-0 gap-2 pt-1 text-muted-foreground opacity-0 transition group-hover:opacity-100">
-                  {project.githubUrl && project.githubUrl !== "#" && (
-                    <a aria-label={`${project.title} GitHub`} href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="rounded-full border border-foreground/10 bg-card/60 p-2 transition hover:border-primary/40 hover:text-primary">
-                      <Github className="h-4 w-4" />
-                    </a>
-                  )}
-                  {project.demoUrl && project.demoUrl !== "#" && (
-                    <a aria-label={`${project.title} Live Demo`} href={project.demoUrl} target="_blank" rel="noopener noreferrer" className="rounded-full border border-foreground/10 bg-card/60 p-2 transition hover:border-primary/40 hover:text-primary">
-                      <ExternalLink className="h-4 w-4" />
-                    </a>
-                  )}
-                </div>
-              </div>
-
-              <motion.div 
-                className={`relative aspect-[1.32/1] overflow-hidden rounded-[1.6rem] border-[4px] border-project-surface p-6 sm:p-7 shadow-[0_0_0_1px_hsl(var(--foreground)/0.08)]`} 
-                style={{ background: mappedColor }}
-              >
-                <p className="relative z-10 max-w-[390px] text-base font-semibold leading-6 text-primary-foreground">{project.description}</p>
-                <ProjectVisual project={project} />
+            <div key={project.title} className={isLastAndOdd ? "lg:col-span-2" : ""}>
+              <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }} transition={{ ...sectionTransition, delay: index * 0.06 }}>
+                <ProjectEditorialCard project={project} index={index} />
               </motion.div>
-
-              <div className="mt-5 flex flex-wrap gap-2">
-                {project.tags.map((tag) => <span key={tag} className="rounded-full border border-foreground/10 bg-card/70 px-3 py-2 text-[0.65rem] font-bold uppercase tracking-wider text-muted-foreground">{tag}</span>)}
-              </div>
-            </motion.article>
+            </div>
           );
         })}
         </div>
