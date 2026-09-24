@@ -1,0 +1,53 @@
+[
+  {
+    "id": "hexafalls-2",
+    "title": "Winner",
+    "category": "Competition",
+    "event": "HexaFalls 2 (36-Hour Hackathon) - JIS University",
+    "year": "2026",
+    "featured": true,
+    "description": ""
+  },
+  {
+    "id": "codexify",
+    "title": "Winner",
+    "category": "Competition",
+    "event": "Codexify (8-Hour Hackathon) - Urekon, UEM Kolkata",
+    "year": "2026",
+    "featured": true,
+    "description": ""
+  },
+  {
+    "id": "innovation-battle",
+    "title": "Winner",
+    "category": "Award",
+    "event": "Innovation Battle Project Competition - UEM Kolkata",
+    "year": "2025",
+    "featured": true,
+    "description": ""
+  },
+  {
+    "id": "google-ai-program",
+    "title": "Google AI Program",
+    "category": "Milestone",
+    "event": "Google",
+    "year": "2024",
+    "description": "Completed Google's intensive AI training program. Mastered foundational concepts in AI and how to integrate it into real-world products."
+  },
+  {
+    "id": "cassini-hackathon",
+    "title": "Cassini Hackathon",
+    "category": "Competition",
+    "event": "Cassini",
+    "year": "2024",
+    "description": "Participated in an international innovation challenge focused on space technologies and applied problem-solving."
+  },
+  {
+    "id": "endurance-milestone",
+    "title": "Endurance Milestone",
+    "category": "Milestone",
+    "event": "Half-Marathon",
+    "year": "2024",
+    "description": "Completed a demanding half-marathon event, reflecting discipline, consistency, and long-term commitment."
+  }
+]

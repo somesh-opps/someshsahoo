@@ -1,0 +1,24 @@
+[
+  {
+    "id": "iem-btech",
+    "degree": "B.Tech — Computer Science and Technology",
+    "institution": "Institute of Engineering and Management",
+    "period": "July 2024 – July 2028",
+    "status": "Currently 3rd Year",
+    "grade": "CGPA: 8.31"
+  },
+  {
+    "id": "class-xii",
+    "degree": "Higher Secondary Education — Science",
+    "institution": "Contai Town R.C. Vidyapith",
+    "period": "2024",
+    "grade": "75.33%"
+  },
+  {
+    "id": "class-x",
+    "degree": "Secondary Education",
+    "institution": "Contai Town R.C. Vidyapith",
+    "period": "2022",
+    "grade": "94.14%"
+  }
+]

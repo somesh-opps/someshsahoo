@@ -1,8 +1,8 @@
 import { useEffect } from "react";
 import { useParams, Navigate, Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { projects, Project } from "../data/projects";
-import { ArrowLeft, Github, ExternalLink, Calendar, Layers, Activity, AlertTriangle, Lightbulb, Cpu, Database, Server, Code2 } from "lucide-react";
+import { getProjectBySlug, Project } from "../data";
+import { ArrowLeft, Github, ExternalLink, Calendar, Layers, Activity, AlertTriangle, Lightbulb, Cpu, Database, Server, Code2, Video } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const fadeUp = {
@@ -82,7 +82,7 @@ function TechStackGrid({ stack }: { stack: NonNullable<Project["techStack"]> }) 
 
 export default function ProjectCaseStudy() {
   const { slug } = useParams();
-  const project = projects.find(p => p.id === slug);
+  const project = getProjectBySlug(slug);
 
   useEffect(() => {
     if (project) {
@@ -97,7 +97,16 @@ export default function ProjectCaseStudy() {
     return <Navigate to="/projects" replace />;
   }
 
-  const hasLinks = (project.githubUrl && project.githubUrl !== "#") || (project.demoUrl && project.demoUrl !== "#");
+  const rawGithub = project.github || project.githubUrl || "";
+  const githubUrl = rawGithub.trim() !== "#" ? rawGithub.trim() : "";
+
+  const rawDemo = project.demo || project.demoUrl || "";
+  const demoUrl = rawDemo.trim() !== "#" ? rawDemo.trim() : "";
+
+  const rawVideo = project.video || project.videoUrl || "";
+  const videoUrl = rawVideo.trim() !== "#" ? rawVideo.trim() : "";
+
+  const hasLinks = !!(githubUrl || demoUrl || videoUrl);
 
   return (
     <main className="min-h-screen overflow-hidden bg-background text-foreground pt-32 pb-24">
@@ -113,7 +122,7 @@ export default function ProjectCaseStudy() {
           {/* Hero */}
           <div className="mb-12">
             <div className="mb-6 flex flex-wrap items-center gap-4">
-              <span className="text-xs font-bold uppercase tracking-[0.28em] text-primary">{project.type}</span>
+              <span className="text-xs font-bold uppercase tracking-[0.28em] text-primary">{project.category || project.type}</span>
               {project.status && (
                 <span className={`text-[10px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full ${project.status === 'Active' ? 'bg-green-500/10 text-green-500' : 'bg-foreground/10 text-muted-foreground'}`}>
                   {project.status}
@@ -122,38 +131,46 @@ export default function ProjectCaseStudy() {
             </div>
             <h1 className="text-4xl font-bold leading-tight text-foreground sm:text-6xl mb-6">{project.title}</h1>
             <p className="text-lg sm:text-xl text-muted-foreground leading-relaxed">
-              {project.longDescription || project.description}
+              {project.description || project.longDescription || project.shortDescription}
             </p>
           </div>
 
           {/* Meta strip */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 py-8 border-y border-foreground/10 mb-16">
-             {project.date && (
+             {(project.date || project.year) && (
                 <div>
                   <p className="text-xs font-bold text-muted-foreground uppercase mb-2 flex items-center gap-2"><Calendar className="h-4 w-4"/> Timeline</p>
-                  <p className="text-sm font-medium">{project.date}</p>
+                  <p className="text-sm font-medium">{project.date || project.year}</p>
                 </div>
              )}
              <div>
                 <p className="text-xs font-bold text-muted-foreground uppercase mb-2 flex items-center gap-2"><Layers className="h-4 w-4"/> Role</p>
                 <p className="text-sm font-medium">Lead Developer</p>
              </div>
-             {project.githubUrl && project.githubUrl !== "#" && (
+             {githubUrl ? (
                 <div>
                   <p className="text-xs font-bold text-muted-foreground uppercase mb-2">Code</p>
-                  <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-primary hover:underline flex items-center gap-1">
+                  <a href={githubUrl} target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-primary hover:underline flex items-center gap-1">
                     Repository <Github className="h-3 w-3" />
                   </a>
                 </div>
-             )}
-             {project.demoUrl && project.demoUrl !== "#" && (
+             ) : null}
+             {demoUrl ? (
                 <div>
                   <p className="text-xs font-bold text-muted-foreground uppercase mb-2">Live</p>
-                  <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-primary hover:underline flex items-center gap-1">
+                  <a href={demoUrl} target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-primary hover:underline flex items-center gap-1">
                     Demo <ExternalLink className="h-3 w-3" />
                   </a>
                 </div>
-             )}
+             ) : null}
+             {videoUrl ? (
+                <div>
+                  <p className="text-xs font-bold text-muted-foreground uppercase mb-2">Video</p>
+                  <a href={videoUrl} target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-primary hover:underline flex items-center gap-1">
+                    Watch Demo <Video className="h-3 w-3" />
+                  </a>
+                </div>
+             ) : null}
           </div>
 
           {/* Problem */}
@@ -262,20 +279,20 @@ export default function ProjectCaseStudy() {
             </Button>
             {hasLinks && (
               <div className="flex gap-3">
-                {project.githubUrl && project.githubUrl !== "#" && (
+                {githubUrl ? (
                   <Button variant="outline" asChild className="border-foreground/10 hover:border-primary/40">
-                    <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
+                    <a href={githubUrl} target="_blank" rel="noopener noreferrer">
                       <Github className="mr-2 h-4 w-4" /> Source
                     </a>
                   </Button>
-                )}
-                {project.demoUrl && project.demoUrl !== "#" && (
+                ) : null}
+                {demoUrl ? (
                   <Button asChild className="bg-primary text-primary-foreground hover:bg-primary/90">
-                    <a href={project.demoUrl} target="_blank" rel="noopener noreferrer">
+                    <a href={demoUrl} target="_blank" rel="noopener noreferrer">
                       <ExternalLink className="mr-2 h-4 w-4" /> Live Demo
                     </a>
                   </Button>
-                )}
+                ) : null}
               </div>
             )}
           </div>

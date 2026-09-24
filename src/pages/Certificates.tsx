@@ -150,10 +150,13 @@ export default function Certificates() {
                 <div>
                   <h3 className="text-2xl font-bold">{activeCert.title}</h3>
                   <p className="mt-1 text-muted-foreground">{activeCert.issuer} • {activeCert.date}</p>
+                  {activeCert.credentialId && (
+                    <p className="mt-1 text-xs text-muted-foreground/70">Credential ID: {activeCert.credentialId}</p>
+                  )}
                 </div>
-                {activeCert.url && (
+                {(activeCert.verificationUrl || activeCert.url) && (activeCert.verificationUrl || activeCert.url) !== "#" && (
                   <Button asChild className="shrink-0 bg-primary/10 text-primary hover:bg-primary/20">
-                    <a href={activeCert.url} target="_blank" rel="noopener noreferrer">
+                    <a href={activeCert.verificationUrl || activeCert.url} target="_blank" rel="noopener noreferrer">
                       Verify Credential <ExternalLink className="ml-2 h-4 w-4" />
                     </a>
                   </Button>

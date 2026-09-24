@@ -1,9 +1,10 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Github, ExternalLink } from "lucide-react";
+import { Project } from "@/data";
 
 export interface ProjectEditorialCardProps {
-  project: any;
+  project: Project;
   index: number;
   isArchive?: boolean;
 }
@@ -11,6 +12,16 @@ export interface ProjectEditorialCardProps {
 export function ProjectEditorialCard({ project, index, isArchive = false }: ProjectEditorialCardProps) {
   const defaultImage = "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80";
   const imageSrc = project.image || defaultImage;
+
+  const rawGithub = project.github || project.githubUrl || "";
+  const githubUrl = rawGithub.trim() !== "#" ? rawGithub.trim() : "";
+
+  const rawDemo = project.demo || project.demoUrl || "";
+  const demoUrl = rawDemo.trim() !== "#" ? rawDemo.trim() : "";
+
+  const slug = project.slug || project.id;
+  const categoryLabel = project.category || project.type || "Project";
+  const tags = project.technologies || project.tags || [];
 
   return (
     <motion.article 
@@ -20,26 +31,26 @@ export function ProjectEditorialCard({ project, index, isArchive = false }: Proj
       viewport={isArchive ? { once: true, amount: 0.1 } : undefined}
       transition={isArchive ? { duration: 0.6, delay: index * 0.1, ease: "easeOut" } : undefined}
     >
-      <Link to={`/projects/${project.id || project.slug}`} className="flex flex-col flex-1">
+      <Link to={`/projects/${slug}`} className="flex flex-col flex-1">
         <div className="mb-4 flex items-center justify-between">
           <div className="flex items-center gap-4 text-[0.68rem] font-medium uppercase tracking-[0.22em] text-muted-foreground">
             <span>{String(index + 1).padStart(2, "0")}</span>
             <span className="h-px w-8 bg-foreground/15" />
-            <span>{project.type}</span>
+            <span>{categoryLabel}</span>
           </div>
           
-          {/* External links */}
+          {/* External links - ONLY render when URL exists */}
           <div className="flex shrink-0 gap-2 text-muted-foreground opacity-0 transition-opacity duration-300 group-hover:opacity-100 z-20">
-            {project.githubUrl && project.githubUrl !== "#" && (
-              <a onClick={(e) => e.stopPropagation()} aria-label={`${project.title} GitHub`} href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="rounded-full bg-card/60 p-2 transition hover:bg-card hover:text-primary">
+            {githubUrl ? (
+              <a onClick={(e) => e.stopPropagation()} aria-label={`${project.title} GitHub`} href={githubUrl} target="_blank" rel="noopener noreferrer" className="rounded-full bg-card/60 p-2 transition hover:bg-card hover:text-primary">
                 <Github className="h-4 w-4" />
               </a>
-            )}
-            {project.demoUrl && project.demoUrl !== "#" && (
-              <a onClick={(e) => e.stopPropagation()} aria-label={`${project.title} Live Demo`} href={project.demoUrl} target="_blank" rel="noopener noreferrer" className="rounded-full bg-card/60 p-2 transition hover:bg-card hover:text-primary">
+            ) : null}
+            {demoUrl ? (
+              <a onClick={(e) => e.stopPropagation()} aria-label={`${project.title} Live Demo`} href={demoUrl} target="_blank" rel="noopener noreferrer" className="rounded-full bg-card/60 p-2 transition hover:bg-card hover:text-primary">
                 <ExternalLink className="h-4 w-4" />
               </a>
-            )}
+            ) : null}
           </div>
         </div>
 
@@ -57,7 +68,7 @@ export function ProjectEditorialCard({ project, index, isArchive = false }: Proj
         </div>
 
         <div className="mt-6 flex flex-wrap gap-2">
-          {project.tags.map((tag: string) => (
+          {tags.map((tag: string) => (
             <span 
               key={tag} 
               className="rounded-full border border-foreground/10 bg-card/40 px-3 py-1.5 text-[0.65rem] font-bold uppercase tracking-wider text-muted-foreground transition-colors group-hover:border-foreground/20 group-hover:text-foreground/90"

@@ -1,0 +1,29 @@
+[
+  {
+    "id": "iedc-research-intern",
+    "role": "Research Intern",
+    "organization": "IEDC Lab",
+    "department": "Dept. of CST/CSIT/CSE(CS) & CSE(NW)",
+    "location": "UEM Kolkata",
+    "startDate": "Dec 2025",
+    "endDate": "Jan 2026",
+    "current": false,
+    "description": "Designed and prototyped a BLE multi-beacon spatial quorum system using ESP32 to eliminate proxy attendance.",
+    "responsibilities": [
+      "Designed and prototyped a BLE multi-beacon spatial quorum system using ESP32 to eliminate proxy attendance.",
+      "Achieved verified presence detection within a 2-metre accuracy radius.",
+      "Investigated multi-beacon spatial quorum and Raspberry Pi-based architectures.",
+      "Studied facial recognition and liveness detection for identity verification."
+    ],
+    "technologies": [
+      "ESP32",
+      "BLE",
+      "Raspberry Pi",
+      "Facial Recognition",
+      "Liveness Detection"
+    ],
+    "highlights": [
+      "2-metre verified presence radius"
+    ]
+  }
+]

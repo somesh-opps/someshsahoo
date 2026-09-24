@@ -1,0 +1,122 @@
+[
+  {
+    "id": "adv-sys-sec",
+    "title": "Advanced System Security Topics",
+    "issuer": "University of Colorado / Coursera",
+    "platform": "Coursera",
+    "date": "Nov 2025",
+    "category": "Cybersecurity",
+    "credentialId": "",
+    "verificationUrl": "",
+    "image": "",
+    "description": ""
+  },
+  {
+    "id": "aws-cloud",
+    "title": "Introduction to Information Technology and AWS Cloud",
+    "issuer": "Amazon Web Services / Coursera",
+    "platform": "Coursera",
+    "date": "Oct 2025",
+    "category": "Cloud",
+    "credentialId": "",
+    "verificationUrl": "",
+    "image": "",
+    "description": ""
+  },
+  {
+    "id": "gcp-sec",
+    "title": "Introduction to Security Principles in Cloud Computing",
+    "issuer": "Google Cloud Security / Coursera",
+    "platform": "Coursera",
+    "date": "Oct 2025",
+    "category": "Cloud",
+    "credentialId": "",
+    "verificationUrl": "",
+    "image": "",
+    "description": ""
+  },
+  {
+    "id": "cyber-sec",
+    "title": "Cyber Security Fundamentals",
+    "issuer": "University of London / Coursera",
+    "platform": "Coursera",
+    "date": "Oct 2025",
+    "category": "Cybersecurity",
+    "credentialId": "",
+    "verificationUrl": "",
+    "image": "",
+    "description": ""
+  },
+  {
+    "id": "google-ai",
+    "title": "Google AI Essentials",
+    "issuer": "Google / Coursera",
+    "platform": "Coursera",
+    "date": "Dec 2024",
+    "category": "AI / ML",
+    "credentialId": "",
+    "verificationUrl": "",
+    "image": "",
+    "description": ""
+  },
+  {
+    "id": "info-theory",
+    "title": "Information Theory",
+    "issuer": "The Chinese University of Hong Kong / Coursera",
+    "platform": "Coursera",
+    "date": "Mar 2026",
+    "category": "Data / Theory",
+    "credentialId": "",
+    "verificationUrl": "",
+    "image": "",
+    "description": ""
+  },
+  {
+    "id": "tech-talks",
+    "title": "Tech Talks",
+    "issuer": "UEM Kolkata",
+    "platform": "Campus Event",
+    "date": "2025",
+    "category": "Programs / Events",
+    "credentialId": "",
+    "verificationUrl": "",
+    "image": "",
+    "description": ""
+  },
+  {
+    "id": "uemcos-24",
+    "title": "UEMCOS 24",
+    "issuer": "UEM Kolkata",
+    "platform": "Conference",
+    "date": "2024",
+    "category": "Programs / Events",
+    "credentialId": "",
+    "verificationUrl": "",
+    "image": "",
+    "description": ""
+  },
+  {
+    "id": "uncode-10",
+    "title": "Uncode 10.0",
+    "issuer": "UEM Kolkata",
+    "platform": "Hackathon / Competition",
+    "date": "2025",
+    "category": "Programs / Events",
+    "credentialId": "",
+    "verificationUrl": "",
+    "image": "",
+    "description": ""
+  },
+  {
+    "id": "script-grid",
+    "title": "Script Grid",
+    "issuer": "UEM Kolkata",
+    "platform": "Coding Event",
+    "date": "2025",
+    "category": "Programs / Events",
+    "credentialId": "",
+    "verificationUrl": "",
+    "image": "",
+    "description": ""
+  }
+]
