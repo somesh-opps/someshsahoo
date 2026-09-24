@@ -82,7 +82,6 @@ function FloatingNav() {
   );
 
   const pageLinks = [
-    { label: "Work", path: "/projects" },
     { label: "Achievements", path: "/achievements" },
     { label: "Certificates", path: "/certificates" },
     { label: "Guestbook", path: "/guestbook" },

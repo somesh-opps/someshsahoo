@@ -11,7 +11,6 @@ export function Navigation() {
 
   const navItems = [
     { label: "Home", path: "/" },
-    { label: "Work", path: "/projects" },
     { label: "Experience", path: "/#experience" },
     { label: "Achievements", path: "/achievements" },
     { label: "Certificates", path: "/certificates" },
