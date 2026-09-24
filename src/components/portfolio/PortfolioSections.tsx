@@ -8,6 +8,7 @@ import profileImage from "../../assets/profileimage.jpeg";
 import { projects as projectsData } from "../../data/projects";
 import { workExperience, educationExperience } from "../../data/experience";
 import { ProjectEditorialCard } from "./ProjectEditorialCard";
+import { SocialLinks } from "@/components/SocialLinks";
 import { SiJavascript, SiTypescript, SiReact, SiVite, SiTailwindcss, SiFlutter, SiPython, SiMongodb, SiGit, SiDocker, SiLinux, SiVercel, SiRaspberrypi, SiEspressif, SiOllama, SiFigma, SiDart, SiGooglecloud, SiArduino, SiPytorch, SiFirebase, SiFastapi, SiOpencv } from "react-icons/si";
 import { FaJava, FaAws, FaBrain, FaDatabase } from "react-icons/fa6";
 
@@ -224,12 +225,7 @@ function HeroSection() {
           </div>
 
           <div className="mt-[38px] flex flex-col gap-[12px] border-t border-primary/10 pt-[28px] items-center lg:items-start">
-            <a href="https://github.com/someshkumar" target="_blank" rel="noreferrer" className="group flex items-center gap-[10px] text-[11px] uppercase tracking-[0.16em] text-muted-foreground no-underline transition-colors hover:text-foreground">
-              GitHub <span className="h-px w-[18px] bg-current transition-all group-hover:w-[28px]" />
-            </a>
-            <a href="https://linkedin.com/in/somesh-kumar-sahoo" target="_blank" rel="noreferrer" className="group flex items-center gap-[10px] text-[11px] uppercase tracking-[0.16em] text-muted-foreground no-underline transition-colors hover:text-foreground">
-              LinkedIn <span className="h-px w-[18px] bg-current transition-all group-hover:w-[28px]" />
-            </a>
+            <SocialLinks variant="hero" />
           </div>
         </motion.div>
       </div>
@@ -722,13 +718,6 @@ function OthersSection() {
 }
 
 function ContactSection() {
-  // TODO: Replace placeholder URLs with actual GitHub, LinkedIn, and email
-  const contactLinks = [
-    { label: "GitHub", value: "@someshkumar", href: "https://github.com/someshkumar", icon: Github },
-    { label: "LinkedIn", value: "somesh-kumar-sahoo", href: "https://linkedin.com/in/somesh-kumar-sahoo", icon: Linkedin },
-    { label: "Email", value: "someshkumarsahoo@example.com", href: "mailto:someshkumarsahoo@example.com", icon: Mail },
-  ];
-
   return (
     <section id="contact" className="relative overflow-hidden px-5 pb-0 pt-20 sm:px-8 lg:px-12">
       <motion.div className="mx-auto max-w-[1100px]" variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.16 }} transition={sectionTransition}>
@@ -743,15 +732,15 @@ function ContactSection() {
 
         <div className="grid gap-10 lg:grid-cols-2 max-w-4xl mx-auto">
           <div className="space-y-4">
-            {contactLinks.map(({ label, value, href, icon: Icon }) => (
-              <a key={label} href={href} className="flex min-h-[74px] items-center gap-4 rounded-xl border border-foreground/10 bg-card/35 px-5 transition hover:border-primary/35 hover:bg-card/55" aria-label={label}>
-                <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-primary/10 text-primary"><Icon className="h-5 w-5" /></span>
-                <span>
-                  <span className="block font-semibold text-foreground">{label}</span>
-                  <span className="mt-1 block text-sm text-muted-foreground">{value}</span>
-                </span>
-              </a>
-            ))}
+            <a href="mailto:someshkumarsahoo@example.com" className="flex min-h-[74px] items-center gap-4 rounded-xl border border-foreground/10 bg-card/35 px-5 transition hover:border-primary/35 hover:bg-card/55" aria-label="Send an email to Somesh">
+              <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-primary/10 text-primary"><Mail className="h-5 w-5" /></span>
+              <span>
+                <span className="block font-semibold text-foreground">Email</span>
+                <span className="mt-1 block text-sm text-muted-foreground">someshkumarsahoo@example.com</span>
+              </span>
+            </a>
+            
+            <SocialLinks variant="contact-card" />
           </div>
 
           <div className="rounded-xl border border-foreground/10 bg-card/35 p-8 shadow-[0_0_60px_hsl(var(--primary)/0.06)] flex flex-col items-center justify-center text-center">
@@ -771,7 +760,8 @@ function ContactSection() {
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 text-sm text-muted-foreground sm:flex-row">
           <p>© 2026 Somesh Kumar Sahoo. Crafted with precision.</p>
           <div className="flex items-center gap-7">
-            {contactLinks.map(({ label, href, icon: Icon }) => <a key={label} aria-label={label} href={href} className="transition hover:text-primary"><Icon className="h-4 w-4" /></a>)}
+            <a aria-label="Email" href="mailto:someshkumarsahoo@example.com" className="transition hover:text-primary"><Mail className="h-4 w-4" /></a>
+            <SocialLinks variant="icon-only" />
           </div>
         </div>
       </footer>

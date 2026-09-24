@@ -1,0 +1,20 @@
+[
+  {
+    "id": "github",
+    "name": "GitHub",
+    "username": "@somesh-opps",
+    "url": "https://github.com/somesh-opps",
+    "icon": "github",
+    "enabled": true,
+    "order": 1
+  },
+  {
+    "id": "linkedin",
+    "name": "LinkedIn",
+    "username": "someshkumarsahoo",
+    "url": "https://linkedin.com/in/someshkumarsahoo",
+    "icon": "linkedin",
+    "enabled": true,
+    "order": 2
+  }
+]
