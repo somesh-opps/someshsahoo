@@ -6,6 +6,7 @@ import { SkillSphere } from "@/components/SkillSphere";
 import { Link } from "react-router-dom";
 import profileImage from "../../assets/profileimage.jpeg";
 import { projects as projectsData } from "../../data/projects";
+import { workExperience, educationExperience } from "../../data/experience";
 import { ProjectEditorialCard } from "./ProjectEditorialCard";
 import { SiJavascript, SiTypescript, SiReact, SiVite, SiTailwindcss, SiFlutter, SiPython, SiMongodb, SiGit, SiDocker, SiLinux, SiVercel, SiRaspberrypi, SiEspressif, SiOllama, SiFigma, SiDart, SiGooglecloud, SiArduino, SiPytorch, SiFirebase, SiFastapi, SiOpencv } from "react-icons/si";
 import { FaJava, FaAws, FaBrain, FaDatabase } from "react-icons/fa6";
@@ -72,6 +73,7 @@ function FloatingNav() {
   const scrollItems = useMemo(
     () => [
       { label: "About", id: "about" },
+      { label: "Experience", id: "experience" },
       { label: "Skills", id: "skills" },
       { label: "Projects", id: "projects" },
       { label: "Contact", id: "contact" },
@@ -81,7 +83,6 @@ function FloatingNav() {
 
   const pageLinks = [
     { label: "Work", path: "/projects" },
-    { label: "Experience", path: "/experience" },
     { label: "Achievements", path: "/achievements" },
     { label: "Certificates", path: "/certificates" },
     { label: "Guestbook", path: "/guestbook" },
@@ -428,31 +429,182 @@ function AboutSection() {
               </span>
             ))}
           </div>
-
-          {/* Experience Preview */}
-          <div className="mt-12 border-t border-foreground/10 pt-8">
-             <div className="mb-4 flex items-center gap-3 text-[9px] uppercase tracking-[0.28em] text-primary">
-                <span className="h-px w-8 bg-primary" />
-                Latest Role
-             </div>
-             <div className="bg-card/40 border border-foreground/10 p-5 rounded-xl">
-               <div className="flex justify-between items-baseline mb-1">
-                 <h3 className="font-bold text-base text-foreground">Research Intern</h3>
-                 <span className="text-xs text-muted-foreground whitespace-nowrap">Dec 2025 — Jan 2026</span>
-               </div>
-               <p className="text-primary font-medium text-xs mb-3">IEDC Lab, UEM Kolkata</p>
-               <p className="text-xs leading-relaxed text-muted-foreground mb-4">
-                 Designed and prototyped a BLE multi-beacon spatial quorum system using ESP32 to eliminate proxy attendance.
-               </p>
-               <Link to="/experience" className="text-xs font-semibold text-primary flex items-center gap-1 hover:underline">
-                 View Full Experience <ArrowRight className="h-3 w-3"/>
-               </Link>
-             </div>
-          </div>
         </motion.div>
       </div>
+    </section>
+  );
+}
 
+function ExperienceSection() {
+  return (
+    <section id="experience" className="relative overflow-hidden px-5 py-24 sm:px-8 lg:px-12">
+      <div className="hero-grid absolute inset-0 opacity-30 pointer-events-none" />
+      <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[500px] w-[500px] rounded-full bg-[radial-gradient(circle,hsl(var(--primary)/0.06),transparent_70%)] blur-[120px]" />
 
+      <motion.div
+        className="relative z-10 mx-auto max-w-7xl"
+        variants={fadeUp}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.12 }}
+        transition={sectionTransition}
+      >
+        <div className="mb-16 max-w-3xl">
+          <p className="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.24em] text-primary sm:text-sm">
+            <Sparkles className="h-4 w-4" /> JOURNEY
+          </p>
+          <h2 className="font-serif text-[clamp(32px,3.8vw,54px)] font-light leading-[1.12] tracking-[-0.025em] text-white">
+            Experience &{" "}
+            <em
+              className="relative inline-block italic after:absolute after:inset-0 after:bg-[linear-gradient(110deg,transparent,45%,#fff,55%,transparent)] after:bg-[length:250%_auto] after:bg-clip-text after:text-transparent after:content-[attr(data-text)] after:animate-shine"
+              data-text="Education"
+            >
+              <span className="bg-gradient-to-r from-primary to-[#ffedd5] bg-clip-text text-transparent">
+                Education
+              </span>
+            </em>
+          </h2>
+          <p className="mt-4 text-base text-muted-foreground sm:text-lg font-light leading-relaxed">
+            A timeline of the work, research, and learning that shaped how I build.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16 items-start">
+          {/* Experience Column */}
+          <div className="lg:col-span-7 space-y-8">
+            <div className="flex items-center gap-3 text-xs uppercase tracking-[0.24em] font-semibold text-primary/90">
+              <span className="h-px w-6 bg-primary/60" />
+              <span>Work & Research</span>
+            </div>
+
+            {workExperience.map((work) => (
+              <motion.div
+                key={work.id}
+                className="group relative overflow-hidden rounded-2xl border border-foreground/10 bg-card/30 p-7 sm:p-9 backdrop-blur-md transition-all duration-300 hover:border-primary/35 hover:bg-card/45 hover:shadow-[0_16px_48px_hsl(var(--primary)/0.08)]"
+                whileHover={{ y: -4, transition: { duration: 0.2 } }}
+              >
+                <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-primary/40 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+
+                <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-3 mb-3">
+                  <div>
+                    <h3 className="font-serif text-2xl sm:text-3xl font-normal text-white tracking-wide">
+                      {work.role}
+                    </h3>
+                    <div className="mt-1 flex flex-wrap items-center gap-x-2 text-sm">
+                      <span className="font-semibold text-primary">{work.organization}</span>
+                      <span className="text-muted-foreground/60">•</span>
+                      <span className="text-muted-foreground font-light">{work.department}</span>
+                    </div>
+                    <p className="text-xs text-muted-foreground/80 mt-0.5">{work.university}</p>
+                  </div>
+
+                  <span className="inline-flex shrink-0 items-center gap-1.5 self-start sm:self-auto rounded-full border border-primary/25 bg-primary/10 px-3.5 py-1 text-xs font-semibold text-primary whitespace-nowrap">
+                    {work.period}
+                  </span>
+                </div>
+
+                <div className="my-6 h-px w-full bg-foreground/10" />
+
+                <ul className="space-y-3.5 mb-8">
+                  {work.responsibilities.map((resp, idx) => (
+                    <li key={idx} className="flex items-start gap-3 text-sm font-light leading-relaxed text-muted-foreground">
+                      <span className="mt-1.5 flex h-1.5 w-1.5 shrink-0 rounded-full bg-primary/70 ring-4 ring-primary/15" />
+                      <span>{resp}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="border-t border-foreground/10 pt-5">
+                  <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/70 mb-3">
+                    Technologies
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {work.technologies.map((tech) => (
+                      <span
+                        key={tech}
+                        className="inline-flex items-center rounded-md border border-foreground/10 bg-background/50 px-3 py-1 text-xs font-medium text-foreground/80 transition-all hover:border-primary/40 hover:text-primary"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Education Column */}
+          <div className="lg:col-span-5 space-y-8">
+            <div className="flex items-center gap-3 text-xs uppercase tracking-[0.24em] font-semibold text-primary/90">
+              <span className="h-px w-6 bg-primary/60" />
+              <span>Academic Foundation</span>
+            </div>
+
+            <div className="relative pl-7 sm:pl-9 space-y-8 before:absolute before:left-[11px] sm:before:left-[15px] before:top-3 before:bottom-3 before:w-px before:bg-gradient-to-b before:from-primary/60 before:via-primary/30 before:to-primary/10">
+              {educationExperience.map((edu, idx) => {
+                const isCurrent = !!edu.status;
+                return (
+                  <motion.div
+                    key={edu.id}
+                    className="relative group"
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.5, delay: idx * 0.12 }}
+                    whileHover={{ y: -3, transition: { duration: 0.2 } }}
+                  >
+                    <div
+                      className={`absolute -left-[27px] sm:-left-[35px] top-2 flex h-6 w-6 items-center justify-center rounded-full border bg-background transition-all duration-300 ${
+                        isCurrent
+                          ? "border-primary/60 bg-primary/20 ring-4 ring-primary/15 text-primary shadow-[0_0_12px_hsl(var(--primary)/0.4)]"
+                          : "border-foreground/20 text-muted-foreground group-hover:border-primary/40 group-hover:text-primary"
+                      }`}
+                    >
+                      <span
+                        className={`h-2 w-2 rounded-full ${
+                          isCurrent ? "bg-primary animate-pulse" : "bg-muted-foreground/60 group-hover:bg-primary"
+                        }`}
+                      />
+                    </div>
+
+                    <div
+                      className={`rounded-2xl border p-6 backdrop-blur-md transition-all duration-300 ${
+                        isCurrent
+                          ? "border-primary/25 bg-card/40 hover:border-primary/45 hover:bg-card/55 shadow-[0_8px_30px_hsl(var(--primary)/0.06)]"
+                          : "border-foreground/10 bg-card/25 hover:border-foreground/20 hover:bg-card/40"
+                      }`}
+                    >
+                      <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1.5">
+                        <h4 className="text-base sm:text-lg font-semibold text-white">
+                          {edu.degree}
+                        </h4>
+                        <span className="text-xs font-semibold text-primary/90 whitespace-nowrap">
+                          {edu.period}
+                        </span>
+                      </div>
+
+                      <p className="text-xs font-light text-muted-foreground mb-3">
+                        {edu.institution}
+                      </p>
+
+                      <div className="flex flex-wrap items-center gap-2 mt-4 pt-3 border-t border-foreground/10">
+                        {edu.status && (
+                          <span className="inline-flex items-center rounded-full border border-primary/30 bg-primary/15 px-2.5 py-0.5 text-[11px] font-semibold text-primary">
+                            {edu.status}
+                          </span>
+                        )}
+                        <span className="inline-flex items-center rounded-md border border-foreground/10 bg-card/60 px-2.5 py-0.5 text-xs font-medium text-foreground">
+                          {edu.grade}
+                        </span>
+                      </div>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </motion.div>
     </section>
   );
 }
@@ -778,12 +930,22 @@ function CustomCursor() {
 }
 
 export function PortfolioPage() {
+  useEffect(() => {
+    if (window.location.hash) {
+      const id = window.location.hash.replace("#", "");
+      setTimeout(() => {
+        scrollToSection(id);
+      }, 150);
+    }
+  }, []);
+
   return (
     <main className="min-h-screen overflow-hidden bg-background text-foreground">
       <CustomCursor />
       <FloatingNav />
       <HeroSection />
       <AboutSection />
+      <ExperienceSection />
       <SkillsSection />
       <ProjectsSection />
       <OthersSection />

@@ -7,9 +7,9 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { CursorAura } from "@/components/CursorAura";
 import { InitialLoader } from "@/components/InitialLoader";
 import { Navigation } from "@/components/Navigation";
+import { Navigate } from "react-router-dom";
 import Achievements from "./pages/Achievements";
 import Certificates from "./pages/Certificates";
-import Experience from "./pages/Experience";
 import Guestbook from "./pages/Guestbook";
 import Projects from "./pages/Projects";
 import ProjectCaseStudy from "./pages/ProjectCaseStudy";
@@ -38,7 +38,7 @@ const App = () => {
                 <Route path="/" element={<Index />} />
                 <Route path="/achievements" element={<Achievements />} />
                 <Route path="/certificates" element={<Certificates />} />
-                <Route path="/experience" element={<Experience />} />
+                <Route path="/experience" element={<Navigate to="/#experience" replace />} />
                 <Route path="/guestbook" element={<Guestbook />} />
                 <Route path="/projects" element={<Projects />} />
                 <Route path="/projects/:slug" element={<ProjectCaseStudy />} />
