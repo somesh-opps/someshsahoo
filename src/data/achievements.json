@@ -137,18 +137,42 @@
     "role": "Team Lead · Full-Stack Developer",
     "highlights": [
       "Competed against multiple project teams",
-      "Evaluated by UEM Kolkata faculty and judges"
+      "Evaluated by UEM Kolkata faculty and Industry Experts"
     ],
     "project": {
-      "title": "",
-      "description": "",
-      "problem": "",
-      "solution": "",
-      "features": [],
-      "technologies": [],
-      "role": "",
-      "contribution": [],
-      "results": [],
+      "title": "Child Safety System",
+      "description": "AI-powered child safety and attendance system combining facial recognition, RFID authorization, and guardian verification for secure check-in and check-out.",
+      "problem": "Manual attendance and child pickup processes are slow, error-prone, and difficult to audit. Systems that rely only on ID cards or staff memory can be vulnerable to credential sharing, lost cards, and unauthorized guardian pickup. Fragmented attendance, hardware, and notification systems also make real-time monitoring difficult.",
+    "solution": "A multi-layer verification platform that combines facial recognition with RFID authorization and guardian verification. Student events are processed through a centralized FastAPI backend, persisted in MongoDB Atlas, and broadcast to a React dashboard through WebSockets, while notification and hardware integrations provide real-time operational feedback.",
+      "features": [
+        "Multi-layer verification with facial recognition and RFID",
+        "Centralized FastAPI backend for event processing",
+        "WebSocket-based real-time dashboard updates",
+        "Guardian verification workflow",
+        "Hardware integration for physical interaction",
+        "Secure data storage and event logging"
+      ],
+      "technologies": [
+        "FastAPI",
+        "MongoDB Atlas",
+        "WebSockets",
+        "React",
+        "C++",
+        "Hardware Integration"
+      ],
+      "role": "Team Lead · Full-Stack Developer",
+      "contribution": [
+        "Implemented facial recognition and RFID workflows",
+        "Built the FastAPI backend and WebSocket broadcast system",
+        "Developed the React dashboard for real-time monitoring",
+        "Integrated hardware components for physical interaction",
+        "Designed the guardian verification flow and security policies"
+      ],
+      "results": [
+        "1st place winner at the Innovation Battle Project Competition",
+        "Fully functional system combining facial recognition, RFID, and guardian verification",
+        "Real-time dashboard with WebSocket updates and hardware integration"
+      ],
       "image": "",
       "gallery": [],
       "links": {
@@ -159,7 +183,7 @@
     },
     "links": {
       "website": "",
-      "github": "",
+      "github": "https://github.com/somesh-opps/Child-Safety-System",
       "demo": "",
       "video": ""
     }
