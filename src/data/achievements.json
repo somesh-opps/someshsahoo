@@ -5,17 +5,21 @@
     "type": "hackathon",
     "featured": true,
     "title": "Winner — HexaFalls 2",
-    "shortDescription": "Won 1st place at the 36-hour hackathon organized by JIS University.",
+    "shortDescription": "Won at the 36-hour hackathon organized by JIS University.",
     "date": "2026",
     "organization": "JIS University",
     "event": "HexaFalls 2",
-    "result": "Winner · 1st Place",
+    "result": "Winner",
     "images": [],
     "certificate": "",
+    "certificates": [
+      "Hexafalls.jpg",
+      "Hexafalls2.jpg"
+    ],
     "description": "",
     "role": "Team Lead · Full-Stack Developer",
     "team": {
-      "size": 3,
+      "size": 4,
       "members": []
     },
     "problem": "Campus security and emergency response systems are fragmented — fire alarms, CCTV feeds, and motion sensors operate in isolation, making it impossible to get a unified real-time view of an unfolding incident.",
@@ -59,31 +63,46 @@
     "type": "hackathon",
     "featured": true,
     "title": "Winner — Codexify",
-    "shortDescription": "Won 1st place at the 8-hour Codexify hackathon by Urekon at UEM Kolkata.",
-    "date": "2026",
+    "shortDescription": "Won at the 8-hour Codexify hackathon by Urekon at UEM Kolkata.",
+    "date": "2025",
     "organization": "UEM Kolkata · Urekon",
     "event": "Codexify",
-    "result": "Winner · 1st Place",
+    "result": "Winner",
     "images": [],
     "certificate": "",
     "certificates": [
       "Codexify.pdf",
       "Codexify_participation.pdf"
     ],
-    "description": "",
-    "role": "Full-Stack Developer",
+    "description": "Built and presented a functional software project within an 8-hour competitive window at Urekon, UEM Kolkata's annual technical festival.",
+    "role": "Team Lead · Full-Stack Developer",
     "team": {
-      "size": 3,
+      "size": 4,
       "members": []
     },
-    "problem": "",
-    "solution": "",
+    "problem": "Farmers need a simple and accessible way to identify crop diseases and receive reliable, personalized agricultural guidance, especially across diverse regional languages.",
+    "solution": "CropIntel combines computer vision, LLMs, Gemini AI, and a full-stack mobile backend to provide image-based disease analysis, intelligent farming chat, personalized news, and multilingual agricultural support through a single Flutter application.",
     "project": {
       "title": "",
-      "description": "Built and presented a functional software project within an 8-hour competitive window at Urekon, UEM Kolkata's annual technical festival.",
-      "features": [],
-      "technologies": [],
-      "github": "",
+      "description": "CropIntel is a full-stack AI-powered mobile platform that brings intelligent crop analysis and agricultural guidance directly to farmers. By combining Llama 3.2 Vision and Gemini AI, it enables image-based disease detection, intelligent farming chat, and AI-powered agricultural insights, with support for 10+ Indian regional languages. Built with on-device image analysis and a secure cloud backend, CropIntel transforms complex agricultural data into practical, real-time guidance from a farmer’s phone.",
+      "features": [
+        "Llama 3.2 Vision-based imag  e analysis for plant disease detection",
+        "Gemini AI-powered intelligent agricultural chat assistant",
+        "Support for 10+ Indian regional languages",
+        "Secure cloud backend with real-time data sync",
+        "AI-driven agricultural news and insights personalization",
+        "Farmer-friendly mobile interface with voice input"
+      ],
+      "technologies": [
+        "Flutter",
+        "Llama 3.2 Vision",
+        "Gemini AI",
+        "FastAPI",
+        "MongoDB Atlas",
+        "Python",
+        "C++"
+      ],
+      "github": "https://github.com/somesh-opps/CropIntel",
       "demo": "",
       "video": ""
     },
@@ -93,7 +112,7 @@
       "Judged at UEM Kolkata's annual Urekon festival"
     ],
     "links": {
-      "github": "",
+      "github": "https://github.com/somesh-opps/CropIntel",
       "demo": "",
       "video": ""
     }
@@ -101,10 +120,10 @@
   {
     "id": "innovation-battle",
     "order": 3,
-    "type": "competition",
+    "type": "project-competition",
     "featured": true,
     "title": "Winner — Innovation Battle",
-    "shortDescription": "Won the Innovation Battle Project Competition at UEM Kolkata.",
+    "shortDescription": "Won 1st place at the Innovation Battle Project Competition at UEM Kolkata.",
     "date": "2025",
     "organization": "UEM Kolkata",
     "event": "Innovation Battle Project Competition",
@@ -115,12 +134,31 @@
       "Innovation Battle.jpg"
     ],
     "description": "Competed in UEM Kolkata's Innovation Battle — a project competition where teams present fully built technical projects for evaluation by faculty and industry judges.",
-    "role": "",
+    "role": "Team Lead · Full-Stack Developer",
     "highlights": [
       "Competed against multiple project teams",
       "Evaluated by UEM Kolkata faculty and judges"
     ],
+    "project": {
+      "title": "",
+      "description": "",
+      "problem": "",
+      "solution": "",
+      "features": [],
+      "technologies": [],
+      "role": "",
+      "contribution": [],
+      "results": [],
+      "image": "",
+      "gallery": [],
+      "links": {
+        "github": "",
+        "demo": "",
+        "video": ""
+      }
+    },
     "links": {
+      "website": "",
       "github": "",
       "demo": "",
       "video": ""

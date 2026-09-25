@@ -103,16 +103,25 @@ export interface Certification {
   url?: string;
 }
 
-export type AchievementType = "hackathon" | "competition" | "academic" | "research" | "personal" | "award" | "conference" | "tech-talk" | "bootcamp" | "workshop";
+export type AchievementType = "hackathon" | "project-competition" | "competition" | "academic" | "research" | "personal" | "award" | "conference" | "tech-talk" | "bootcamp" | "workshop";
 
 export interface AchievementProject {
   title?: string;
   description?: string;
+  problem?: string;
+  solution?: string;
   features?: string[];
   technologies?: string[];
+  techStack?: string[];
+  role?: string;
+  contribution?: string[];
+  results?: string[];
+  image?: string;
+  gallery?: string[];
   github?: string;
   demo?: string;
   video?: string;
+  links?: AchievementLinks;
 }
 
 export interface AchievementTeam {
@@ -141,7 +150,9 @@ export interface Achievement {
   location?: string;
   result?: string;
   images?: string[];
-  certificate?: string;
+  /** Single cert filename (legacy) OR array of cert filenames */
+  certificate?: string | string[];
+  /** Multiple cert filenames (preferred multi-cert form) */
   certificates?: string[];
   description?: string;
   role?: string;

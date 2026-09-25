@@ -14,6 +14,7 @@ const fadeUp = {
 
 const TYPE_LABELS: Record<string, string> = {
   hackathon:   "Hackathon",
+  "project-competition": "Project Competition",
   competition: "Competition",
   academic:    "Academic",
   research:    "Research",
@@ -28,6 +29,7 @@ const TYPE_LABELS: Record<string, string> = {
 /** Subtle accent color per type — all derived from existing CSS vars */
 const TYPE_ACCENT: Record<string, string> = {
   hackathon:   "text-primary border-primary/30 bg-primary/10",
+  "project-competition": "text-[hsl(var(--project-orange))] border-[hsl(var(--project-orange))/0.3] bg-[hsl(var(--project-orange))/0.08]",
   competition: "text-[hsl(var(--project-orange))] border-[hsl(var(--project-orange))/0.3] bg-[hsl(var(--project-orange))/0.08]",
   academic:    "text-[hsl(var(--project-green))] border-[hsl(var(--project-green))/0.3] bg-[hsl(var(--project-green))/0.08]",
   research:    "text-[hsl(var(--neon-blue))] border-[hsl(var(--neon-blue))/0.3] bg-[hsl(var(--neon-blue))/0.08]",

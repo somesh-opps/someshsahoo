@@ -126,7 +126,34 @@ function LinksBar({ links, github, demo, video }: {
 
 /* ── Type-specific content renderers ────────────────────────────────── */
 
-function HackathonContent({ a }: { a: Achievement }) {
+function ProjectBasedContent({ a }: { a: Achievement }) {
+  const p = a.project;
+
+  const pGh = p?.github || p?.links?.github || "";
+  const pDm = p?.demo || p?.links?.demo || "";
+  const pVd = p?.video || p?.links?.video || "";
+  
+  const aGh = a.links?.github || "";
+  const aDm = a.links?.demo || "";
+  const aVd = a.links?.video || "";
+  const aWs = a.links?.website || "";
+  const aEv = a.links?.event || "";
+
+  // Deduplicate: prefer project links.
+  const finalGh = pGh || aGh;
+  const finalDm = pDm || aDm;
+  const finalVd = pVd || aVd;
+
+  const hasAnyLinks = finalGh || finalDm || finalVd || aWs || aEv;
+  const hasProjectLinks = finalGh || finalDm || finalVd;
+
+  const problem = p?.problem || a.problem;
+  const solution = p?.solution || a.solution;
+  const role = p?.role || a.role;
+  const contribution = p?.contribution || a.contributions;
+  const techStack = p?.technologies || p?.techStack;
+  const projectImages = [p?.image, ...(p?.gallery || [])].filter(Boolean) as string[];
+
   return (
     <>
       {/* Image gallery */}
@@ -136,39 +163,50 @@ function HackathonContent({ a }: { a: Achievement }) {
         </div>
       )}
 
-      {/* What I built */}
-      {a.project?.description && (
+      {/* Overview */}
+      {a.description && (
         <div className="mb-12">
-          <SectionHeading>What I Built</SectionHeading>
+          <SectionHeading>Overview</SectionHeading>
           <p className="font-light leading-relaxed text-muted-foreground md:text-lg">
-            {a.project.description}
+            {a.description}
           </p>
         </div>
       )}
 
-      {/* Problem / Solution */}
-      {(a.problem || a.solution) && (
-        <div className="mb-12 grid gap-8 md:grid-cols-2">
-          {a.problem && (
-            <div>
-              <SectionHeading>Problem</SectionHeading>
-              <p className="font-light leading-relaxed text-muted-foreground">{a.problem}</p>
-            </div>
-          )}
-          {a.solution && (
-            <div>
-              <SectionHeading>Solution</SectionHeading>
-              <p className="font-light leading-relaxed text-muted-foreground">{a.solution}</p>
-            </div>
+      {/* What I built / Project */}
+      {(p?.title || p?.description) && (
+        <div className="mb-12">
+          <SectionHeading>{a.type === "project-competition" ? "The Project" : "What I Built"}</SectionHeading>
+          {p?.title && <h4 className="mb-2 text-lg font-medium text-foreground">{p.title}</h4>}
+          {p?.description && (
+            <p className="font-light leading-relaxed text-muted-foreground md:text-lg">
+              {p.description}
+            </p>
           )}
         </div>
       )}
 
+      {/* Problem */}
+      {problem && (
+        <div className="mb-12">
+          <SectionHeading>Problem</SectionHeading>
+          <p className="font-light leading-relaxed text-muted-foreground">{problem}</p>
+        </div>
+      )}
+
+      {/* Solution */}
+      {solution && (
+        <div className="mb-12">
+          <SectionHeading>Solution</SectionHeading>
+          <p className="font-light leading-relaxed text-muted-foreground">{solution}</p>
+        </div>
+      )}
+
       {/* My Role */}
-      {a.role && (
+      {role && (
         <div className="mb-12">
           <SectionHeading>My Role</SectionHeading>
-          <p className="text-sm font-medium text-foreground/90 md:text-base">{a.role}</p>
+          <p className="text-sm font-medium text-foreground/90 md:text-base">{role}</p>
         </div>
       )}
 
@@ -189,27 +227,51 @@ function HackathonContent({ a }: { a: Achievement }) {
         </div>
       )}
 
+      {/* My Contribution */}
+      {contribution && contribution.length > 0 && (
+        <div className="mb-12">
+          <SectionHeading>My Contribution</SectionHeading>
+          <BulletList items={contribution} />
+        </div>
+      )}
+
       {/* Key Features */}
-      {a.project?.features && a.project.features.length > 0 && (
+      {p?.features && p.features.length > 0 && (
         <div className="mb-12">
           <SectionHeading>Key Features</SectionHeading>
-          <BulletList items={a.project.features} />
+          <BulletList items={p.features} />
         </div>
       )}
 
       {/* Tech Stack */}
-      {a.project?.technologies && a.project.technologies.length > 0 && (
+      {techStack && techStack.length > 0 && (
         <div className="mb-12">
           <SectionHeading>Tech Stack</SectionHeading>
-          <TechList items={a.project.technologies} />
+          <TechList items={techStack} />
         </div>
       )}
 
-      {/* My Contribution */}
-      {a.contributions && a.contributions.length > 0 && (
+      {/* Project Results */}
+      {p?.results && p.results.length > 0 && (
         <div className="mb-12">
-          <SectionHeading>My Contribution</SectionHeading>
-          <BulletList items={a.contributions} />
+          <SectionHeading>Project Results</SectionHeading>
+          <BulletList items={p.results} />
+        </div>
+      )}
+
+      {/* Project Gallery */}
+      {projectImages.length > 0 && (
+        <div className="mb-12">
+          <SectionHeading>Project Gallery</SectionHeading>
+          <AchievementGallery images={projectImages} title={p?.title || a.title} />
+        </div>
+      )}
+
+      {/* Result Badge / Fallback Result Text */}
+      {a.result && (!p?.results || p.results.length === 0) && (
+        <div className="mb-12">
+          <SectionHeading>Result</SectionHeading>
+          <p className="font-light leading-relaxed text-foreground font-medium">{a.result}</p>
         </div>
       )}
 
@@ -222,10 +284,10 @@ function HackathonContent({ a }: { a: Achievement }) {
       )}
 
       {/* Links */}
-      {a.links && (
+      {hasAnyLinks && (
         <div className="mb-12">
-          <SectionHeading>Links</SectionHeading>
-          <LinksBar links={a.links} />
+          <SectionHeading>{hasProjectLinks ? "Project Links" : "Links"}</SectionHeading>
+          <LinksBar links={{ github: finalGh, demo: finalDm, video: finalVd, website: aWs, event: aEv }} />
         </div>
       )}
     </>
@@ -615,7 +677,8 @@ function WorkshopContent({ a }: { a: Achievement }) {
 
 function TypeContent({ a }: { a: Achievement }) {
   switch (a.type) {
-    case "hackathon":   return <HackathonContent a={a} />;
+    case "hackathon":
+    case "project-competition": return <ProjectBasedContent a={a} />;
     case "competition": return <CompetitionContent a={a} />;
     case "academic":    return <AcademicContent a={a} />;
     case "research":    return <ResearchContent a={a} />;
@@ -625,13 +688,14 @@ function TypeContent({ a }: { a: Achievement }) {
     case "tech-talk":   return <TechTalkContent a={a} />;
     case "bootcamp":    return <BootcampContent a={a} />;
     case "workshop":    return <WorkshopContent a={a} />;
-    default:            return <HackathonContent a={a} />;
+    default:            return <ProjectBasedContent a={a} />;
   }
 }
 
 /* ── Type label display ─────────────────────────────────────────────── */
 const TYPE_LABELS: Record<string, string> = {
   hackathon:   "Hackathon",
+  "project-competition": "Project Competition",
   competition: "Competition",
   academic:    "Academic",
   research:    "Research",
@@ -947,9 +1011,20 @@ function AchCertLightbox({
 }
 
 function CertificateGallery({ a }: { a: Achievement }) {
-  const certs = [...(a.certificates || [])];
-  if (a.certificate && !certs.includes(a.certificate)) {
-    certs.push(a.certificate);
+  // Normalise: `certificates` is the canonical array field.
+  // `certificate` is legacy and may be a string OR an array (user convenience).
+  const certs: string[] = [...(a.certificates || [])];
+
+  if (a.certificate) {
+    if (Array.isArray(a.certificate)) {
+      // User wrote certificate: ["a.pdf", "b.pdf"] — spread all entries
+      for (const f of a.certificate) {
+        if (f && !certs.includes(f)) certs.push(f);
+      }
+    } else if (typeof a.certificate === "string" && a.certificate.trim()) {
+      // User wrote certificate: "a.pdf" — single string
+      if (!certs.includes(a.certificate)) certs.push(a.certificate);
+    }
   }
 
   const [activeCert, setActiveCert] = useState<string | null>(null);
