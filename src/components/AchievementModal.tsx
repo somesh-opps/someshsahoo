@@ -1,8 +1,39 @@
-import { useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { X, Github, ExternalLink, Video, Globe, Calendar } from "lucide-react";
+import { X, Github, ExternalLink, Video, Globe, Calendar, Download, FileText, ImageOff, AlertTriangle, Maximize2, ZoomIn, ZoomOut, RotateCcw, ChevronLeft, ChevronRight } from "lucide-react";
+import { Document, Page, pdfjs } from "react-pdf";
+import "react-pdf/dist/Page/AnnotationLayer.css";
+import "react-pdf/dist/Page/TextLayer.css";
 import { Achievement } from "@/data";
 import { AchievementGallery } from "./AchievementCollage";
+import { resolveCertificateAsset } from "@/lib/certificateAssets";
+
+pdfjs.GlobalWorkerOptions.workerSrc = new URL(
+  "pdfjs-dist/build/pdf.worker.min.mjs",
+  import.meta.url
+).toString();
+
+const achAssetGlob = import.meta.glob<string>(
+  "../assets/achievements/*.{pdf,PDF,png,PNG,jpg,JPG,jpeg,JPEG,webp,WEBP}",
+  { eager: true, query: "?url", import: "default" }
+);
+
+function resolveAchCert(filename: string) {
+  if (!filename) return null;
+  const basename = filename.split("/").pop();
+  const url = achAssetGlob[`../assets/achievements/${basename}`];
+  
+  if (!url) {
+    // Fallback to checking main certifications folder
+    const fallback = resolveCertificateAsset(basename!);
+    if (fallback) return fallback;
+    return null;
+  }
+  
+  const type = basename!.toLowerCase().endsWith(".pdf") ? "pdf" : "image";
+  return { filename: basename!, url, type };
+}
+
 
 /* ── helpers ─────────────────────────────────────────────────────────── */
 
@@ -697,6 +728,9 @@ export function AchievementModal({ achievement: a, onClose }: AchievementModalPr
                 {/* Type-specific body */}
                 <TypeContent a={a} />
 
+                {/* Certificates / Evidence Section */}
+                <CertificateGallery a={a} />
+
               </div>
             </div>
           </motion.div>
@@ -705,3 +739,275 @@ export function AchievementModal({ achievement: a, onClose }: AchievementModalPr
     </AnimatePresence>
   );
 }
+
+/* ── Certificate Viewer ────────────────────────────────────────────────── */
+
+function PdfFitPage({ className = "", onLoadError }: { className?: string; onLoadError?: (e: Error) => void }) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [dimensions, setDimensions] = useState({ width: 0, height: 0 });
+  const [pageOriginalSize, setPageOriginalSize] = useState<{ width: number; height: number } | null>(null);
+
+  useEffect(() => {
+    if (!containerRef.current) return;
+    const observer = new ResizeObserver((entries) => {
+      if (entries[0]) {
+        setDimensions({ width: entries[0].contentRect.width, height: entries[0].contentRect.height });
+      }
+    });
+    observer.observe(containerRef.current);
+    const rect = containerRef.current.getBoundingClientRect();
+    setDimensions({ width: rect.width, height: rect.height });
+    return () => observer.disconnect();
+  }, []);
+
+  const fitScale = (pageOriginalSize && dimensions.width > 0 && dimensions.height > 0)
+    ? Math.min(dimensions.width / pageOriginalSize.width, dimensions.height / pageOriginalSize.height)
+    : null;
+
+  return (
+    <div ref={containerRef} className="flex h-full w-full items-center justify-center overflow-hidden">
+      <Page
+        pageNumber={1}
+        scale={fitScale || 0.01}
+        renderTextLayer={false}
+        renderAnnotationLayer={false}
+        onLoadError={onLoadError}
+        onLoadSuccess={(page: any) => {
+          const viewport = page.getViewport({ scale: 1 });
+          setPageOriginalSize({ width: viewport.width, height: viewport.height });
+        }}
+        className={`${className} ${fitScale ? "opacity-100" : "opacity-0"} transition-opacity duration-300`}
+        loading={
+          <div className="flex h-full w-full flex-col items-center justify-center gap-3 text-muted-foreground">
+            <div className="h-6 w-6 animate-spin rounded-full border-2 border-foreground/10 border-t-primary" />
+          </div>
+        }
+      />
+    </div>
+  );
+}
+
+function PdfPagePreview({ url }: { url: string }) {
+  const [loadError, setLoadError] = useState(false);
+  if (loadError) {
+    return (
+      <div className="flex flex-col items-center justify-center gap-4 py-16 text-center text-muted-foreground w-full h-full">
+        <AlertTriangle className="h-10 w-10 text-primary/40" />
+        <p className="font-serif text-lg font-semibold text-foreground/50">Unable to render PDF preview</p>
+      </div>
+    );
+  }
+  return (
+    <Document
+      file={url}
+      onLoadError={() => setLoadError(true)}
+      loading={
+        <div className="flex items-center justify-center py-20 w-full h-full">
+          <div className="h-8 w-8 animate-spin rounded-full border-2 border-foreground/10 border-t-primary" />
+        </div>
+      }
+      className="flex h-full w-full items-center justify-center"
+    >
+      <PdfFitPage className="shadow-[0_30px_80px_hsl(0_0%_0%/0.5)]" onLoadError={() => setLoadError(true)} />
+    </Document>
+  );
+}
+
+function AchCertLightbox({
+  certFilename,
+  allCerts,
+  onClose,
+  onNavigate,
+}: {
+  certFilename: string;
+  allCerts: string[];
+  onClose: () => void;
+  onNavigate: (filename: string) => void;
+}) {
+  const [zoom, setZoom] = useState(1);
+  const currentIndex = allCerts.indexOf(certFilename);
+  const hasPrev = currentIndex > 0;
+  const hasNext = currentIndex < allCerts.length - 1;
+  const asset = resolveAchCert(certFilename);
+
+  useEffect(() => {
+    setZoom(1);
+  }, [certFilename]);
+
+  useEffect(() => {
+    const handler = (e: KeyboardEvent) => {
+      if (e.key === "Escape") { onClose(); return; }
+      if (e.key === "ArrowLeft" && hasPrev) onNavigate(allCerts[currentIndex - 1]);
+      if (e.key === "ArrowRight" && hasNext) onNavigate(allCerts[currentIndex + 1]);
+      if ((e.key === "+" || e.key === "=") && zoom < 3) setZoom((z) => Math.min(3, z + 0.25));
+      if (e.key === "-" && zoom > 0.5) setZoom((z) => Math.max(0.5, z - 0.25));
+      if (e.key === "0") setZoom(1);
+    };
+    window.addEventListener("keydown", handler);
+    return () => window.removeEventListener("keydown", handler);
+  }, [certFilename, currentIndex, hasPrev, hasNext, allCerts, onClose, onNavigate, zoom]);
+
+  const handleWheel = useCallback((e: React.WheelEvent) => {
+    e.preventDefault();
+    const delta = e.deltaY > 0 ? -0.25 : 0.25;
+    setZoom((z) => Math.min(3, Math.max(0.5, z + delta)));
+  }, []);
+
+  if (!asset) return null;
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.2 }}
+      className="fixed inset-0 z-[300] flex flex-col bg-background/95 backdrop-blur-xl"
+      onClick={onClose}
+    >
+      {/* Top bar */}
+      <div className="relative flex shrink-0 items-center justify-between px-4 py-4 sm:px-6" onClick={(e) => e.stopPropagation()}>
+        <div className="min-w-0 pr-4">
+          <span className="block text-[10px] font-bold uppercase tracking-widest text-primary/80">
+            Certificate / Evidence
+          </span>
+          <h2 className="truncate text-sm font-semibold text-foreground/90 sm:text-base">
+            {asset.filename}
+          </h2>
+        </div>
+        <div className="flex shrink-0 items-center gap-1.5">
+          <div className="hidden items-center gap-1 sm:flex">
+            <button onClick={() => setZoom((z) => Math.max(0.5, z - 0.25))} className="flex h-8 w-8 items-center justify-center rounded-full text-foreground/60 transition hover:bg-white/5 hover:text-foreground">
+              <ZoomOut className="h-4 w-4" />
+            </button>
+            <span className="w-10 text-center text-xs tabular-nums text-foreground/40">{Math.round(zoom * 100)}%</span>
+            <button onClick={() => setZoom((z) => Math.min(3, z + 0.25))} className="flex h-8 w-8 items-center justify-center rounded-full text-foreground/60 transition hover:bg-white/5 hover:text-foreground">
+              <ZoomIn className="h-4 w-4" />
+            </button>
+            {zoom !== 1 && (
+              <button onClick={() => setZoom(1)} className="flex h-8 w-8 items-center justify-center rounded-full text-foreground/60 transition hover:bg-white/5 hover:text-foreground">
+                <RotateCcw className="h-3.5 w-3.5" />
+              </button>
+            )}
+          </div>
+          <div className="mx-1 hidden h-5 w-px bg-foreground/10 sm:block" />
+          <button onClick={onClose} className="flex h-9 w-9 items-center justify-center rounded-full border border-foreground/10 bg-white/5 text-foreground/70 backdrop-blur-sm transition hover:border-foreground/25 hover:text-foreground">
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+      </div>
+
+      {/* Main content */}
+      <div className="relative flex-1 overflow-hidden" onWheel={handleWheel} onClick={(e) => e.stopPropagation()}>
+        <motion.div className="flex h-full w-full items-center justify-center p-4 sm:p-8" animate={{ scale: zoom }} transition={{ type: "spring", bounce: 0, duration: 0.3 }}>
+          {asset.type === "pdf" ? (
+            <div className="h-full w-full max-w-5xl rounded-sm bg-white/5 p-2 shadow-2xl">
+              <PdfPagePreview url={asset.url} />
+            </div>
+          ) : (
+            <img src={asset.url} alt={asset.filename} className="max-h-full max-w-full rounded-md object-contain shadow-2xl" draggable={false} />
+          )}
+        </motion.div>
+        
+        {hasPrev && (
+          <button onClick={(e) => { e.stopPropagation(); onNavigate(allCerts[currentIndex - 1]); }} className="absolute left-4 top-1/2 -translate-y-1/2 flex h-12 w-12 items-center justify-center rounded-full bg-background/50 text-foreground/70 backdrop-blur-md transition hover:bg-background hover:text-foreground">
+            <ChevronLeft className="h-6 w-6" />
+          </button>
+        )}
+        {hasNext && (
+          <button onClick={(e) => { e.stopPropagation(); onNavigate(allCerts[currentIndex + 1]); }} className="absolute right-4 top-1/2 -translate-y-1/2 flex h-12 w-12 items-center justify-center rounded-full bg-background/50 text-foreground/70 backdrop-blur-md transition hover:bg-background hover:text-foreground">
+            <ChevronRight className="h-6 w-6" />
+          </button>
+        )}
+      </div>
+      
+      {/* Footer / Actions */}
+      <div className="flex shrink-0 items-center justify-between border-t border-foreground/10 bg-background/50 p-4 backdrop-blur-md" onClick={(e) => e.stopPropagation()}>
+        <div className="flex items-center gap-3">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-card">
+            {asset.type === "pdf" ? <FileText className="h-5 w-5 text-primary" /> : <ImageOff className="h-5 w-5 text-primary" />}
+          </div>
+          <div>
+            <p className="text-sm font-medium text-foreground">{asset.filename}</p>
+            <p className="text-xs text-muted-foreground uppercase tracking-wider">{asset.type}</p>
+          </div>
+        </div>
+        <div className="flex gap-2">
+          {asset.type === "pdf" && (
+            <a href={asset.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-2 text-sm font-medium text-primary transition hover:bg-primary/20">
+              <ExternalLink className="h-4 w-4" /> <span className="hidden sm:inline">Open PDF</span>
+            </a>
+          )}
+          <a href={asset.url} download={asset.filename} className="flex items-center gap-2 rounded-full border border-foreground/20 bg-card/40 px-4 py-2 text-sm font-medium text-foreground transition hover:border-foreground/40 hover:bg-card">
+            <Download className="h-4 w-4" /> <span className="hidden sm:inline">Download</span>
+          </a>
+        </div>
+      </div>
+    </motion.div>
+  );
+}
+
+function CertificateGallery({ a }: { a: Achievement }) {
+  const certs = [...(a.certificates || [])];
+  if (a.certificate && !certs.includes(a.certificate)) {
+    certs.push(a.certificate);
+  }
+
+  const [activeCert, setActiveCert] = useState<string | null>(null);
+
+  if (certs.length === 0) return null;
+
+  return (
+    <div className="mt-16 border-t border-foreground/10 pt-12">
+      <SectionHeading>Certificate / Evidence</SectionHeading>
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {certs.map((certFilename) => {
+          const asset = resolveAchCert(certFilename);
+          if (!asset) return null;
+
+          return (
+            <button
+              key={certFilename}
+              onClick={() => setActiveCert(certFilename)}
+              className="group relative flex aspect-[4/3] w-full flex-col overflow-hidden rounded-2xl border border-foreground/10 bg-card/30 text-left transition hover:border-primary/30 hover:shadow-[0_8px_30px_-12px_rgba(0,0,0,0.5)]"
+            >
+              <div className="relative flex-1 overflow-hidden bg-background/50 p-4">
+                {asset.type === "pdf" ? (
+                  <div className="pointer-events-none h-full w-full rounded shadow-md">
+                    <PdfPagePreview url={asset.url} />
+                  </div>
+                ) : (
+                  <img src={asset.url} alt={asset.filename} className="h-full w-full object-contain" />
+                )}
+                <div className="absolute inset-0 flex items-center justify-center bg-background/60 opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg">
+                    <Maximize2 className="h-5 w-5" />
+                  </div>
+                </div>
+              </div>
+              <div className="flex items-center gap-3 border-t border-foreground/10 bg-card/60 px-4 py-3">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-background">
+                  {asset.type === "pdf" ? <FileText className="h-4 w-4 text-muted-foreground" /> : <ImageOff className="h-4 w-4 text-muted-foreground" />}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-xs font-semibold text-foreground/90">{asset.filename}</p>
+                </div>
+              </div>
+            </button>
+          );
+        })}
+      </div>
+
+      <AnimatePresence>
+        {activeCert && (
+          <AchCertLightbox
+            certFilename={activeCert}
+            allCerts={certs}
+            onClose={() => setActiveCert(null)}
+            onNavigate={setActiveCert}
+          />
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+

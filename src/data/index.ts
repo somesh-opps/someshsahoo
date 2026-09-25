@@ -142,6 +142,7 @@ export interface Achievement {
   result?: string;
   images?: string[];
   certificate?: string;
+  certificates?: string[];
   description?: string;
   role?: string;
   team?: AchievementTeam;

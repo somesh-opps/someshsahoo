@@ -66,6 +66,10 @@
     "result": "Winner · 1st Place",
     "images": [],
     "certificate": "",
+    "certificates": [
+      "Codexify.pdf",
+      "Codexify_participation.pdf"
+    ],
     "description": "",
     "role": "Full-Stack Developer",
     "team": {
@@ -107,6 +111,9 @@
     "result": "Winner",
     "images": [],
     "certificate": "",
+    "certificates": [
+      "Innovation Battle.jpg"
+    ],
     "description": "Competed in UEM Kolkata's Innovation Battle — a project competition where teams present fully built technical projects for evaluation by faculty and industry judges.",
     "role": "",
     "highlights": [
