@@ -48,30 +48,40 @@
   },
   {
     "slug": "cropintel",
-    "title": "CropIntel",
+    "title": "CropIntel : Farmers Friend",
     "category": "AI / Smart Farming",
     "year": "2026",
     "order": 2,
     "featured": true,
     "shortDescription": "AI-powered smart farming assistant for crop disease detection and agricultural guidance.",
-    "description": "AI-powered smart farming assistant capable of crop disease detection and agricultural guidance. Integrated Llama 3.2 Vision and Gemini AI for image-based diagnosis and intelligent farming chat. Includes multilingual support for 10+ Indian regional languages.",
+    "description": "CropIntel is a full-stack AI-powered mobile platform that brings intelligent crop analysis and agricultural guidance directly to farmers. By combining Llama 3.2 Vision and Gemini AI, it enables image-based disease detection, intelligent farming chat, and AI-powered agricultural insights, with support for 10+ Indian regional languages. Built with on-device image analysis and a secure cloud backend, CropIntel transforms complex agricultural data into practical, real-time guidance from a farmer’s phone.",
     "role": "Team Lead · Full-Stack Developer",
-    "contributions": [],
-    "problem": "Small-scale farmers in India lack access to agricultural experts for timely crop disease diagnosis. Language barriers further limit their ability to use existing digital tools, as most are available only in English.",
-    "solution": "An AI-powered mobile assistant that uses on-device image analysis to diagnose crop diseases, provides agricultural guidance through an intelligent chat interface, and supports 10+ Indian regional languages — making expert-level farming advice accessible to rural farmers.",
+    "contributions": [
+      "Built the Flutter mobile application and core user experience",
+      "Developed the personalized agricultural news feed",
+      "Built the application backend using Flask and FastAPI",
+      "Designed and integrated the LLM pipeline using Llama 3.2 Vision and Ollama",
+      "Integrated Gemini-powered contextual agricultural news",
+      "Connected the application, AI services, and MongoDB backend into a unified workflow"
+    ],
+    "problem": "Farmers need a simple and accessible way to identify crop diseases and receive reliable, personalized agricultural guidance, especially across diverse regional languages.",
+    "solution": "CropIntel combines computer vision, LLMs, Gemini AI, and a full-stack mobile backend to provide image-based disease analysis, intelligent farming chat, personalized news, and multilingual agricultural support through a single Flutter application.",
     "features": [
-      "Image-based crop disease diagnosis",
-      "Intelligent farming chat interface",
-      "Multilingual support for 10+ Indian regional languages",
-      "Environmental monitoring via IoT sensors",
-      "Offline-capable local LLM inference"
+      "AI-powered crop disease diagnosis from leaf images",
+      "Context-aware agricultural chat interface with LLM reasoning",
+      "Gemini AI-powered personalized news feed",
+      "Multi-user management with Firebase Authentication",
+      "Multi-device synchronization across Android/iOS",
+      "Secure cloud backend with FastAPI and MongoDB Atlas",
+      "Real-time IoT sensor data integration",
+      "Offline-capable local LLM inference via Ollama"
     ],
     "techStack": [
       { "category": "AI/ML", "items": ["Llama 3.2 Vision", "Gemini AI", "Ollama"] },
       { "category": "Hardware", "items": ["ESP32", "BLE sensors"] },
       { "category": "Backend", "items": ["Flask/FastAPI", "Python"] },
-      { "category": "Database", "items": ["MongoDB Atlas"] },
-      { "category": "Frontend", "items": ["Flutter"] }
+      { "category": "Database", "items": ["MongoDB Atlas","Firebase"] },
+      { "category": "Frontend", "items": ["Flutter","Dart"] }
     ],
     "results": [
       "Multilingual support for 10+ Indian regional languages",
@@ -79,52 +89,157 @@
       "Integration of local LLM for privacy-preserving AI"
     ],
     "technologies": [
-      "Flutter", "Flask/FastAPI", "MongoDB Atlas",
+      "Flutter", "Flask/FastAPI", "MongoDB Atlas","Firebase Authentication",
       "Llama 3.2 Vision", "Gemini AI", "Ollama", "ESP32", "BLE"
     ],
     "image": "CropIntel.png",
     "gallery": [],
-    "github": "",
+    "github": "https://github.com/somesh-opps/CropIntel",
     "demo": "",
     "video": ""
   },
   {
     "slug": "ai-child-safety",
-    "title": "AI-Based Child Safety System",
-    "category": "Safety System",
+    "title": "Child Safety System",
+    "category": "AI / IoT / Safety",
     "year": "2025",
     "order": 3,
     "featured": true,
-    "shortDescription": "AI-powered child safety system for secure child and guardian verification using RFID and facial recognition.",
-    "description": "An intelligent AI-powered child safety system designed for secure child and guardian verification. Utilizes RFID alongside facial recognition for an automated check-in and check-out mechanism.",
-    "role": "",
-    "contributions": [],
-    "problem": "Schools and daycare centers lack robust systems to verify that only authorized guardians can pick up children. Manual processes are error-prone and create security vulnerabilities.",
-    "solution": "A dual-verification system combining RFID card scanning with facial recognition to ensure only registered guardians can check children in or out. Automated WhatsApp alerts notify parents instantly.",
+    "shortDescription": "AI-powered child safety and attendance system combining facial recognition, RFID authorization, and guardian verification for secure check-in and check-out.",
+    "description": "An intelligent child safety platform that combines AI-powered facial recognition, RFID-based authorization, guardian verification, and real-time monitoring to secure student attendance and child handovers. The system connects physical hardware with a FastAPI and MongoDB Atlas backend and a WebSocket-powered React dashboard for real-time operational visibility.",
+    "role": "Full-Stack & Computer Vision",
+    "contributions": [
+      "Developed the AI-powered facial recognition workflow for student identification",
+      "Built the attendance check-in and check-out workflow with guardian verification",
+      "Integrated Arduino and MFRC522 RFID hardware for physical authorization",
+      "Implemented the FastAPI backend for authentication, student management, attendance, and system control",
+      "Integrated MongoDB Atlas for student, guardian, attendance, and security-event data",
+      "Implemented WebSocket-based real-time event updates for the administrative dashboard",
+      "Integrated WhatsApp notifications and Google Sheets-based monitoring workflows",
+      "Implemented a software-only mock hardware mode for testing without physical devices"
+    ],
+    "problem": "Manual attendance and child pickup processes are slow, error-prone, and difficult to audit. Systems that rely only on ID cards or staff memory can be vulnerable to credential sharing, lost cards, and unauthorized guardian pickup. Fragmented attendance, hardware, and notification systems also make real-time monitoring difficult.",
+    "solution": "A multi-layer verification platform that combines facial recognition with RFID authorization and guardian verification. Student events are processed through a centralized FastAPI backend, persisted in MongoDB Atlas, and broadcast to a React dashboard through WebSockets, while notification and hardware integrations provide real-time operational feedback.",
     "features": [
-      "RFID and facial recognition dual verification",
-      "Secure child and guardian verification",
-      "WhatsApp alerts integration",
-      "Google Sheets audit trail",
-      "Automated check-in/check-out"
-    ],
+      "AI-powered facial recognition and student identification",
+      "RFID-based authorization using Arduino and MFRC522",
+      "Secure student check-in and check-out",
+      "Guardian verification during checkout",
+      "Real-time attendance and security event tracking",
+      "WebSocket-powered live dashboard updates",
+      "MongoDB Atlas cloud persistence",
+      "JWT authentication with bcrypt password hashing",
+      "Google Sheets integration",
+      "WhatsApp parent notifications",
+      "Mock hardware mode for software-only testing"
+  ],
     "techStack": [
-      { "category": "AI/ML", "items": ["OpenCV (facial recognition)"] },
-      { "category": "Hardware", "items": ["Arduino UNO R3", "MFRC522 RFID reader"] },
-      { "category": "Backend", "items": ["Python", "PySerial"] },
-      { "category": "Integration", "items": ["Google Sheets API", "WhatsApp alerts"] }
-    ],
+    {"category": "AI / ML","items": ["Python","DeepFace","Retina Face","FaceNet","dlib","OpenCV"]},
+    {"category": "Backend","items": ["FastAPI","Python","REST API","JWT","bcrypt"]},
+    {"category": "Frontend","items": ["React","TypeScript"]},
+    {"category": "Database","items": ["MongoDB Atlas"]},
+    {"category": "Real-Time","items": ["WebSockets"]},
+    {"category": "Hardware","items": ["Raspberry pi 4B","MFRC522 RFID Reader","16x2 I2C LCD"]},
+    {"category": "Integration","items": ["WhatsApp Notifications","PySerial"]}
+  ],
     "results": [],
     "technologies": [
-      "Arduino UNO R3", "MFRC522 RFID", "OpenCV",
-      "Google Sheets API", "WhatsApp alerts", "PySerial"
+      "Raspberry pi 4B", "RFID", "DeepFace",
+      "Retina Face", "FaceNet",
+      "OpenCV", "MongoDB Atlas", "WhatsApp alerts", "PySerial"
     ],
     "image": "Child_safety.png",
     "gallery": [],
-    "github": "",
+    "github": "https://github.com/somesh-opps/aibasedchildsafetysystem",
     "demo": "",
     "video": ""
   },
+  {
+  "slug": "a-larm",
+  "title": "A-LARM",
+  "category": "Space Tech / AI / Data Science",
+  "year": "2026",
+  "order": 4,
+  "featured": true,
+  "shortDescription": "AI-powered Aditya-L1 space-weather intelligence pipeline that transforms SWIS scientific telemetry into explainable anomaly and early-warning insights.",
+  "description": "A-LARM is an end-to-end space-weather intelligence system built around Aditya-L1 SWIS observations. It processes native CDF telemetry, extracts scientific plasma and energy-flux features, applies statistical and machine-learning anomaly detection, characterizes candidate disturbance events, and exposes structured intelligence through a FastAPI backend for Mission Control and Analytics interfaces.",
+  "role":"AI/ML & Backend Developer",
+
+  "contributions": [
+    "Implemented Isolation Forest-based multivariate anomaly detection",
+    "Developed candidate event grouping and event characterization logic",
+    "Designed the structured event JSON integration layer between the scientific pipeline and application backend",
+    "Developed the FastAPI backend architecture for telemetry, alerts, historical data, health, and intelligence endpoints",
+    "Integrated Groq-powered Llama intelligence for contextual briefings and root-cause explanations",
+    "Worked on the Mission Control and Analytics data flow for operational visualization and historical event replay"
+  ],
+  "problem": "Raw spacecraft telemetry is highly scientific and difficult to translate directly into actionable operational information. Operators need more than isolated measurements: they need a system that can identify unusual behavior, quantify its severity, explain the parameters driving the anomaly, and organize individual anomalous observations into meaningful disturbance events.",
+  "solution": "A-LARM creates a complete scientific-to-operational pipeline that ingests Aditya-L1 SWIS Level-2 CDF data, preserves its scientific metadata and physical meaning, performs preprocessing and feature engineering, combines statistical SDI scoring with Isolation Forest anomaly detection, groups anomalous observations into candidate events, characterizes their physical signatures, and exposes the resulting structured intelligence through a FastAPI backend for Mission Control and Analytics.",
+  "features": [
+    "Real Aditya-L1 SWIS Level-2 CDF data acquisition and processing",
+    "CDF-aware scientific variable extraction",
+    "Plasma parameter and energy-resolved flux analysis",
+    "Adaptive statistical Space-weather Disturbance Index (SDI)",
+    "Isolation Forest multivariate anomaly detection",
+    "Explainable anomaly scoring",
+    "Candidate disturbance event detection",
+    "Event characterization using plasma, flux, anomaly, and spacecraft context",
+    "Structured machine-readable event JSON",
+    "FastAPI backend for telemetry and intelligence services",
+    "Groq-powered Llama contextual briefings and root-cause explanations",
+    "Mission Control and Analytics interfaces",
+    "Historical event replay"
+  ],
+  "techStack": [
+    {"category": "Scientific Computing","items": ["Python","NumPy","Pandas","SciPy","CDFLib"]},
+    {"category": "AI / ML","items": ["Scikit-learn","Isolation Forest","Statistical Anomaly Detection","Space-weather Disturbance Index (SDI)"]},
+    {"category": "Backend","items": ["FastAPI","Python","Asyncio","Pydantic","Uvicorn"]},
+    {"category": "Database","items": ["MongoDB Atlas","Motor"]},
+    {"category": "LLM / AI Services","items": ["Groq API","Llama 3 70B"]},
+    {"category": "Data Processing","items": ["CDF","Feature Engineering","Time-Series Processing","Event Detection"]},
+    {"category": "Frontend","items": ["Mission Control","Analytics"]}
+  ],
+  "results": [
+    "30 Aditya-L1 SWIS Level-2 CDF files acquired through the PRADAN/ISSDC workflow",
+    "Scientific CDF structure, metadata, plasma variables, energy-resolved flux, sector-level measurements, and spacecraft-position data successfully inspected",
+    "17,275 time records across 50 energy bins identified in inspected energy-resolved SWIS data",
+    "Built a blended anomaly architecture combining statistical SDI scoring with Isolation Forest",
+    "Implemented explainable anomaly scoring with parameter-level contribution analysis",
+    "Converted anomaly streams into structured candidate disturbance events",
+    "Built an API-first backend architecture for telemetry, alerts, replay, and intelligence services"
+  ],
+
+  "technologies": [
+    "Python",
+    "NumPy",
+    "Pandas",
+    "SciPy",
+    "CDFLib",
+    "Scikit-learn",
+    "Isolation Forest",
+    "FastAPI",
+    "Asyncio",
+    "Pydantic",
+    "Uvicorn",
+    "MongoDB Atlas",
+    "Motor",
+    "Groq API",
+    "Llama 3 70B",
+    "CDF",
+    "Feature Engineering",
+    "Time-Series Analysis"
+  ],
+
+  "image": "",
+
+  "gallery": [],
+
+  "github": "https://github.com/somesh-opps/a-larm",
+
+  "demo": "https://a-larm.vercel.app",
+
+  "video": ""
+},
   {
     "slug": "moneymirror-ai",
     "title": "MoneyMirror AI",

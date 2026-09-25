@@ -103,14 +103,73 @@ export interface Certification {
   url?: string;
 }
 
-export interface Achievement {
-  id?: string;
-  title: string;
-  category: "Award" | "Competition" | "Milestone";
-  event: string;
-  year: string;
+export type AchievementType = "hackathon" | "competition" | "academic" | "research" | "personal" | "award" | "conference" | "tech-talk" | "bootcamp" | "workshop";
+
+export interface AchievementProject {
+  title?: string;
   description?: string;
+  features?: string[];
+  technologies?: string[];
+  github?: string;
+  demo?: string;
+  video?: string;
+}
+
+export interface AchievementTeam {
+  size?: number;
+  members?: string[];
+}
+
+export interface AchievementLinks {
+  website?: string;
+  github?: string;
+  demo?: string;
+  video?: string;
+  event?: string;
+}
+
+export interface Achievement {
+  id: string;
+  order: number;
+  type: AchievementType;
   featured?: boolean;
+  title: string;
+  shortDescription?: string;
+  date?: string;
+  organization?: string;
+  event?: string;
+  location?: string;
+  result?: string;
+  images?: string[];
+  certificate?: string;
+  description?: string;
+  role?: string;
+  team?: AchievementTeam;
+  problem?: string;
+  solution?: string;
+  project?: AchievementProject;
+  contributions?: string[];
+  highlights?: string[];
+  reason?: string;
+  academicContext?: string;
+  performance?: string;
+  whyItMatters?: string;
+  personalContext?: string;
+  researchFocus?: string;
+  outcome?: string;
+  topic?: string;
+  topics?: string[];
+  speakers?: string[];
+  speaker?: string;
+  learnings?: string[];
+  experience?: string;
+  keyTakeaways?: string[];
+  duration?: string;
+  focus?: string;
+  technologies?: string[];
+  handsOnWork?: string;
+  activities?: string[];
+  links?: AchievementLinks;
 }
 
 const projectImageMap: Record<string, string> = {
@@ -201,7 +260,9 @@ export const certifications: Certification[] = (rawCertifications as any[]).map(
 
 export const certificates = certifications;
 
-export const achievements: Achievement[] = rawAchievements as Achievement[];
+export const achievements: Achievement[] = (rawAchievements as Achievement[])
+  .slice()
+  .sort((a, b) => (a.order ?? 99) - (b.order ?? 99) || a.id.localeCompare(b.id));
 
 export function getProjectBySlug(slug?: string): Project | undefined {
   if (!slug) return undefined;

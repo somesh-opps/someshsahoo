@@ -1,53 +1,297 @@
 [
   {
     "id": "hexafalls-2",
-    "title": "Winner",
-    "category": "Competition",
-    "event": "HexaFalls 2 (36-Hour Hackathon) - JIS University",
-    "year": "2026",
+    "order": 1,
+    "type": "hackathon",
     "featured": true,
-    "description": ""
+    "title": "Winner — HexaFalls 2",
+    "shortDescription": "Won 1st place at the 36-hour hackathon organized by JIS University.",
+    "date": "2026",
+    "organization": "JIS University",
+    "event": "HexaFalls 2",
+    "result": "Winner · 1st Place",
+    "images": [],
+    "certificate": "",
+    "description": "",
+    "role": "Team Lead · Full-Stack Developer",
+    "team": {
+      "size": 3,
+      "members": []
+    },
+    "problem": "Campus security and emergency response systems are fragmented — fire alarms, CCTV feeds, and motion sensors operate in isolation, making it impossible to get a unified real-time view of an unfolding incident.",
+    "solution": "Built AEGIS Mission Control: an AI-driven emergency response ecosystem that fuses real-time sensor data with Gemini AI reasoning to detect threats, suppress false positives, and instantly broadcast incidents across campus.",
+    "project": {
+      "title": "AEGIS Mission Control",
+      "description": "A full-stack AI-powered campus monitoring and emergency response system. Real-time IoT sensor fusion combined with Gemini AI and Qwen2.5 for threat detection, voice-command emergency dispatch, and a Flutter companion app.",
+      "features": [
+        "Real-time multi-sensor fusion",
+        "AI threat classification with Gemini & Qwen2.5",
+        "Hands-free voice command emergency dispatch",
+        "Campus-wide incident broadcast",
+        "Flutter mobile companion with voice + chat"
+      ],
+      "technologies": ["FastAPI", "Flutter", "Gemini AI", "Qwen2.5", "ESP32", "MongoDB Atlas", "Uvicorn"],
+      "github": "https://github.com/somesh-opps/AEGIS-Guardian",
+      "demo": "",
+      "video": ""
+    },
+    "contributions": [
+      "Designed and built the complete AI reasoning backend",
+      "Implemented real-time sensor fusion pipeline",
+      "Developed the Flutter mobile companion app",
+      "Built the voice command emergency dispatch system",
+      "Integrated Gemini AI with fallback model architecture"
+    ],
+    "highlights": [
+      "Won against competing teams in a 36-hour sprint",
+      "Live demo judged by JIS University faculty",
+      "Fully functional prototype with hardware integration"
+    ],
+    "links": {
+      "github": "https://github.com/somesh-opps/AEGIS-Guardian",
+      "demo": "",
+      "video": ""
+    }
   },
   {
     "id": "codexify",
-    "title": "Winner",
-    "category": "Competition",
-    "event": "Codexify (8-Hour Hackathon) - Urekon, UEM Kolkata",
-    "year": "2026",
+    "order": 2,
+    "type": "hackathon",
     "featured": true,
-    "description": ""
+    "title": "Winner — Codexify",
+    "shortDescription": "Won 1st place at the 8-hour Codexify hackathon by Urekon at UEM Kolkata.",
+    "date": "2026",
+    "organization": "UEM Kolkata · Urekon",
+    "event": "Codexify",
+    "result": "Winner · 1st Place",
+    "images": [],
+    "certificate": "",
+    "description": "",
+    "role": "Full-Stack Developer",
+    "team": {
+      "size": 3,
+      "members": []
+    },
+    "problem": "",
+    "solution": "",
+    "project": {
+      "title": "",
+      "description": "Built and presented a functional software project within an 8-hour competitive window at Urekon, UEM Kolkata's annual technical festival.",
+      "features": [],
+      "technologies": [],
+      "github": "",
+      "demo": "",
+      "video": ""
+    },
+    "contributions": [],
+    "highlights": [
+      "8-hour competitive build under pressure",
+      "Judged at UEM Kolkata's annual Urekon festival"
+    ],
+    "links": {
+      "github": "",
+      "demo": "",
+      "video": ""
+    }
   },
   {
     "id": "innovation-battle",
-    "title": "Winner",
-    "category": "Award",
-    "event": "Innovation Battle Project Competition - UEM Kolkata",
-    "year": "2025",
+    "order": 3,
+    "type": "competition",
     "featured": true,
-    "description": ""
+    "title": "Winner — Innovation Battle",
+    "shortDescription": "Won the Innovation Battle Project Competition at UEM Kolkata.",
+    "date": "2025",
+    "organization": "UEM Kolkata",
+    "event": "Innovation Battle Project Competition",
+    "result": "Winner",
+    "images": [],
+    "certificate": "",
+    "description": "Competed in UEM Kolkata's Innovation Battle — a project competition where teams present fully built technical projects for evaluation by faculty and industry judges.",
+    "role": "",
+    "highlights": [
+      "Competed against multiple project teams",
+      "Evaluated by UEM Kolkata faculty and judges"
+    ],
+    "links": {
+      "github": "",
+      "demo": "",
+      "video": ""
+    }
   },
   {
     "id": "google-ai-program",
-    "title": "Google AI Program",
-    "category": "Milestone",
-    "event": "Google",
-    "year": "2024",
-    "description": "Completed Google's intensive AI training program. Mastered foundational concepts in AI and how to integrate it into real-world products."
+    "order": 4,
+    "type": "academic",
+    "featured": false,
+    "title": "Google AI Essentials",
+    "shortDescription": "Completed Google's AI Essentials program covering foundational AI concepts and real-world applications.",
+    "date": "2024",
+    "organization": "Google",
+    "event": "Google AI Essentials Program",
+    "result": "Completed",
+    "images": [],
+    "certificate": "Google AI Essentials.pdf",
+    "description": "Completed Google's intensive AI Essentials training program. Mastered foundational concepts in artificial intelligence and learned how to integrate AI capabilities into real-world products and workflows.",
+    "reason": "Selected and completed Google's AI Essentials program to build a structured understanding of AI fundamentals alongside hands-on project work.",
+    "academicContext": "Program covered AI concepts including machine learning fundamentals, generative AI, responsible AI use, and practical AI integration in software development.",
+    "performance": "Program completed with certificate of completion.",
+    "links": {
+      "github": "",
+      "demo": "",
+      "video": ""
+    }
   },
   {
     "id": "cassini-hackathon",
-    "title": "Cassini Hackathon",
-    "category": "Competition",
-    "event": "Cassini",
-    "year": "2024",
-    "description": "Participated in an international innovation challenge focused on space technologies and applied problem-solving."
+    "order": 5,
+    "type": "hackathon",
+    "featured": false,
+    "title": "Cassini Hackathon Participant",
+    "shortDescription": "Participated in the international Cassini Hackathon focused on space technology and innovation.",
+    "date": "2024",
+    "organization": "Cassini Hackathon",
+    "event": "Cassini Hackathon",
+    "result": "Participant",
+    "images": [],
+    "certificate": "",
+    "description": "Participated in an international innovation challenge focused on space technologies and applied problem-solving using European space data and infrastructure.",
+    "role": "Developer",
+    "team": {
+      "size": 0,
+      "members": []
+    },
+    "problem": "",
+    "solution": "",
+    "project": {
+      "title": "",
+      "description": "Applied space technology and satellite data to address a real-world challenge within the hackathon's defined problem space.",
+      "features": [],
+      "technologies": [],
+      "github": "",
+      "demo": "",
+      "video": ""
+    },
+    "contributions": [],
+    "highlights": [
+      "International space-tech innovation challenge",
+      "Applied European space data and infrastructure"
+    ],
+    "links": {
+      "github": "",
+      "demo": "",
+      "video": ""
+    }
   },
   {
     "id": "endurance-milestone",
-    "title": "Endurance Milestone",
-    "category": "Milestone",
+    "order": 6,
+    "type": "personal",
+    "featured": false,
+    "title": "Half-Marathon Finisher",
+    "shortDescription": "Completed a demanding half-marathon — 21.1 km of discipline and endurance.",
+    "date": "2024",
+    "organization": "",
     "event": "Half-Marathon",
-    "year": "2024",
-    "description": "Completed a demanding half-marathon event, reflecting discipline, consistency, and long-term commitment."
+    "result": "Completed",
+    "images": [],
+    "certificate": "",
+    "description": "Completed a demanding half-marathon event, reflecting discipline, consistency, and long-term commitment to physical and mental endurance.",
+    "whyItMatters": "Running a half-marathon requires the same discipline as shipping software: consistent effort, delayed gratification, and the ability to push through difficult stretches.",
+    "personalContext": "Trained independently and completed the full 21.1 km distance. A personal milestone that runs parallel to the dedication behind every project I build.",
+    "links": {
+      "github": "",
+      "demo": "",
+      "video": ""
+    }
+  },
+  {
+    "id": "example-conference",
+    "order": 7,
+    "type": "conference",
+    "featured": false,
+    "title": "Example Conference",
+    "shortDescription": "Short description of the conference.",
+    "event": "Global Tech Conference",
+    "organization": "TechOrg",
+    "date": "2026",
+    "location": "Kolkata",
+    "images": [],
+    "description": "Attended an insightful conference about future technologies.",
+    "topic": "AI and Emerging Technologies",
+    "learnings": ["Learning one", "Learning two"],
+    "experience": "My experience at the conference was fantastic.",
+    "speakers": ["Speaker A", "Speaker B"],
+    "highlights": ["Met industry leaders", "Learned about new AI tools"],
+    "certificate": "",
+    "links": {
+      "website": "",
+      "event": ""
+    }
+  },
+  {
+    "id": "example-tech-talk",
+    "order": 8,
+    "type": "tech-talk",
+    "title": "Example Tech Talk",
+    "shortDescription": "A great tech talk on system architecture.",
+    "event": "Dev Meetup",
+    "organization": "Local Devs",
+    "date": "2026",
+    "location": "Online",
+    "images": [],
+    "description": "A deep dive into distributed systems.",
+    "topic": "System Architecture",
+    "speaker": "Jane Doe",
+    "keyTakeaways": ["Microservices vs Monoliths", "Event-driven architecture"],
+    "experience": "Very informative session.",
+    "certificate": "",
+    "links": {
+      "website": "",
+      "event": ""
+    }
+  },
+  {
+    "id": "example-bootcamp",
+    "order": 9,
+    "type": "bootcamp",
+    "title": "Example Bootcamp",
+    "shortDescription": "Intensive web development bootcamp.",
+    "organization": "Code Camp",
+    "date": "2025",
+    "duration": "12 Weeks",
+    "images": [],
+    "description": "An immersive program to learn full-stack development.",
+    "focus": "Full-Stack Web Development",
+    "topics": ["Frontend", "Backend", "Databases"],
+    "technologies": ["React", "Node.js", "MongoDB"],
+    "learnings": ["Built 3 full-stack apps", "Learned agile methodologies"],
+    "handsOnWork": "Developed a complete e-commerce platform.",
+    "certificate": "",
+    "links": {
+      "website": "",
+      "event": ""
+    }
+  },
+  {
+    "id": "example-workshop",
+    "order": 10,
+    "type": "workshop",
+    "title": "Example Workshop",
+    "shortDescription": "Hands-on workshop on Docker.",
+    "organization": "Tech Hub",
+    "date": "2025",
+    "location": "City Library",
+    "images": [],
+    "description": "Practical workshop covering containerization.",
+    "topic": "Docker & Containers",
+    "activities": ["Containerizing a Node app", "Writing Dockerfiles"],
+    "learnings": ["Understanding image layers", "Docker compose usage"],
+    "technologies": ["Docker", "Linux"],
+    "certificate": "",
+    "links": {
+      "website": "",
+      "event": ""
+    }
   }
 ]
