@@ -129,11 +129,18 @@ function AchievementCard({
             <span className="h-px w-8 bg-foreground/15" />
             <span>{typeLabel}</span>
           </div>
-          {achievement.result && (
-            <span className={`rounded-full border px-3 py-1 text-[0.62rem] font-bold uppercase tracking-wider ${typeAccent}`}>
-              {achievement.result}
-            </span>
-          )}
+          {achievement.result && (() => {
+            const r = achievement.result.toLowerCase();
+            const isGreen = r === "winner" || r === "finalist" || r === "completed batch";
+            const resultStyles = isGreen
+              ? "text-[hsl(var(--project-green))] border-[hsl(var(--project-green))/0.3] bg-[hsl(var(--project-green))/0.08]"
+              : typeAccent;
+            return (
+              <span className={`rounded-full border px-3 py-1 text-[0.62rem] font-bold uppercase tracking-wider ${resultStyles}`}>
+                {achievement.result}
+              </span>
+            );
+          })()}
         </div>
 
         {/* Title */}

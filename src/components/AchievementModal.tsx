@@ -482,44 +482,24 @@ function AwardContent({ a }: { a: Achievement }) {
 }
 
 function ConferenceContent({ a }: { a: Achievement }) {
+  const learningItems = a.learning || a.learnings;
   return (
     <>
       {a.images && a.images.length > 0 && (
         <div className="mb-12"><AchievementGallery images={a.images} title={a.title} /></div>
       )}
 
-      {a.description && (
-        <div className="mb-12">
-          <SectionHeading>About the Event</SectionHeading>
-          <p className="font-light leading-relaxed text-muted-foreground md:text-lg">{a.description}</p>
-        </div>
-      )}
-
-      {a.topic && (
+      {a.topic && a.topic.trim() !== "" && (
         <div className="mb-12">
           <SectionHeading>Topic</SectionHeading>
           <p className="font-light leading-relaxed text-muted-foreground">{a.topic}</p>
         </div>
       )}
 
-      {a.speakers && a.speakers.length > 0 && (
+      {a.description && a.description.trim() !== "" && (
         <div className="mb-12">
-          <SectionHeading>Speakers</SectionHeading>
-          <BulletList items={a.speakers} />
-        </div>
-      )}
-
-      {a.learnings && a.learnings.length > 0 && (
-        <div className="mb-12">
-          <SectionHeading>What I Learned</SectionHeading>
-          <BulletList items={a.learnings} />
-        </div>
-      )}
-
-      {a.experience && (
-        <div className="mb-12">
-          <SectionHeading>My Experience</SectionHeading>
-          <p className="font-light leading-relaxed text-muted-foreground">{a.experience}</p>
+          <SectionHeading>About the Conference</SectionHeading>
+          <p className="font-light leading-relaxed text-muted-foreground md:text-lg">{a.description}</p>
         </div>
       )}
 
@@ -530,43 +510,100 @@ function ConferenceContent({ a }: { a: Achievement }) {
         </div>
       )}
 
+      {a.skills && a.skills.length > 0 && (
+        <div className="mb-12">
+          <SectionHeading>Skills</SectionHeading>
+          <TechList items={a.skills} />
+        </div>
+      )}
+
+      {learningItems && learningItems.length > 0 && (
+        <div className="mb-12">
+          <SectionHeading>Learning</SectionHeading>
+          <BulletList items={learningItems} />
+        </div>
+      )}
+
+      {a.speakers && a.speakers.length > 0 && (
+        <div className="mb-12">
+          <SectionHeading>Speakers</SectionHeading>
+          <BulletList items={a.speakers} />
+        </div>
+      )}
+
       {a.links && <div className="mb-12"><LinksBar links={a.links} /></div>}
     </>
   );
 }
 
 function TechTalkContent({ a }: { a: Achievement }) {
+  const learningItems = a.learning || a.learnings;
   return (
     <>
       {a.images && a.images.length > 0 && (
         <div className="mb-12"><AchievementGallery images={a.images} title={a.title} /></div>
       )}
 
-      {a.topic && (
+      {a.topic && a.topic.trim() !== "" && (
         <div className="mb-12">
           <SectionHeading>Topic</SectionHeading>
           <p className="font-light leading-relaxed text-muted-foreground">{a.topic}</p>
         </div>
       )}
 
-      {a.description && (
+      {a.description && a.description.trim() !== "" && (
         <div className="mb-12">
           <SectionHeading>About the Talk</SectionHeading>
           <p className="font-light leading-relaxed text-muted-foreground md:text-lg">{a.description}</p>
         </div>
       )}
 
-      {a.keyTakeaways && a.keyTakeaways.length > 0 && (
+      {a.highlights && a.highlights.length > 0 && (
         <div className="mb-12">
-          <SectionHeading>Key Takeaways</SectionHeading>
-          <BulletList items={a.keyTakeaways} />
+          <SectionHeading>Highlights</SectionHeading>
+          <BulletList items={a.highlights} />
         </div>
       )}
 
-      {a.experience && (
+      {a.skills && a.skills.length > 0 && (
         <div className="mb-12">
-          <SectionHeading>My Experience</SectionHeading>
-          <p className="font-light leading-relaxed text-muted-foreground">{a.experience}</p>
+          <SectionHeading>Skills</SectionHeading>
+          <TechList items={a.skills} />
+        </div>
+      )}
+
+      {learningItems && learningItems.length > 0 && (
+        <div className="mb-12">
+          <SectionHeading>Learning</SectionHeading>
+          <BulletList items={learningItems} />
+        </div>
+      )}
+
+      {a.speaker && a.speaker.trim() !== "" && (
+        <div className="mb-12">
+          <SectionHeading>Speaker</SectionHeading>
+          <p className="font-light leading-relaxed text-muted-foreground">{a.speaker}</p>
+        </div>
+      )}
+
+      {a.organizationRole && a.organizationRole.trim() !== "" && (
+        <div className="mb-12">
+          <SectionHeading>Organization Role</SectionHeading>
+          <p className="font-light leading-relaxed text-muted-foreground">{a.organizationRole}</p>
+        </div>
+      )}
+
+      {a.relatedProject && a.relatedProject.trim() !== "" && (
+        <div className="mb-12">
+          <SectionHeading>Related Project</SectionHeading>
+          <p className="font-light leading-relaxed text-muted-foreground">{a.relatedProject}</p>
+        </div>
+      )}
+
+      {a.achievement && a.achievement.trim() !== "" && (
+        <div className="mb-12">
+          <SectionHeading>Achievement</SectionHeading>
+          <p className="font-light leading-relaxed text-muted-foreground">{a.achievement}</p>
         </div>
       )}
 
@@ -776,11 +813,18 @@ export function AchievementModal({ achievement: a, onClose }: AchievementModalPr
                   </div>
 
                   {/* Result badge */}
-                  {a.result && (
-                    <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-5 py-2 text-sm font-semibold text-primary">
-                      {a.result}
-                    </div>
-                  )}
+                  {a.result && (() => {
+                    const r = a.result.toLowerCase();
+                    const isGreen = r === "winner" || r === "finalist" || r === "completed batch";
+                    const styles = isGreen
+                      ? "border-[hsl(var(--project-green))/0.3] bg-[hsl(var(--project-green))/0.08] text-[hsl(var(--project-green))]"
+                      : "border-primary/30 bg-primary/10 text-primary";
+                    return (
+                      <div className={`mt-6 inline-flex items-center gap-2 rounded-full border px-5 py-2 text-sm font-semibold ${styles}`}>
+                        {a.result}
+                      </div>
+                    );
+                  })()}
                 </div>
 
                 {/* Type-specific body */}

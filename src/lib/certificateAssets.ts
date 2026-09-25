@@ -9,12 +9,12 @@
 // ── Glob: collect every supported file from src/assets/certifications ────────
 // Vite replaces this at build time with a concrete map of path → URL.
 const rawGlob = import.meta.glob<string>(
-  "/src/assets/certifications/*.{pdf,PDF,png,PNG,jpg,JPG,jpeg,JPEG,webp,WEBP}",
+  "/src/assets/certificates/*.{pdf,PDF,png,PNG,jpg,JPG,jpeg,JPEG,webp,WEBP}",
   { eager: true, query: "?url", import: "default" }
 );
 
 // ── Normalise the map to just basename → URL ─────────────────────────────────
-// rawGlob keys look like: "/src/assets/certifications/Google AI Essentials.pdf"
+// rawGlob keys look like: "/src/assets/certificates/Google AI Essentials.pdf"
 const assetMap = new Map<string, string>();
 
 for (const [fullPath, url] of Object.entries(rawGlob)) {

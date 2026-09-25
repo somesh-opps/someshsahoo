@@ -208,8 +208,131 @@
     }
   },
   {
+    "id": "electrothon-2k26",
+    "order": 5,
+    "type": "hackathon",
+    "featured": false,
+    "title": "Electrothon 2K26 — Arduino-Based Hackathon",
+    "shortDescription": "Participated in both Round 1 and Round 2 of the Electrothon 2K26 Arduino-Based Hackathon.",
+    "date": "2026",
+    "organization": "Institute of Engineering & Management, Kolkata · IEEE SSCS IEM SBC",
+    "event": "Electrothon 2K26",
+    "result": "Finalist",
+    "images": [],
+    "certificates": [
+      "electrothon_round_1.pdf",
+      "Electrothon_roun_2.pdf"
+    ],
+    "description": "Participated in Round 1 and Round 2 of Electrothon 2K26, an Arduino-based hackathon conducted by the Department of Electrical & Electronics Engineering at IEM Kolkata in association with IEEE Solid State Circuits Society, IEM SBC.",
+    "role": "Participant · Developer",
+    "highlights": [
+      "Completed Round 1",
+      "Completed Round 2",
+      "Arduino-focused hackathon"
+    ],
+    "links": {
+      "website": "",
+      "github": "https://github.com/somesh-opps/SmartPark",
+      "demo": "",
+      "video": ""
+    }
+  },
+  {
+    "id": "brainovate",
+    "order": 6,
+    "type": "project-competition",
+    "featured": false,
+    "title": "Brain-o-vate Project Competition",
+    "shortDescription": "Participated in the Brain-o-vate Project Competition organized by IEEE Computer Society SBC UEMK.",
+    "date": "17 Mar 2026",
+    "organization": "IEEE Computer Society Student Branch Chapter, UEM Kolkata",
+    "event": "Brain-o-vate Project Competition",
+    "result": "Finalist",
+    "images": [],
+    "certificates": [
+      "Brainovate.pdf"
+    ],
+    "description": "Participated in the Brain-o-vate Project Competition organized by the IEEE Computer Society Student Branch Chapter in association with UEM Kolkata departments and IEDC.",
+    "role": "Team Member · Developer",
+    "highlights": [
+      "Project competition participation",
+      "IEEE Computer Society SBC UEMK"
+    ],
+    "links": {
+      "website": "",
+      "github": "",
+      "demo": "",
+      "video": ""
+    }
+  },
+  {
+    "id": "pivotpoint",
+    "order": 7,
+    "type": "hackathon",
+    "featured": true,
+    "title": "Finalist — Pivot Point",
+    "shortDescription": "Finalist of the Pivot Point hackathon held at UEM Kolkata in August 2026.",
+    "date": "2026",
+    "organization": "CSI | UEM Kolkata",
+    "event": "Pivot Point",
+    "result": "Finalist",
+    "images": [],
+    "certificates": [
+      "Pivot Point.pdf"
+    ],
+    "description": "Built and presented a functional software project during the Codexify hackathon at Urekon, UEM Kolkata.",
+    "role": "Team Lead · Full-Stack Developer",
+    "team": {
+      "size": 3,
+      "members": []
+    },
+    "problem": "Farmers need a simple and accessible way to identify crop diseases and receive reliable, personalized agricultural guidance, especially across diverse regional languages.",
+    "solution": "CropIntel combines computer vision, LLMs, Gemini AI, and a full-stack mobile backend to provide image-based disease analysis, intelligent farming chat, personalized news, and multilingual agricultural support through a Flutter application.",
+    "project": {
+      "title": "CropIntel",
+      "description": "CropIntel is a full-stack AI-powered mobile platform that combines Llama 3.2 Vision and Gemini AI for image-based disease detection, intelligent farming chat, agricultural insights, and multilingual support.",
+      "features": [
+        "Llama 3.2 Vision-based image analysis for plant disease detection",
+        "Gemini AI-powered agricultural chat assistant",
+        "Support for 10+ Indian regional languages",
+        "Secure cloud backend with real-time data sync",
+        "AI-driven agricultural news personalization",
+        "Farmer-friendly mobile interface with voice input"
+      ],
+      "technologies": [
+        "Flutter",
+        "Llama 3.2 Vision",
+        "Gemini AI",
+        "FastAPI",
+        "MongoDB Atlas",
+        "Python",
+        "C++"
+      ],
+      "github": "https://github.com/somesh-opps/a-larm",
+      "demo": "",
+      "video": ""
+    },
+    "contributions": [
+      "Built the Flutter mobile application",
+      "Developed the personalized agricultural news feed",
+      "Built the application backend using Flask and FastAPI",
+      "Designed and integrated the LLM pipeline using Llama 3.2 Vision and Ollama",
+      "Integrated Gemini-powered agricultural news"
+    ],
+    "highlights": [
+      "8-hour competitive build under pressure",
+      "Presented at UEM Kolkata's Urekon technical festival"
+    ],
+    "links": {
+      "website": "",
+      "github": "https://github.com/somesh-opps/CropIntel",
+      "demo": "",
+      "video": ""
+    }
+  },
+  {
     "id": "national-ai-ml-hackathon-aveva",
-    "order": 4,
+    "order": 8,
     "type": "hackathon",
     "featured": false,
     "title": "National AI/ML Hackathon by AVEVA",
@@ -240,98 +363,8 @@
     }
   },
   {
-    "id": "innofusion-2",
-    "order": 5,
-    "type": "hackathon",
-    "featured": false,
-    "title": "InnoFusion 2.0 Hackathon",
-    "shortDescription": "Participated in InnoFusion 2.0 Hackathon at UEM Kolkata as Team Techy People.",
-    "date": "",
-    "organization": "University of Engineering and Management, Kolkata",
-    "event": "InnoFusion 2.0",
-    "result": "Participant",
-    "images": [],
-    "certificates": [
-      "InnoFusion - Season 2.pdf"
-    ],
-    "description": "Participated in InnoFusion 2.0 Hackathon as Team Techy People, organized by the University of Engineering and Management, Kolkata.",
-    "role": "Team Member · Developer",
-    "team": {
-      "size": 0,
-      "members": []
-    },
-    "highlights": [
-      "Hackathon participation",
-      "Team Techy People"
-    ],
-    "links": {
-      "website": "",
-      "github": "",
-      "demo": "",
-      "video": ""
-    }
-  },
-  {
-    "id": "brainovate",
-    "order": 6,
-    "type": "project-competition",
-    "featured": false,
-    "title": "Brain-o-vate Project Competition",
-    "shortDescription": "Participated in the Brain-o-vate Project Competition organized by IEEE Computer Society SBC UEMK.",
-    "date": "17 Mar 2026",
-    "organization": "IEEE Computer Society Student Branch Chapter, UEM Kolkata",
-    "event": "Brain-o-vate Project Competition",
-    "result": "Participant",
-    "images": [],
-    "certificates": [
-      "Brainovate.pdf"
-    ],
-    "description": "Participated in the Brain-o-vate Project Competition organized by the IEEE Computer Society Student Branch Chapter in association with UEM Kolkata departments and IEDC.",
-    "role": "Team Member · Developer",
-    "highlights": [
-      "Project competition participation",
-      "IEEE Computer Society SBC UEMK"
-    ],
-    "links": {
-      "website": "",
-      "github": "",
-      "demo": "",
-      "video": ""
-    }
-  },
-  {
-    "id": "electrothon-2k26",
-    "order": 7,
-    "type": "hackathon",
-    "featured": false,
-    "title": "Electrothon 2K26 — Arduino-Based Hackathon",
-    "shortDescription": "Participated in both Round 1 and Round 2 of the Electrothon 2K26 Arduino-Based Hackathon.",
-    "date": "2026",
-    "organization": "Institute of Engineering & Management, Kolkata · IEEE SSCS IEM SBC",
-    "event": "Electrothon 2K26",
-    "result": "Participant",
-    "images": [],
-    "certificates": [
-      "electrothon_round_1.pdf",
-      "Electrothon_roun_2.pdf"
-    ],
-    "description": "Participated in Round 1 and Round 2 of Electrothon 2K26, an Arduino-based hackathon conducted by the Department of Electrical & Electronics Engineering at IEM Kolkata in association with IEEE Solid State Circuits Society, IEM SBC.",
-    "role": "Participant · Developer",
-    "highlights": [
-      "Completed Round 1",
-      "Completed Round 2",
-      "Arduino-focused hackathon"
-    ],
-    "links": {
-      "website": "",
-      "github": "",
-      "demo": "",
-      "video": ""
-    }
-  },
-  {
     "id": "ignite-india",
-    "order": 8,
+    "order": 9,
     "type": "bootcamp",
     "featured": false,
     "title": "Ignite India",
@@ -361,7 +394,7 @@
   },
   {
     "id": "ignite-bootcamp",
-    "order": 9,
+    "order": 10,
     "type": "bootcamp",
     "featured": false,
     "title": "Ignite Bootcamp — Idea to Plan",
@@ -390,8 +423,40 @@
     }
   },
   {
+    "id": "innofusion-2",
+    "order": 11,
+    "type": "hackathon",
+    "featured": false,
+    "title": "InnoFusion 2.0 Hackathon",
+    "shortDescription": "Participated in InnoFusion 2.0 Hackathon at UEM Kolkata as Team BitVerse.",
+    "date": "",
+    "organization": "University of Engineering and Management, Kolkata",
+    "event": "InnoFusion 2.0",
+    "result": "Participant",
+    "images": [],
+    "certificates": [
+      "InnoFusion - Season 2.pdf"
+    ],
+    "description": "Participated in InnoFusion 2.0 Hackathon as Team BitVerse, organized by the University of Engineering and Management, Kolkata.",
+    "role": "Team Member · Developer",
+    "team": {
+      "size": 0,
+      "members": []
+    },
+    "highlights": [
+      "Hackathon participation",
+      "Team Techy People"
+    ],
+    "links": {
+      "website": "",
+      "github": "",
+      "demo": "",
+      "video": ""
+    }
+  },
+  {
     "id": "coding-ninja",
-    "order": 10,
+    "order": 12,
     "type": "competition",
     "featured": false,
     "title": "Coding Ninja",
@@ -419,7 +484,7 @@
   },
   {
     "id": "hacksnippet-3",
-    "order": 11,
+    "order": 13,
     "type": "hackathon",
     "featured": false,
     "title": "HackSnippet 3.0",
@@ -447,7 +512,7 @@
   },
   {
     "id": "mysticanvas",
-    "order": 12,
+    "order": 14,
     "type": "competition",
     "featured": false,
     "title": "MystiCanvas",
@@ -475,7 +540,7 @@
   },
   {
     "id": "script-grid-2",
-    "order": 13,
+    "order": 15,
     "type": "competition",
     "featured": false,
     "title": "Script Grid 2.0",
@@ -504,7 +569,7 @@
   },
   {
     "id": "google-ai-essentials",
-    "order": 14,
+    "order": 16,
     "type": "academic",
     "featured": false,
     "title": "Google AI Essentials",
@@ -529,5 +594,90 @@
       "demo": "",
       "video": ""
     }
+  },
+  {
+    "id": "uemcos-2024",
+    "type": "conference",
+    "title": "6th International Conference on Sensors & Transducers",
+    "event": "UEMCOS 2024",
+    "organization": "University of Engineering and Management, Kolkata",
+    "date": "26–28 September 2024",
+    "location": "Kolkata, India",
+    "role": "Participant",
+    "topic": "Sensors & Transducers",
+    "description": "",
+    "highlights": [],
+    "skills": [],
+    "learning": [],
+    "speakers": [],
+    "projects": [],
+    "achievement": "",
+    "asset": "Uemcos-2024.pdf",
+    "link": "",
+    "credentialId": "",
+    "verificationUrl": "",
+    "certificates": [
+      "Uemcos-2024.pdf"
+    ],
+    "order": 4
+  },
+  {
+    "id": "tech-talks-driveblaze-2024",
+    "type": "tech-talk",
+    "title": "Tech Talks",
+    "event": "DriveBlaze 2024",
+    "organization": "University of Engineering and Management, Kolkata",
+    "date": "28–29 September 2024",
+    "location": "Kolkata, India",
+    "role": "Participant",
+    "topic": "",
+    "description": "",
+    "highlights": [],
+    "skills": [],
+    "learning": [],
+    "speaker": "",
+    "organizationRole": "",
+    "relatedProject": "",
+    "achievement": "",
+    "asset": "Tech Talks.pdf",
+    "link": "",
+    "credentialId": "",
+    "verificationUrl": "",
+    "certificates": [
+      "Tech Talks.pdf"
+    ],
+    "order": 17
+  },
+  {
+    "id": "uncode-10",
+    "order": 30,
+    "type": "hackathon",
+    "featured": false,
+    "title": "Participant — Uncode 10.0",
+    "date": "Nov 2024",
+    "event": "Uncode 10.0",
+    "result": "Participant",
+    "images": [],
+    "certificates": [
+      "Uncde 10.0.pdf"
+    ],
+    "description": "Participated in Uncode 10.0 hackathon.",
+    "role": "Participant"
+  },
+  {
+    "id": "script-grid",
+    "order": 40,
+    "type": "workshop",
+    "featured": false,
+    "title": "Participant — Script Grid",
+    "date": "Nov 2024",
+    "event": "Script Grid",
+    "result": "Participant",
+    "images": [],
+    "certificates": [
+      "Script Grid.pdf"
+    ],
+    "description": "Participated in Script Grid.",
+    "role": "Participant"
   }
 ]

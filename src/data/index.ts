@@ -174,6 +174,8 @@ export interface Achievement {
   speakers?: string[];
   speaker?: string;
   learnings?: string[];
+  learning?: string[];
+  skills?: string[];
   experience?: string;
   keyTakeaways?: string[];
   duration?: string;
@@ -181,6 +183,13 @@ export interface Achievement {
   technologies?: string[];
   handsOnWork?: string;
   activities?: string[];
+  organizationRole?: string;
+  relatedProject?: string;
+  achievement?: string;
+  asset?: string;
+  link?: string;
+  credentialId?: string;
+  verificationUrl?: string;
   links?: AchievementLinks;
 }
 

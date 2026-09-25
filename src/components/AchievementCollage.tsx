@@ -15,7 +15,10 @@ if (!pdfjs.GlobalWorkerOptions.workerSrc) {
 /* ── Asset resolver ─────────────────────────────────────────────────────── */
 
 const achAssetGlob = import.meta.glob<string>(
-  "../assets/achievements/*.{pdf,PDF,png,PNG,jpg,JPG,jpeg,JPEG,webp,WEBP}",
+  [
+    "../assets/achievements/*.{pdf,PDF,png,PNG,jpg,JPG,jpeg,JPEG,webp,WEBP}",
+    "../assets/certificates/*.{pdf,PDF,png,PNG,jpg,JPG,jpeg,JPEG,webp,WEBP}"
+  ],
   { eager: true, query: "?url", import: "default" }
 );
 
@@ -29,8 +32,15 @@ export interface AchAsset {
 export function resolveAchievementAsset(filename: string): AchAsset | null {
   if (!filename) return null;
   const basename = filename.split("/").pop()!;
-  const url = achAssetGlob[`../assets/achievements/${basename}`];
+  
+  // Try both directories
+  let url = achAssetGlob[`../assets/achievements/${basename}`];
+  if (!url) {
+    url = achAssetGlob[`../assets/certificates/${basename}`];
+  }
+  
   if (!url) return null;
+  
   const ext = basename.toLowerCase().split(".").pop() ?? "";
   const type: AchAssetType = ext === "pdf" ? "pdf" : "image";
   return { filename: basename, url, type };
