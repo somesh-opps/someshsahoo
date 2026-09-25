@@ -5,33 +5,20 @@ import { Document, Page, pdfjs } from "react-pdf";
 import "react-pdf/dist/Page/AnnotationLayer.css";
 import "react-pdf/dist/Page/TextLayer.css";
 import { Achievement } from "@/data";
-import { AchievementGallery } from "./AchievementCollage";
-import { resolveCertificateAsset } from "@/lib/certificateAssets";
+import { AchievementGallery, resolveAchievementAsset } from "./AchievementCollage";
 
-pdfjs.GlobalWorkerOptions.workerSrc = new URL(
-  "pdfjs-dist/build/pdf.worker.min.mjs",
-  import.meta.url
-).toString();
+// Guard: pdfjs worker is already set by AchievementCollage when both are loaded.
+// Setting it twice to the same value is harmless but we avoid it for clarity.
+if (!pdfjs.GlobalWorkerOptions.workerSrc) {
+  pdfjs.GlobalWorkerOptions.workerSrc = new URL(
+    "pdfjs-dist/build/pdf.worker.min.mjs",
+    import.meta.url
+  ).toString();
+}
 
-const achAssetGlob = import.meta.glob<string>(
-  "../assets/achievements/*.{pdf,PDF,png,PNG,jpg,JPG,jpeg,JPEG,webp,WEBP}",
-  { eager: true, query: "?url", import: "default" }
-);
-
+/** Thin wrapper around the shared resolver — keeps modal internals unchanged */
 function resolveAchCert(filename: string) {
-  if (!filename) return null;
-  const basename = filename.split("/").pop();
-  const url = achAssetGlob[`../assets/achievements/${basename}`];
-  
-  if (!url) {
-    // Fallback to checking main certifications folder
-    const fallback = resolveCertificateAsset(basename!);
-    if (fallback) return fallback;
-    return null;
-  }
-  
-  const type = basename!.toLowerCase().endsWith(".pdf") ? "pdf" : "image";
-  return { filename: basename!, url, type };
+  return resolveAchievementAsset(filename);
 }
 
 
@@ -174,11 +161,11 @@ function ProjectBasedContent({ a }: { a: Achievement }) {
       )}
 
       {/* What I built / Project */}
-      {(p?.title || p?.description) && (
+      {(p?.title || (p?.description && p.description !== a.description)) && (
         <div className="mb-12">
-          <SectionHeading>{a.type === "project-competition" ? "The Project" : "What I Built"}</SectionHeading>
+          <SectionHeading>{a.type === "project-competition" ? "PROJECT COMPETITION" : "What I Built"}</SectionHeading>
           {p?.title && <h4 className="mb-2 text-lg font-medium text-foreground">{p.title}</h4>}
-          {p?.description && (
+          {p?.description && p.description !== a.description && (
             <p className="font-light leading-relaxed text-muted-foreground md:text-lg">
               {p.description}
             </p>
@@ -308,7 +295,7 @@ function CompetitionContent({ a }: { a: Achievement }) {
         </div>
       )}
 
-      {a.project?.description && (
+      {a.project?.description && a.project.description !== a.description && (
         <div className="mb-12">
           <SectionHeading>What I Presented</SectionHeading>
           <p className="font-light leading-relaxed text-muted-foreground md:text-lg">{a.project.description}</p>
@@ -593,6 +580,13 @@ function BootcampContent({ a }: { a: Achievement }) {
     <>
       {a.images && a.images.length > 0 && (
         <div className="mb-12"><AchievementGallery images={a.images} title={a.title} /></div>
+      )}
+
+      {a.description && (
+        <div className="mb-12">
+          <SectionHeading>Overview</SectionHeading>
+          <p className="font-light leading-relaxed text-muted-foreground md:text-lg">{a.description}</p>
+        </div>
       )}
 
       {a.focus && (

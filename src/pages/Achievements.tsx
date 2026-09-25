@@ -101,9 +101,13 @@ function AchievementCard({
   index: number;
   onClick: (a: Achievement) => void;
 }) {
-  const typeAccent = TYPE_ACCENT[achievement.type] ?? TYPE_ACCENT.hackathon;
-  const typeLabel  = TYPE_LABELS[achievement.type]  ?? achievement.type;
-  const hasImages  = achievement.images && achievement.images.length > 0;
+  const typeAccent  = TYPE_ACCENT[achievement.type] ?? TYPE_ACCENT.hackathon;
+  const typeLabel   = TYPE_LABELS[achievement.type]  ?? achievement.type;
+  const allCerts    = Array.isArray(achievement.certificates) ? achievement.certificates : [];
+  const cardCert    = allCerts.length > 0 ? [allCerts[0]] : [];    // only first cert on card
+  const extraCerts  = allCerts.length > 1 ? allCerts.length - 1 : 0;  // hidden certs count
+  const hasImages   = (achievement.images?.length ?? 0) > 0;
+  const hasVisuals  = hasImages || cardCert.length > 0;
 
   return (
     <motion.article
@@ -121,7 +125,7 @@ function AchievementCard({
         {/* Ordinal + type row */}
         <div className="mb-4 flex w-full items-center justify-between">
           <div className="flex items-center gap-4 text-[0.68rem] font-medium uppercase tracking-[0.22em] text-muted-foreground">
-            <span>{String(index + 1).padStart(2, "0")}</span>
+            <span>{String(achievement.order || index + 1).padStart(2, "0")}</span>
             <span className="h-px w-8 bg-foreground/15" />
             <span>{typeLabel}</span>
           </div>
@@ -138,11 +142,15 @@ function AchievementCard({
         </h3>
 
         {/* Collage / placeholder */}
-        <div className="mb-5 overflow-hidden rounded-[1.2rem] border border-foreground/10 transition-all duration-500 ease-out group-hover:-translate-y-1 group-hover:shadow-[0_16px_40px_-12px_rgba(0,0,0,0.5)] group-hover:border-primary/20">
-          {hasImages ? (
-            <AchievementCollage images={achievement.images!} title={achievement.title} />
+        <div className="mb-3 overflow-hidden rounded-[1.2rem] border border-foreground/10 transition-all duration-500 ease-out group-hover:-translate-y-1 group-hover:shadow-[0_16px_40px_-12px_rgba(0,0,0,0.5)] group-hover:border-primary/20">
+          {hasVisuals ? (
+            <AchievementCollage
+              images={achievement.images ?? []}
+              certificates={cardCert}
+              title={achievement.title}
+            />
           ) : (
-            /* Stylised placeholder when no images are available */
+            /* Stylised placeholder when neither images nor certificates are available */
             <div className="relative h-52 overflow-hidden bg-gradient-to-br from-card/60 to-card/30">
               <div className="absolute inset-0 hero-grid opacity-20" />
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center">
@@ -155,6 +163,13 @@ function AchievementCard({
             </div>
           )}
         </div>
+
+        {/* +N more certificates hint (only when multiple certs exist) */}
+        {extraCerts > 0 && (
+          <p className="mb-4 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-primary/60">
+            +{extraCerts} more {extraCerts === 1 ? "certificate" : "certificates"} in popup
+          </p>
+        )}
 
         {/* Short description */}
         {achievement.shortDescription && (

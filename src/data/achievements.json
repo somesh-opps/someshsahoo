@@ -5,145 +5,93 @@
     "type": "hackathon",
     "featured": true,
     "title": "Winner — HexaFalls 2",
-    "shortDescription": "Won at the 36-hour hackathon organized by JIS University.",
+    "shortDescription": "Winner of the 36-hour HexaFalls 2 hackathon at JIS University.",
     "date": "2026",
     "organization": "JIS University",
     "event": "HexaFalls 2",
     "result": "Winner",
-    "images": [],
-    "certificate": "",
-    "certificates": [
-      "Hexafalls.jpg",
+    "images": [
       "Hexafalls2.jpg"
     ],
-    "description": "",
+    "certificates": [
+      "Hexafalls.jpg"
+    ],
+    "description": "Won the 36-hour HexaFalls 2 hackathon at JIS University, building and presenting AEGIS Mission Control as a functional hardware-integrated emergency response prototype.",
     "role": "Team Lead · Full-Stack Developer",
     "team": {
       "size": 4,
       "members": []
     },
-    "problem": "Campus security and emergency response systems are fragmented — fire alarms, CCTV feeds, and motion sensors operate in isolation, making it impossible to get a unified real-time view of an unfolding incident.",
-    "solution": "Built AEGIS Mission Control: an AI-driven emergency response ecosystem that fuses real-time sensor data with Gemini AI reasoning to detect threats, suppress false positives, and instantly broadcast incidents across campus.",
+    "problem": "Campus security and emergency response systems are fragmented — fire alarms, CCTV feeds, and motion sensors operate in isolation, making it difficult to maintain a unified real-time view of an unfolding incident.",
+    "solution": "Built AEGIS Mission Control, an AI-driven emergency response ecosystem that fuses real-time sensor data with Gemini AI reasoning to detect threats, suppress false positives, and broadcast incidents across campus.",
     "project": {
       "title": "AEGIS Mission Control",
-      "description": "A full-stack AI-powered campus monitoring and emergency response system. Real-time IoT sensor fusion combined with Gemini AI and Qwen2.5 for threat detection, voice-command emergency dispatch, and a Flutter companion app.",
+      "description": "A full-stack AI-powered campus monitoring and emergency response system combining real-time IoT sensor fusion with Gemini AI and Qwen2.5 for threat detection, voice-command emergency dispatch, and a Flutter companion app.",
       "features": [
         "Real-time multi-sensor fusion",
         "AI threat classification with Gemini & Qwen2.5",
-        "Hands-free voice command emergency dispatch",
+        "Hands-free voice-command emergency dispatch",
         "Campus-wide incident broadcast",
         "Flutter mobile companion with voice + chat"
       ],
-      "technologies": ["FastAPI", "Flutter", "Gemini AI", "Qwen2.5", "ESP32", "MongoDB Atlas", "Uvicorn"],
+      "technologies": [
+        "FastAPI",
+        "Flutter",
+        "Gemini AI",
+        "Qwen2.5",
+        "ESP32",
+        "MongoDB Atlas",
+        "Uvicorn"
+      ],
       "github": "https://github.com/somesh-opps/AEGIS-Guardian",
       "demo": "",
       "video": ""
     },
     "contributions": [
-      "Designed and built the complete AI reasoning backend",
-      "Implemented real-time sensor fusion pipeline",
+      "Designed and built the AI reasoning backend",
+      "Implemented the real-time sensor fusion pipeline",
       "Developed the Flutter mobile companion app",
-      "Built the voice command emergency dispatch system",
-      "Integrated Gemini AI with fallback model architecture"
+      "Built the voice-command emergency dispatch system",
+      "Integrated Gemini AI with a fallback model architecture"
     ],
     "highlights": [
-      "Won against competing teams in a 36-hour sprint",
+      "36-hour competitive build",
       "Live demo judged by JIS University faculty",
-      "Fully functional prototype with hardware integration"
+      "Functional prototype with hardware integration"
     ],
     "links": {
+      "website": "",
       "github": "https://github.com/somesh-opps/AEGIS-Guardian",
-      "demo": "",
-      "video": ""
-    }
-  },
-  {
-    "id": "codexify",
-    "order": 2,
-    "type": "hackathon",
-    "featured": true,
-    "title": "Winner — Codexify",
-    "shortDescription": "Won at the 8-hour Codexify hackathon by Urekon at UEM Kolkata.",
-    "date": "2025",
-    "organization": "UEM Kolkata · Urekon",
-    "event": "Codexify",
-    "result": "Winner",
-    "images": [],
-    "certificate": "",
-    "certificates": [
-      "Codexify.pdf",
-      "Codexify_participation.pdf"
-    ],
-    "description": "Built and presented a functional software project within an 8-hour competitive window at Urekon, UEM Kolkata's annual technical festival.",
-    "role": "Team Lead · Full-Stack Developer",
-    "team": {
-      "size": 4,
-      "members": []
-    },
-    "problem": "Farmers need a simple and accessible way to identify crop diseases and receive reliable, personalized agricultural guidance, especially across diverse regional languages.",
-    "solution": "CropIntel combines computer vision, LLMs, Gemini AI, and a full-stack mobile backend to provide image-based disease analysis, intelligent farming chat, personalized news, and multilingual agricultural support through a single Flutter application.",
-    "project": {
-      "title": "",
-      "description": "CropIntel is a full-stack AI-powered mobile platform that brings intelligent crop analysis and agricultural guidance directly to farmers. By combining Llama 3.2 Vision and Gemini AI, it enables image-based disease detection, intelligent farming chat, and AI-powered agricultural insights, with support for 10+ Indian regional languages. Built with on-device image analysis and a secure cloud backend, CropIntel transforms complex agricultural data into practical, real-time guidance from a farmer’s phone.",
-      "features": [
-        "Llama 3.2 Vision-based imag  e analysis for plant disease detection",
-        "Gemini AI-powered intelligent agricultural chat assistant",
-        "Support for 10+ Indian regional languages",
-        "Secure cloud backend with real-time data sync",
-        "AI-driven agricultural news and insights personalization",
-        "Farmer-friendly mobile interface with voice input"
-      ],
-      "technologies": [
-        "Flutter",
-        "Llama 3.2 Vision",
-        "Gemini AI",
-        "FastAPI",
-        "MongoDB Atlas",
-        "Python",
-        "C++"
-      ],
-      "github": "https://github.com/somesh-opps/CropIntel",
-      "demo": "",
-      "video": ""
-    },
-    "contributions": [],
-    "highlights": [
-      "8-hour competitive build under pressure",
-      "Judged at UEM Kolkata's annual Urekon festival"
-    ],
-    "links": {
-      "github": "https://github.com/somesh-opps/CropIntel",
       "demo": "",
       "video": ""
     }
   },
   {
     "id": "innovation-battle",
-    "order": 3,
+    "order": 2,
     "type": "project-competition",
     "featured": true,
     "title": "Winner — Innovation Battle",
-    "shortDescription": "Won 1st place at the Innovation Battle Project Competition at UEM Kolkata.",
+    "shortDescription": "1st-place winner at the Innovation Battle Project Competition at UEM Kolkata.",
     "date": "2025",
     "organization": "UEM Kolkata",
     "event": "Innovation Battle Project Competition",
-    "result": "Winner",
+    "result": "Winner · 1st Place",
     "images": [],
-    "certificate": "",
     "certificates": [
       "Innovation Battle.jpg"
     ],
-    "description": "Competed in UEM Kolkata's Innovation Battle — a project competition where teams present fully built technical projects for evaluation by faculty and industry judges.",
+    "description": "Won first place in the Innovation Battle Project Competition at UEM Kolkata, where technical projects were presented for evaluation.",
     "role": "Team Lead · Full-Stack Developer",
-    "highlights": [
-      "Competed against multiple project teams",
-      "Evaluated by UEM Kolkata faculty and Industry Experts"
-    ],
+    "team": {
+      "size": 0,
+      "members": []
+    },
     "project": {
       "title": "Child Safety System",
       "description": "AI-powered child safety and attendance system combining facial recognition, RFID authorization, and guardian verification for secure check-in and check-out.",
-      "problem": "Manual attendance and child pickup processes are slow, error-prone, and difficult to audit. Systems that rely only on ID cards or staff memory can be vulnerable to credential sharing, lost cards, and unauthorized guardian pickup. Fragmented attendance, hardware, and notification systems also make real-time monitoring difficult.",
-    "solution": "A multi-layer verification platform that combines facial recognition with RFID authorization and guardian verification. Student events are processed through a centralized FastAPI backend, persisted in MongoDB Atlas, and broadcast to a React dashboard through WebSockets, while notification and hardware integrations provide real-time operational feedback.",
+      "problem": "Manual attendance and child pickup processes are slow, error-prone, and difficult to audit. Systems that rely only on ID cards or staff memory can be vulnerable to credential sharing, lost cards, and unauthorized guardian pickup.",
+      "solution": "A multi-layer verification platform combining facial recognition, RFID authorization, guardian verification, a FastAPI backend, MongoDB Atlas, and WebSocket-powered real-time monitoring.",
       "features": [
         "Multi-layer verification with facial recognition and RFID",
         "Centralized FastAPI backend for event processing",
@@ -170,7 +118,7 @@
       ],
       "results": [
         "1st place winner at the Innovation Battle Project Competition",
-        "Fully functional system combining facial recognition, RFID, and guardian verification",
+        "Functional system combining facial recognition, RFID, and guardian verification",
         "Real-time dashboard with WebSocket updates and hardware integration"
       ],
       "image": "",
@@ -181,6 +129,11 @@
         "video": ""
       }
     },
+    "contributions": [],
+    "highlights": [
+      "1st-place recognition",
+      "Project evaluated by UEM Kolkata faculty and industry experts"
+    ],
     "links": {
       "website": "",
       "github": "https://github.com/somesh-opps/Child-Safety-System",
@@ -189,178 +142,392 @@
     }
   },
   {
-    "id": "google-ai-program",
-    "order": 4,
-    "type": "academic",
-    "featured": false,
-    "title": "Google AI Essentials",
-    "shortDescription": "Completed Google's AI Essentials program covering foundational AI concepts and real-world applications.",
-    "date": "2024",
-    "organization": "Google",
-    "event": "Google AI Essentials Program",
-    "result": "Completed",
+    "id": "codexify",
+    "order": 3,
+    "type": "hackathon",
+    "featured": true,
+    "title": "Winner — Codexify",
+    "shortDescription": "Winner of the Codexify hackathon held at UEM Kolkata in February 2026.",
+    "date": "2026",
+    "organization": "UEM Kolkata · Urekon",
+    "event": "Codexify",
+    "result": "Winner",
     "images": [],
-    "certificate": "Google AI Essentials.pdf",
-    "description": "Completed Google's intensive AI Essentials training program. Mastered foundational concepts in artificial intelligence and learned how to integrate AI capabilities into real-world products and workflows.",
-    "reason": "Selected and completed Google's AI Essentials program to build a structured understanding of AI fundamentals alongside hands-on project work.",
-    "academicContext": "Program covered AI concepts including machine learning fundamentals, generative AI, responsible AI use, and practical AI integration in software development.",
-    "performance": "Program completed with certificate of completion.",
+    "certificates": [
+      "Codexify.pdf",
+      "Codexify_participation.pdf"
+    ],
+    "description": "Built and presented a functional software project during the Codexify hackathon at Urekon, UEM Kolkata.",
+    "role": "Team Lead · Full-Stack Developer",
+    "team": {
+      "size": 4,
+      "members": []
+    },
+    "problem": "Farmers need a simple and accessible way to identify crop diseases and receive reliable, personalized agricultural guidance, especially across diverse regional languages.",
+    "solution": "CropIntel combines computer vision, LLMs, Gemini AI, and a full-stack mobile backend to provide image-based disease analysis, intelligent farming chat, personalized news, and multilingual agricultural support through a Flutter application.",
+    "project": {
+      "title": "CropIntel",
+      "description": "CropIntel is a full-stack AI-powered mobile platform that combines Llama 3.2 Vision and Gemini AI for image-based disease detection, intelligent farming chat, agricultural insights, and multilingual support.",
+      "features": [
+        "Llama 3.2 Vision-based image analysis for plant disease detection",
+        "Gemini AI-powered agricultural chat assistant",
+        "Support for 10+ Indian regional languages",
+        "Secure cloud backend with real-time data sync",
+        "AI-driven agricultural news personalization",
+        "Farmer-friendly mobile interface with voice input"
+      ],
+      "technologies": [
+        "Flutter",
+        "Llama 3.2 Vision",
+        "Gemini AI",
+        "FastAPI",
+        "MongoDB Atlas",
+        "Python",
+        "C++"
+      ],
+      "github": "https://github.com/somesh-opps/CropIntel",
+      "demo": "",
+      "video": ""
+    },
+    "contributions": [
+      "Built the Flutter mobile application",
+      "Developed the personalized agricultural news feed",
+      "Built the application backend using Flask and FastAPI",
+      "Designed and integrated the LLM pipeline using Llama 3.2 Vision and Ollama",
+      "Integrated Gemini-powered agricultural news"
+    ],
+    "highlights": [
+      "8-hour competitive build under pressure",
+      "Presented at UEM Kolkata's Urekon technical festival"
+    ],
     "links": {
-      "github": "",
+      "website": "",
+      "github": "https://github.com/somesh-opps/CropIntel",
       "demo": "",
       "video": ""
     }
   },
   {
-    "id": "cassini-hackathon",
-    "order": 5,
+    "id": "national-ai-ml-hackathon-aveva",
+    "order": 4,
     "type": "hackathon",
     "featured": false,
-    "title": "Cassini Hackathon Participant",
-    "shortDescription": "Participated in the international Cassini Hackathon focused on space technology and innovation.",
-    "date": "2024",
-    "organization": "Cassini Hackathon",
-    "event": "Cassini Hackathon",
+    "title": "National AI/ML Hackathon by AVEVA",
+    "shortDescription": "Participated in the National AI/ML Hackathon by AVEVA of YUVAAN, organized by IIT Hyderabad.",
+    "date": "",
+    "organization": "IIT Hyderabad",
+    "event": "National AI/ML Hackathon by AVEVA of YUVAAN",
     "result": "Participant",
     "images": [],
-    "certificate": "",
-    "description": "Participated in an international innovation challenge focused on space technologies and applied problem-solving using European space data and infrastructure.",
-    "role": "Developer",
+    "certificates": [
+      "National AIML Hackathon by AVEVA.pdf"
+    ],
+    "description": "Participated as part of Team Bit Verse in the National AI/ML Hackathon by AVEVA of YUVAAN, organized by the Indian Institute of Technology, Hyderabad.",
+    "role": "Team Member · Developer",
     "team": {
       "size": 0,
       "members": []
     },
-    "problem": "",
-    "solution": "",
-    "project": {
-      "title": "",
-      "description": "Applied space technology and satellite data to address a real-world challenge within the hackathon's defined problem space.",
-      "features": [],
-      "technologies": [],
-      "github": "",
-      "demo": "",
-      "video": ""
-    },
-    "contributions": [],
     "highlights": [
-      "International space-tech innovation challenge",
-      "Applied European space data and infrastructure"
+      "National-level AI/ML hackathon",
+      "Organized by IIT Hyderabad"
     ],
     "links": {
+      "website": "",
       "github": "",
       "demo": "",
       "video": ""
     }
   },
   {
-    "id": "endurance-milestone",
-    "order": 6,
-    "type": "personal",
+    "id": "innofusion-2",
+    "order": 5,
+    "type": "hackathon",
     "featured": false,
-    "title": "Half-Marathon Finisher",
-    "shortDescription": "Completed a demanding half-marathon — 21.1 km of discipline and endurance.",
-    "date": "2024",
-    "organization": "",
-    "event": "Half-Marathon",
+    "title": "InnoFusion 2.0 Hackathon",
+    "shortDescription": "Participated in InnoFusion 2.0 Hackathon at UEM Kolkata as Team Techy People.",
+    "date": "",
+    "organization": "University of Engineering and Management, Kolkata",
+    "event": "InnoFusion 2.0",
+    "result": "Participant",
+    "images": [],
+    "certificates": [
+      "InnoFusion - Season 2.pdf"
+    ],
+    "description": "Participated in InnoFusion 2.0 Hackathon as Team Techy People, organized by the University of Engineering and Management, Kolkata.",
+    "role": "Team Member · Developer",
+    "team": {
+      "size": 0,
+      "members": []
+    },
+    "highlights": [
+      "Hackathon participation",
+      "Team Techy People"
+    ],
+    "links": {
+      "website": "",
+      "github": "",
+      "demo": "",
+      "video": ""
+    }
+  },
+  {
+    "id": "brainovate",
+    "order": 6,
+    "type": "project-competition",
+    "featured": false,
+    "title": "Brain-o-vate Project Competition",
+    "shortDescription": "Participated in the Brain-o-vate Project Competition organized by IEEE Computer Society SBC UEMK.",
+    "date": "17 Mar 2026",
+    "organization": "IEEE Computer Society Student Branch Chapter, UEM Kolkata",
+    "event": "Brain-o-vate Project Competition",
+    "result": "Participant",
+    "images": [],
+    "certificates": [
+      "Brainovate.pdf"
+    ],
+    "description": "Participated in the Brain-o-vate Project Competition organized by the IEEE Computer Society Student Branch Chapter in association with UEM Kolkata departments and IEDC.",
+    "role": "Team Member · Developer",
+    "highlights": [
+      "Project competition participation",
+      "IEEE Computer Society SBC UEMK"
+    ],
+    "links": {
+      "website": "",
+      "github": "",
+      "demo": "",
+      "video": ""
+    }
+  },
+  {
+    "id": "electrothon-2k26",
+    "order": 7,
+    "type": "hackathon",
+    "featured": false,
+    "title": "Electrothon 2K26 — Arduino-Based Hackathon",
+    "shortDescription": "Participated in both Round 1 and Round 2 of the Electrothon 2K26 Arduino-Based Hackathon.",
+    "date": "2026",
+    "organization": "Institute of Engineering & Management, Kolkata · IEEE SSCS IEM SBC",
+    "event": "Electrothon 2K26",
+    "result": "Participant",
+    "images": [],
+    "certificates": [
+      "electrothon_round_1.pdf",
+      "Electrothon_roun_2.pdf"
+    ],
+    "description": "Participated in Round 1 and Round 2 of Electrothon 2K26, an Arduino-based hackathon conducted by the Department of Electrical & Electronics Engineering at IEM Kolkata in association with IEEE Solid State Circuits Society, IEM SBC.",
+    "role": "Participant · Developer",
+    "highlights": [
+      "Completed Round 1",
+      "Completed Round 2",
+      "Arduino-focused hackathon"
+    ],
+    "links": {
+      "website": "",
+      "github": "",
+      "demo": "",
+      "video": ""
+    }
+  },
+  {
+    "id": "ignite-india",
+    "order": 8,
+    "type": "bootcamp",
+    "featured": false,
+    "title": "Ignite India",
+    "shortDescription": "Completed the Ignite India program and 42 hours of entrepreneurship training.",
+    "date": "01 Oct 2025",
+    "organization": "Wadhwani Foundation",
+    "event": "Ignite India",
     "result": "Completed",
     "images": [],
-    "certificate": "",
-    "description": "Completed a demanding half-marathon event, reflecting discipline, consistency, and long-term commitment to physical and mental endurance.",
-    "whyItMatters": "Running a half-marathon requires the same discipline as shipping software: consistent effort, delayed gratification, and the ability to push through difficult stretches.",
-    "personalContext": "Trained independently and completed the full 21.1 km distance. A personal milestone that runs parallel to the dedication behind every project I build.",
+    "certificates": [
+      "Ignite India.pdf",
+      "Ignite India.jpg"
+    ],
+    "description": "Completed Ignite India at the University of Engineering & Management, Kolkata, gaining hands-on entrepreneurial skills through coursework, assessments, and a MycoZen-based activity.",
+    "role": "Participant",
+    "highlights": [
+      "42 hours of training",
+      "Entrepreneurial skills through coursework and assessments",
+      "MycoZen activity"
+    ],
     "links": {
+      "website": "",
       "github": "",
       "demo": "",
       "video": ""
     }
   },
   {
-    "id": "example-conference",
-    "order": 7,
-    "type": "conference",
-    "featured": false,
-    "title": "Example Conference",
-    "shortDescription": "Short description of the conference.",
-    "event": "Global Tech Conference",
-    "organization": "TechOrg",
-    "date": "2026",
-    "location": "Kolkata",
-    "images": [],
-    "description": "Attended an insightful conference about future technologies.",
-    "topic": "AI and Emerging Technologies",
-    "learnings": ["Learning one", "Learning two"],
-    "experience": "My experience at the conference was fantastic.",
-    "speakers": ["Speaker A", "Speaker B"],
-    "highlights": ["Met industry leaders", "Learned about new AI tools"],
-    "certificate": "",
-    "links": {
-      "website": "",
-      "event": ""
-    }
-  },
-  {
-    "id": "example-tech-talk",
-    "order": 8,
-    "type": "tech-talk",
-    "title": "Example Tech Talk",
-    "shortDescription": "A great tech talk on system architecture.",
-    "event": "Dev Meetup",
-    "organization": "Local Devs",
-    "date": "2026",
-    "location": "Online",
-    "images": [],
-    "description": "A deep dive into distributed systems.",
-    "topic": "System Architecture",
-    "speaker": "Jane Doe",
-    "keyTakeaways": ["Microservices vs Monoliths", "Event-driven architecture"],
-    "experience": "Very informative session.",
-    "certificate": "",
-    "links": {
-      "website": "",
-      "event": ""
-    }
-  },
-  {
-    "id": "example-bootcamp",
+    "id": "ignite-bootcamp",
     "order": 9,
     "type": "bootcamp",
-    "title": "Example Bootcamp",
-    "shortDescription": "Intensive web development bootcamp.",
-    "organization": "Code Camp",
-    "date": "2025",
-    "duration": "12 Weeks",
+    "featured": false,
+    "title": "Ignite Bootcamp — Idea to Plan",
+    "shortDescription": "Completed an 18-hour entrepreneurship bootcamp focused on turning ideas into plans.",
+    "date": "01 Oct 2025",
+    "organization": "Wadhwani Foundation",
+    "event": "Ignite Bootcamp — Idea to Plan",
+    "result": "Completed",
     "images": [],
-    "description": "An immersive program to learn full-stack development.",
-    "focus": "Full-Stack Web Development",
-    "topics": ["Frontend", "Backend", "Databases"],
-    "technologies": ["React", "Node.js", "MongoDB"],
-    "learnings": ["Built 3 full-stack apps", "Learned agile methodologies"],
-    "handsOnWork": "Developed a complete e-commerce platform.",
-    "certificate": "",
+    "certificates": [
+      "Ignite Bootcamp.pdf",
+      "Ignite Bootcamp.jpg"
+    ],
+    "description": "Successfully participated in the Ignite Bootcamp — Idea to Plan, gaining skills in ideation, prototyping, business modeling, and financial planning.",
+    "role": "Participant",
+    "highlights": [
+      "18 hours of training",
+      "Ideation and prototyping",
+      "Business modeling and financial planning"
+    ],
     "links": {
       "website": "",
-      "event": ""
+      "github": "",
+      "demo": "",
+      "video": ""
     }
   },
   {
-    "id": "example-workshop",
+    "id": "coding-ninja",
     "order": 10,
-    "type": "workshop",
-    "title": "Example Workshop",
-    "shortDescription": "Hands-on workshop on Docker.",
-    "organization": "Tech Hub",
-    "date": "2025",
-    "location": "City Library",
+    "type": "competition",
+    "featured": false,
+    "title": "Coding Ninja",
+    "shortDescription": "Participated in an online coding competition organized by UEM Kolkata departments and Google Gemini Student Community UEMK.",
+    "date": "19 Oct 2025",
+    "organization": "UEM Kolkata Departments · Google Gemini Student Community UEMK",
+    "event": "Coding Ninja",
+    "result": "Participant",
     "images": [],
-    "description": "Practical workshop covering containerization.",
-    "topic": "Docker & Containers",
-    "activities": ["Containerizing a Node app", "Writing Dockerfiles"],
-    "learnings": ["Understanding image layers", "Docker compose usage"],
-    "technologies": ["Docker", "Linux"],
-    "certificate": "",
+    "certificates": [
+      "Coading Ninja.jpg"
+    ],
+    "description": "Participated in Coding Ninja, an online coding competition held on 19 October 2025.",
+    "role": "Participant",
+    "highlights": [
+      "Online coding competition",
+      "Held at UEM Kolkata"
+    ],
     "links": {
       "website": "",
-      "event": ""
+      "github": "",
+      "demo": "",
+      "video": ""
+    }
+  },
+  {
+    "id": "hacksnippet-3",
+    "order": 11,
+    "type": "hackathon",
+    "featured": false,
+    "title": "HackSnippet 3.0",
+    "shortDescription": "Participated in the HackSnippet 3.0 hackathon at UEM Kolkata.",
+    "date": "08 Feb 2025",
+    "organization": "UEM Kolkata · 0xDay",
+    "event": "HackSnippet 3.0",
+    "result": "Participant",
+    "images": [],
+    "certificates": [
+      "Hack Snippet 3.0.png"
+    ],
+    "description": "Participated in the HackSnippet 3.0 hackathon held at UEM Kolkata on 8 February 2025.",
+    "role": "Participant",
+    "highlights": [
+      "Hackathon participation",
+      "Hosted at UEM Kolkata"
+    ],
+    "links": {
+      "website": "",
+      "github": "",
+      "demo": "",
+      "video": ""
+    }
+  },
+  {
+    "id": "mysticanvas",
+    "order": 12,
+    "type": "competition",
+    "featured": false,
+    "title": "MystiCanvas",
+    "shortDescription": "Participated in an online flyer-making competition organized by UEMK departments and Google Gemini Student Community.",
+    "date": "24 Sep 2025",
+    "organization": "UEM Kolkata Departments · Google Gemini Student Community UEMK",
+    "event": "MystiCanvas",
+    "result": "Participant",
+    "images": [],
+    "certificates": [
+      "MystiCanvas.png"
+    ],
+    "description": "Participated in MystiCanvas, an online flyer-making competition held on 24 September 2025.",
+    "role": "Participant",
+    "highlights": [
+      "Online flyer-making competition",
+      "Creative design-focused event"
+    ],
+    "links": {
+      "website": "",
+      "github": "",
+      "demo": "",
+      "video": ""
+    }
+  },
+  {
+    "id": "script-grid-2",
+    "order": 13,
+    "type": "competition",
+    "featured": false,
+    "title": "Script Grid 2.0",
+    "shortDescription": "Participated in the Script Grid 2.0 online coding contest under DriveBlaze 2025.",
+    "date": "28 Sep 2024",
+    "organization": "GeeksforGeeks Student Chapter, UEM Kolkata",
+    "event": "Script Grid 2.0",
+    "result": "Participant",
+    "images": [],
+    "certificates": [
+      "Script Grid.pdf",
+      "script grid 2.0.png"
+    ],
+    "description": "Participated in the Script Grid coding contest under DriveBlaze 2025, hosted by the GeeksforGeeks Student Chapter at UEM Kolkata.",
+    "role": "Participant",
+    "highlights": [
+      "Online coding contest",
+      "Certificate ID: DB/2024/SG/C211"
+    ],
+    "links": {
+      "website": "",
+      "github": "",
+      "demo": "",
+      "video": ""
+    }
+  },
+  {
+    "id": "google-ai-essentials",
+    "order": 14,
+    "type": "academic",
+    "featured": false,
+    "title": "Google AI Essentials",
+    "shortDescription": "Completed Google's AI Essentials program focused on practical AI foundations and applications.",
+    "date": "Dec 2024",
+    "organization": "Google · Coursera",
+    "event": "Google AI Essentials",
+    "result": "Completed",
+    "images": [],
+    "certificates": [
+      "Google AI Essentials.pdf"
+    ],
+    "description": "Completed the Google AI Essentials program as a structured foundation in practical AI concepts and responsible AI use.",
+    "role": "Learner",
+    "highlights": [
+      "Google AI program",
+      "Certificate of completion"
+    ],
+    "links": {
+      "website": "",
+      "github": "",
+      "demo": "",
+      "video": ""
     }
   }
 ]

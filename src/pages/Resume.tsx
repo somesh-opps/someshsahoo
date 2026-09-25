@@ -151,7 +151,7 @@ export default function Resume() {
                 <ul className="space-y-3">
                   {achievements.filter(a => a.featured).slice(0,3).map((a, i) => (
                     <li key={i} className="text-sm">
-                      <span className="font-semibold">{a.title}</span> — {a.event.split(' - ')[0]} ({a.year})
+                      <span className="font-semibold">{a.title}</span> {a.event ? `— ${a.event.split(' - ')[0]}` : ''} {a.date ? `(${a.date})` : ''}
                     </li>
                   ))}
                 </ul>
