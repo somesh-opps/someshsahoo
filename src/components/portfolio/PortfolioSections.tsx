@@ -8,6 +8,8 @@ import profileImage from "../../assets/profileimage.jpeg";
 import { projects as projectsData } from "../../data/projects";
 import { workExperience, educationExperience } from "../../data/experience";
 import { ProjectEditorialCard } from "./ProjectEditorialCard";
+import { ProjectModal } from "../ProjectModal";
+import { Project } from "../../data";
 import { SocialLinks } from "@/components/SocialLinks";
 import { SiJavascript, SiTypescript, SiReact, SiVite, SiTailwindcss, SiFlutter, SiPython, SiMongodb, SiGit, SiDocker, SiLinux, SiVercel, SiRaspberrypi, SiEspressif, SiOllama, SiFigma, SiDart, SiGooglecloud, SiArduino, SiPytorch, SiFirebase, SiFastapi, SiOpencv } from "react-icons/si";
 import { FaJava, FaAws, FaBrain, FaDatabase } from "react-icons/fa6";
@@ -592,9 +594,15 @@ const projectColorMap: Record<string, string> = {
 };
 
 function ProjectsSection() {
-  const displayedProjects = projectsData.filter(p => p.featured).slice(0, 4);
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  
+  const displayedProjects = [...projectsData]
+    .filter(p => p.featured)
+    .sort((a, b) => (a.order || 99) - (b.order || 99))
+    .slice(0, 4);
 
   return (
+    <>
     <section id="projects" className="relative overflow-hidden px-5 pb-24 pt-16 sm:px-8 sm:pt-20 lg:px-12 lg:pb-28 lg:pt-20">
       <div className="hero-grid absolute inset-0 opacity-40" />
 
@@ -624,7 +632,7 @@ function ProjectsSection() {
           return (
             <div key={project.title} className={isLastAndOdd ? "lg:col-span-2" : ""}>
               <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }} transition={{ ...sectionTransition, delay: index * 0.06 }}>
-                <ProjectEditorialCard project={project} index={index} />
+                <ProjectEditorialCard project={project} index={index} onClick={setSelectedProject} />
               </motion.div>
             </div>
           );
@@ -651,6 +659,8 @@ function ProjectsSection() {
         </motion.div>
       </motion.div>
     </section>
+    <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+    </>
   );
 }
 

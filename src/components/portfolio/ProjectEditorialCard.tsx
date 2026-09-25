@@ -7,9 +7,10 @@ export interface ProjectEditorialCardProps {
   project: Project;
   index: number;
   isArchive?: boolean;
+  onClick?: (project: Project) => void;
 }
 
-export function ProjectEditorialCard({ project, index, isArchive = false }: ProjectEditorialCardProps) {
+export function ProjectEditorialCard({ project, index, isArchive = false, onClick }: ProjectEditorialCardProps) {
   const defaultImage = "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80";
   const imageSrc = project.image || defaultImage;
 
@@ -31,10 +32,10 @@ export function ProjectEditorialCard({ project, index, isArchive = false }: Proj
       viewport={isArchive ? { once: true, amount: 0.1 } : undefined}
       transition={isArchive ? { duration: 0.6, delay: index * 0.1, ease: "easeOut" } : undefined}
     >
-      <Link to={`/projects/${slug}`} className="flex flex-col flex-1">
-        <div className="mb-4 flex items-center justify-between">
+      <button onClick={() => onClick?.(project)} className="flex flex-col flex-1 text-left w-full outline-none">
+        <div className="mb-4 flex w-full items-center justify-between">
           <div className="flex items-center gap-4 text-[0.68rem] font-medium uppercase tracking-[0.22em] text-muted-foreground">
-            <span>{String(index + 1).padStart(2, "0")}</span>
+            <span>{String(project.order || index + 1).padStart(2, "0")}</span>
             <span className="h-px w-8 bg-foreground/15" />
             <span>{categoryLabel}</span>
           </div>
@@ -77,7 +78,7 @@ export function ProjectEditorialCard({ project, index, isArchive = false }: Proj
             </span>
           ))}
         </div>
-      </Link>
+      </button>
     </motion.article>
   );
 }

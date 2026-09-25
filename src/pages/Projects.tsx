@@ -1,10 +1,8 @@
-import { useEffect } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
-import { projects } from "../data/projects";
-import { ArrowRight, Github, ExternalLink } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { projects, Project } from "../data";
 import { ProjectEditorialCard } from "../components/portfolio/ProjectEditorialCard";
+import { ProjectModal } from "../components/ProjectModal";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },
@@ -12,12 +10,17 @@ const fadeUp = {
 };
 
 export default function Projects() {
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+
   useEffect(() => {
     document.title = "Projects | Somesh Kumar Sahoo";
   }, []);
 
+  const sortedProjects = [...projects].sort((a, b) => (a.order || 99) - (b.order || 99));
+
   return (
-    <main className="relative min-h-screen overflow-hidden bg-background text-foreground pt-32 pb-24">
+    <>
+      <main className="relative min-h-screen overflow-hidden bg-background text-foreground pt-32 pb-24">
       <div className="hero-grid absolute inset-0 opacity-25 pointer-events-none" />
       <section className="relative px-5 sm:px-8 lg:px-12">
         <motion.div className="relative z-10 mx-auto max-w-7xl" initial="hidden" animate="visible" variants={fadeUp} transition={{ duration: 0.7, ease: "easeOut" }}>
@@ -27,12 +30,14 @@ export default function Projects() {
           </div>
 
           <div className="grid gap-x-14 gap-y-20 lg:grid-cols-2">
-            {projects.map((project, index) => (
-              <ProjectEditorialCard key={project.id} project={project} index={index} isArchive={true} />
+            {sortedProjects.map((project, index) => (
+              <ProjectEditorialCard key={project.id} project={project} index={index} isArchive={true} onClick={setSelectedProject} />
             ))}
           </div>
         </motion.div>
       </section>
     </main>
+    <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+    </>
   );
 }

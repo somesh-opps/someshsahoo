@@ -19,41 +19,31 @@ export interface Project {
   title: string;
   category: string;
   year?: string;
-  status?: string;
   shortDescription?: string;
   description?: string;
+  role?: string;
+  contributions?: string[];
+  problem?: string;
+  solution?: string;
+  features?: string[];
+  techStack?: ProjectTechGroup[];
+  results?: string[];
   technologies: string[];
+  image?: string;
+  gallery?: string[];
   github?: string;
   demo?: string;
   video?: string;
-  image?: string;
   featured?: boolean;
-  problem?: string;
-  solution?: string;
-  howItWorks?: string[];
-  architecture?: string[];
-  features?: string[];
-  results?: string[];
-  challenges?: string[];
-  lessons?: string[];
-  frontend?: string[];
-  backend?: string[];
-  aiMl?: string[];
-  hardware?: string[];
-  database?: string[];
-  apis?: string[];
-  gallery?: string[];
-  techStack?: ProjectTechGroup[];
+  order?: number;
 
-  // Aliases for compatibility
+  // Aliases for compatibility (computed at runtime, not stored in JSON)
   id?: string;
   type?: string;
   githubUrl?: string;
   demoUrl?: string;
   videoUrl?: string;
   tags?: string[];
-  date?: string;
-  longDescription?: string;
 }
 
 export interface ExperienceItem {
@@ -158,8 +148,6 @@ export const projects: Project[] = (rawProjects as any[]).map((p) => {
     demoUrl: p.demo || "",
     videoUrl: p.video || "",
     tags: p.technologies || [],
-    date: p.year ? (p.status === "Active" ? `${p.year} – Present` : p.year) : undefined,
-    longDescription: p.description || p.shortDescription,
     image: resolvedImage,
   };
 });

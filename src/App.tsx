@@ -11,7 +11,6 @@ import Achievements from "./pages/Achievements";
 import Certificates from "./pages/Certificates";
 import Guestbook from "./pages/Guestbook";
 import Projects from "./pages/Projects";
-import ProjectCaseStudy from "./pages/ProjectCaseStudy";
 import Resume from "./pages/Resume";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
@@ -42,7 +41,6 @@ const App = () => {
                 <Route path="/experience"    element={<Navigate to="/#experience" replace />} />
                 <Route path="/guestbook"     element={<Guestbook />} />
                 <Route path="/projects"      element={<Projects />} />
-                <Route path="/projects/:slug" element={<ProjectCaseStudy />} />
                 <Route path="/resume"        element={<Resume />} />
                 <Route path="*"              element={<NotFound />} />
               </Routes>
