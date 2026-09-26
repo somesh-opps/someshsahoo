@@ -1,6 +1,6 @@
-import { ReactNode, useEffect, useRef, useState } from "react";
+import { ReactNode, lazy, Suspense, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, BookOpen, Brain, Code2, Cpu, Database, ExternalLink, Github, Link2, Linkedin, Mail, Package, Send, Server, Sparkles, Trophy } from "lucide-react";
+import { ArrowRight, BookOpen, Brain, Code2, Cpu, Database, ExternalLink, Github, Link2, Linkedin, Mail, Package, Send, Server, Sparkles, Trophy, BookMarked } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SkillSphere } from "@/components/SkillSphere";
 import { Link } from "react-router-dom";
@@ -13,6 +13,7 @@ import { Project } from "../../data";
 import { SocialLinks } from "@/components/SocialLinks";
 import { SiJavascript, SiTypescript, SiReact, SiVite, SiTailwindcss, SiFlutter, SiPython, SiMongodb, SiGit, SiDocker, SiLinux, SiVercel, SiRaspberrypi, SiEspressif, SiOllama, SiFigma, SiDart, SiGooglecloud, SiArduino, SiPytorch, SiFirebase, SiFastapi, SiOpencv } from "react-icons/si";
 import { FaJava, FaAws, FaBrain, FaDatabase } from "react-icons/fa6";
+
 
 const fadeUp = {
   hidden: { opacity: 0, y: 32 },
@@ -584,82 +585,97 @@ function SkillsSection() {
 }
 
 
-const projectColorMap: Record<string, string> = {
-  green: "hsl(var(--project-green))",
-  orange: "hsl(var(--project-orange))",
-  blue: "#1ca0f2",   // Matches the beautiful sky blue from the screenshot
-  yellow: "#eab308", // A nice matching yellow
-  red: "#ef4444",    // A nice matching red
-  purple: "linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)))" // Matches the new theme gradient
-};
-
 function ProjectsSection() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-  
-  const displayedProjects = [...projectsData]
-    .filter(p => p.featured)
-    .sort((a, b) => (a.order || 99) - (b.order || 99))
-    .slice(0, 4);
+  const [showAll, setShowAll] = useState(false);
+
+  const allFeatured = [...projectsData]
+    .filter((p) => p.featured)
+    .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+
+  const displayedProjects = showAll ? allFeatured : allFeatured.slice(0, 4);
 
   return (
     <>
-    <section id="projects" className="relative overflow-hidden px-5 pb-24 pt-16 sm:px-8 sm:pt-20 lg:px-12 lg:pb-28 lg:pt-20">
-      <div className="hero-grid absolute inset-0 opacity-40" />
-
-      <motion.div
-        className="relative z-10 mx-auto max-w-7xl"
-        variants={fadeUp}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.18 }}
-        transition={sectionTransition}
+      <section
+        id="projects"
+        className="relative overflow-hidden px-5 pb-24 pt-20 sm:px-8 sm:pt-24 lg:px-12 lg:pb-32"
       >
-        <div className="mx-auto mb-20 max-w-5xl text-center lg:mb-24">
-          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.24em] text-primary sm:text-sm">Portfolio</p>
-          <h2 className="font-serif text-[clamp(38px,4.2vw,62px)] font-light leading-[1.08] tracking-[-0.025em] text-white">
-            <span className="text-foreground">Featured</span>{" "}
-            <em className="relative inline-block italic after:absolute after:inset-0 after:bg-[linear-gradient(110deg,transparent,45%,#fff,55%,transparent)] after:bg-[length:250%_auto] after:bg-clip-text after:text-transparent after:content-[attr(data-text)] after:animate-shine" data-text="Projects"><span className="bg-gradient-to-r from-primary to-[#ffedd5] bg-clip-text text-transparent">Projects</span></em>
-          </h2>
-          <p className="mx-auto mt-6 max-w-3xl text-xs text-muted-foreground sm:text-[1.3rem] sm:leading-8">
-            A curated selection of projects that made me confident in building software.
-          </p>
-        </div>
+        <div className="hero-grid absolute inset-0 opacity-35" />
+        <div className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 h-[340px] w-[700px] rounded-full bg-[radial-gradient(ellipse,hsl(42,80%,55%,0.07)_0%,transparent_70%)] blur-3xl" />
 
-        <div className="grid gap-x-14 gap-y-20 lg:grid-cols-2">
-        {displayedProjects.map((project, index) => {
-          const isLastAndOdd = index === displayedProjects.length - 1 && displayedProjects.length % 2 !== 0;
-
-          return (
-            <div key={project.title} className={isLastAndOdd ? "lg:col-span-2" : ""}>
-              <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }} transition={{ ...sectionTransition, delay: index * 0.06 }}>
-                <ProjectEditorialCard project={project} index={index} onClick={setSelectedProject} />
-              </motion.div>
-            </div>
-          );
-        })}
-        </div>
-
-        <motion.div 
-          className="mt-16 flex justify-center lg:mt-20"
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+        <motion.div
+          className="relative z-10 mx-auto max-w-7xl"
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.12 }}
+          transition={sectionTransition}
         >
-          <Button
-            variant="outline"
-            size="lg"
-            asChild
-            className="h-12 min-w-[160px] rounded-full border-primary/20 bg-background/50 backdrop-blur hover:border-primary/50 hover:bg-primary/5 hover:text-primary"
+          <div className="mx-auto mb-20 max-w-3xl text-center">
+            <p className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.28em] text-primary sm:text-sm">
+              <span className="h-px w-6 bg-primary" />
+              Selected Work
+              <span className="h-px w-6 bg-primary" />
+            </p>
+            <h2 className="font-serif text-[clamp(36px,5vw,68px)] font-light italic leading-[1.05] tracking-[-0.025em] text-white">
+              Projects
+            </h2>
+            <p className="mx-auto mt-5 max-w-lg text-sm font-light leading-relaxed text-muted-foreground">
+              A curated collection of my work.
+            </p>
+          </div>
+
+          <div className="mx-auto grid max-w-[85rem] grid-cols-1 gap-x-12 gap-y-24 md:grid-cols-2">
+            <AnimatePresence mode="popLayout">
+              {displayedProjects.map((project, index) => (
+                <ProjectEditorialCard
+                  key={project.id || project.slug}
+                  project={project}
+                  index={index}
+                  onClick={setSelectedProject}
+                />
+              ))}
+            </AnimatePresence>
+          </div>
+
+          <motion.div
+            className="mt-28 flex justify-center"
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2 }}
           >
-            <Link to="/projects">
-              <span className="text-sm font-semibold tracking-wide">View All Projects</span>
-              <ArrowRight className="ml-2 h-4 w-4" />
-            </Link>
-          </Button>
+            {!showAll && allFeatured.length > 4 ? (
+              <Button
+                variant="outline"
+                size="lg"
+                onClick={() => setShowAll(true)}
+                className="h-14 min-w-[200px] rounded-full border-foreground/15 bg-card/20 backdrop-blur-md transition-all duration-300 hover:border-primary/50 hover:bg-primary/10 hover:text-primary hover:shadow-[0_0_30px_hsl(var(--primary)/0.15)]"
+              >
+                <span className="text-xs font-bold uppercase tracking-widest">View More Projects</span>
+              </Button>
+            ) : (
+              <Button
+                variant="outline"
+                size="lg"
+                asChild
+                className="h-14 min-w-[200px] rounded-full border-foreground/15 bg-card/20 backdrop-blur-md transition-all duration-300 hover:border-primary/50 hover:bg-primary/10 hover:text-primary hover:shadow-[0_0_30px_hsl(var(--primary)/0.15)]"
+              >
+                <Link to="/projects">
+                  <span className="text-xs font-bold uppercase tracking-widest">View Full Archive</span>
+                  <ArrowRight className="ml-3 h-4 w-4" />
+                </Link>
+              </Button>
+            )}
+          </motion.div>
         </motion.div>
-      </motion.div>
-    </section>
-    <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+      </section>
+
+      <ProjectModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+      />
     </>
   );
 }
