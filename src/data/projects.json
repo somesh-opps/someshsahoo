@@ -240,12 +240,223 @@
 
   "video": ""
 },
+{
+  "slug": "Symtomate",
+
+  "title": "Symtomate",
+
+  "category": "AI / Healthcare",
+
+  "year": "2026",
+
+  "order": 5,
+
+  "featured": true,
+
+  "shortDescription": "Private AI-powered health companion for symptom understanding, image triage, and care guidance.",
+
+  "description": "Symtomate is a private, AI-powered health companion designed to help users understand their symptoms and know when to seek care. It accepts symptom descriptions through text and voice, supports image-based triage for conditions such as wounds or rashes, stores conversation history, and provides structured guidance using locally running AI models through Ollama. The system includes a Python backend, Flutter mobile application, and web application with MongoDB Atlas integration.",
+
+  "role": "AI / Full-Stack Developer",
+
+  "contributions": [
+    "AI Health Assistant: Integrated locally running AI models through Ollama to provide structured symptom guidance and health-related responses.",
+    "Symptom & Image Triage: Built the application flow for text-based symptom descriptions and image-based analysis of wounds or rashes.",
+    "Cross-Platform Application: Developed the Flutter application and web interface for accessing Symtomate across multiple platforms.",
+    "Backend Integration: Connected the frontend applications with the Python backend and AI microservice for processing requests.",
+    "Data & Authentication: Integrated MongoDB Atlas for application data and implemented email OTP-based account functionality."
+  ],
+
+  "problem": "People often struggle to understand whether their symptoms require urgent medical attention, routine care, or simple monitoring. Access to initial health guidance can also be limited by platform availability and privacy concerns around sending sensitive health information to external services.",
+
+  "solution": "Symtomate provides a private health companion that lets users describe symptoms naturally and receive structured guidance about possible interpretations, next steps, and situations that warrant professional care. AI processing runs locally through Ollama, while the application combines text, voice, and image-based interactions with account and conversation-history features.",
+
+  "features": [
+    "Symptom chat with structured health guidance",
+    "Image triage for wounds and rashes",
+    "Voice input for describing symptoms",
+    "Persistent chat history",
+    "Email OTP authentication and account management",
+    "Local AI processing through Ollama",
+    "Cross-platform support for Android, iOS, Windows, macOS, and Web"
+  ],
+
+  "techStack": [
+    {
+      "category": "AI/ML",
+      "items": [
+        "Ollama",
+        "Llama 3.1",
+        "LLaVA"
+      ]
+    },
+    {
+      "category": "Backend",
+      "items": [
+        "Python",
+        "Flask",
+        "AI Microservice"
+      ]
+    },
+    {
+      "category": "Frontend",
+      "items": [
+        "Flutter",
+        "Dart",
+        "Web"
+      ]
+    },
+    {
+      "category": "Database / Cloud",
+      "items": [
+        "MongoDB Atlas"
+      ]
+    }
+  ],
+
+  "results": [
+    "Private local AI processing for health-related conversations",
+    "Multimodal interaction through text, voice, and images",
+    "Persistent conversation history",
+    "Cross-platform application support",
+    "Integrated backend, AI service, mobile, and web architecture"
+  ],
+
+  "technologies": [
+    "Python",
+    "Flask",
+    "Flutter",
+    "Dart",
+    "Ollama",
+    "Llama 3.1",
+    "LLaVA",
+    "MongoDB Atlas",
+    "AI",
+    "Computer Vision",
+    "Voice Input"
+  ],
+
+  "image": "Symtomate.png",
+
+  "gallery": [],
+
+  "github": "https://github.com/somesh-opps/Symtomate",
+
+  "demo": "https://symtomate.vercel.app",
+
+  "video": ""
+},
+{
+  "slug": "SmartPark",
+
+  "title": "SmartPark",
+
+  "category": "IoT / Smart Parking",
+
+  "year": "2026",
+
+  "order": 6,
+
+  "featured": true,
+
+  "shortDescription": "Real-time smart parking system connecting IoT sensors, cloud data, and a live mobile dashboard.",
+
+  "description": "SmartPark is an end-to-end smart parking system designed for real-time parking visibility. ESP32-powered sensor nodes monitor parking slots using ultrasonic distance sensors and IR-based gate detection, while Firebase Realtime Database synchronizes live telemetry. A lightweight FastAPI backend exposes REST APIs, and a Flutter application displays real-time slot availability, occupancy status, and parking statistics.",
+
+  "role": "IoT & Full-Stack Developer",
+
+  "contributions": [
+    "IoT Sensor System: Integrated ESP32-based parking slot monitoring using ultrasonic distance sensors and IR gate detection.",
+    "Backend Development: Built the FastAPI backend to read Firebase Realtime Database data and expose REST endpoints for parking and sensor information.",
+    "Mobile Dashboard: Developed the Flutter application to display live parking availability, occupied/free slot counts, and real-time updates.",
+    "Safety Monitoring: Integrated DHT11 temperature and MQ-2 gas sensors for environmental and parking-area safety monitoring.",
+    "System Integration: Connected the hardware, Firebase cloud layer, FastAPI API layer, and Flutter application into a unified real-time parking system."
+  ],
+
+  "problem": "Drivers often have limited visibility into parking availability before entering a parking area. Traditional parking systems may not provide real-time information about occupied and available slots, resulting in unnecessary searching and inefficient parking management.",
+
+  "solution": "SmartPark connects physical parking sensors with a cloud-backed data pipeline and mobile dashboard. ESP32 nodes collect parking and environmental data, Firebase Realtime Database synchronizes the telemetry, FastAPI exposes structured REST endpoints, and the Flutter application presents current parking availability and occupancy information to users.",
+
+  "features": [
+    "Real-time parking slot occupancy monitoring",
+    "ESP32-based wireless sensor nodes",
+    "Ultrasonic distance sensing for slot occupancy",
+    "IR-based gate detection",
+    "Firebase Realtime Database synchronization",
+    "FastAPI REST backend",
+    "Live Flutter parking dashboard",
+    "DHT11 temperature monitoring",
+    "MQ-2 gas monitoring",
+    "Automatic parking availability updates"
+  ],
+  "techStack": [
+    {
+      "category": "IoT / Hardware",
+      "items": [
+        "ESP32",
+        "Ultrasonic Distance Sensor",
+        "IR Sensor",
+        "DHT11",
+        "MQ-2",
+        "Servo Motor"
+      ]
+    },
+    {
+      "category": "Backend",
+      "items": [
+        "FastAPI",
+        "Python",
+        "Uvicorn",
+        "REST API"
+      ]
+    },
+    {
+      "category": "Mobile",
+      "items": [
+        "Flutter",
+        "Dart"
+      ]
+    },
+    {
+      "category": "Cloud / Database",
+      "items": [
+        "Firebase Realtime Database"
+      ]
+    }
+  ],
+  "results": [
+    "Real-time visibility of free and occupied parking slots",
+    "Wireless ESP32-based parking telemetry",
+    "Live parking availability dashboard",
+    "Unified hardware-to-cloud-to-mobile architecture",
+    "Environmental safety monitoring using temperature and gas sensors"
+  ],
+  "technologies": [
+    "ESP32",
+    "Python",
+    "FastAPI",
+    "Flutter",
+    "Dart",
+    "Firebase Realtime Database",
+    "REST API",
+    "Ultrasonic Sensor",
+    "IR Sensor",
+    "DHT11",
+    "MQ-2",
+    "Servo Motor"
+  ],
+  "image": "SmartPark.png",
+  "gallery": [],
+  "github": "https://github.com/somesh-opps/SmartPark",
+  "demo": "",
+  "video": ""
+},
   {
     "slug": "moneymirror-ai",
     "title": "MoneyMirror AI",
     "category": "Fintech",
     "year": "2026",
-    "order": 4,
+    "order": 7,
     "featured": true,
     "shortDescription": "Upload Your Transactions → Understand Your Future in Under 60 Seconds",
     "description": "AI-driven personal finance app that parses transaction logs and forecasts financial trajectories using LLMs and intelligent data analytics.",
@@ -270,79 +481,6 @@
       "React", "TypeScript", "Python", "FastAPI", "MongoDB", "AI", "Gemini", "Grok"
     ],
     "image": "moneymirror.png",
-    "gallery": [],
-    "github": "",
-    "demo": "",
-    "video": ""
-  },
-  {
-    "slug": "tamper-resistant-smart-attendance",
-    "title": "Tamper-Resistant Smart Attendance System using BLE & Facial Biometrics",
-    "category": "AI / IoT",
-    "year": "2026",
-    "order": 5,
-    "featured": false,
-    "shortDescription": "A tamper-resistant BLE + facial biometrics attendance system with 96% recognition accuracy.",
-    "description": "Developed a tamper-resistant BLE + facial biometrics attendance system with 96% recognition accuracy. Tested across a 200+ student deployment environment. Implemented multi-beacon spatial verification using ESP32 and Raspberry Pi, combined with facial recognition and liveness detection.",
-    "role": "",
-    "contributions": [],
-    "problem": "Existing attendance systems are vulnerable to proxy attendance — students can sign in for absent peers. Traditional biometric-only systems lack spatial verification, and GPS-based solutions are too imprecise for classroom-level accuracy.",
-    "solution": "A multi-layered verification system combining BLE multi-beacon spatial quorum (ESP32) for precise indoor positioning with facial recognition and liveness detection to confirm identity. The system ensures a student is physically present within a 2-metre radius of the designated classroom area.",
-    "features": [
-      "96% recognition accuracy",
-      "Tested across 200+ student deployment environment",
-      "Multi-beacon spatial verification using ESP32 and Raspberry Pi",
-      "Facial recognition and liveness detection",
-      "2-metre verified presence radius",
-      "Real-time attendance sync via MQTT"
-    ],
-    "techStack": [
-      { "category": "AI/ML", "items": ["DeepFace", "FaceNet", "TensorFlow/Keras", "OpenCV"] },
-      { "category": "Hardware", "items": ["ESP32", "Raspberry Pi", "Arduino/C++"] },
-      { "category": "Backend", "items": ["FastAPI", "Python", "MQTT", "WebSockets"] },
-      { "category": "Database", "items": ["MongoDB"] },
-      { "category": "Frontend", "items": ["Flutter"] }
-    ],
-    "results": [
-      "96% facial recognition accuracy",
-      "200+ student deployment testing",
-      "2-metre spatial verification precision",
-      "Eliminated proxy attendance vulnerability"
-    ],
-    "technologies": [
-      "Flutter", "Python", "FastAPI", "MongoDB",
-      "DeepFace", "FaceNet", "TensorFlow/Keras",
-      "OpenCV", "MQTT", "WebSockets", "Arduino/C++"
-    ],
-    "image": "",
-    "gallery": [],
-    "github": "",
-    "demo": "",
-    "video": ""
-  },
-  {
-    "slug": "bitverse",
-    "title": "BitVerse",
-    "category": "Mobile Application",
-    "year": "2025",
-    "order": 6,
-    "featured": false,
-    "shortDescription": "Collaborative mobile app for hackathon tracking and productivity.",
-    "description": "A collaborative mobile app built for hackathon tracking with automated reminder functionality, user search, and passkey authentication.",
-    "role": "",
-    "contributions": [],
-    "problem": "",
-    "solution": "",
-    "features": [
-      "Shared hackathon tracking",
-      "Automated reminder functionality",
-      "User search",
-      "Passkey authentication"
-    ],
-    "techStack": [],
-    "results": [],
-    "technologies": ["Flutter", "Flask", "MongoDB Atlas", "Gmail SMTP"],
-    "image": "",
     "gallery": [],
     "github": "",
     "demo": "",

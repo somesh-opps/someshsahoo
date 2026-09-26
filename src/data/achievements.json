@@ -213,7 +213,7 @@
     "type": "hackathon",
     "featured": false,
     "title": "Electrothon 2K26 — Arduino-Based Hackathon",
-    "shortDescription": "Participated in both Round 1 and Round 2 of the Electrothon 2K26 Arduino-Based Hackathon.",
+    "shortDescription": "Participated in both selection round and final round of the Electrothon 2K26 Arduino-Based Hackathon.",
     "date": "2026",
     "organization": "Institute of Engineering & Management, Kolkata · IEEE SSCS IEM SBC",
     "event": "Electrothon 2K26",
@@ -223,11 +223,11 @@
       "electrothon_round_1.pdf",
       "Electrothon_roun_2.pdf"
     ],
-    "description": "Participated in Round 1 and Round 2 of Electrothon 2K26, an Arduino-based hackathon conducted by the Department of Electrical & Electronics Engineering at IEM Kolkata in association with IEEE Solid State Circuits Society, IEM SBC.",
+    "description": "Participated in selection and final round of Electrothon 2K26, an Arduino-based hackathon conducted by the Department of Electrical & Electronics Engineering at IEM Kolkata in association with IEEE Solid State Circuits Society, IEM SBC.",
     "role": "Participant · Developer",
     "highlights": [
-      "Completed Round 1",
-      "Completed Round 2",
+      "Selected for final round",
+      "Completed final round",
       "Arduino-focused hackathon"
     ],
     "links": {
@@ -267,7 +267,7 @@
   },
   {
     "id": "pivotpoint",
-    "order": 7,
+    "order": 4,
     "type": "hackathon",
     "featured": true,
     "title": "Finalist — Pivot Point",
@@ -278,7 +278,7 @@
     "result": "Finalist",
     "images": [],
     "certificates": [
-      "Pivot Point.pdf"
+      "Pivot Point.png"
     ],
     "description": "Built and presented a functional software project during the Codexify hackathon at Urekon, UEM Kolkata.",
     "role": "Team Lead · Full-Stack Developer",
@@ -286,27 +286,35 @@
       "size": 3,
       "members": []
     },
-    "problem": "Farmers need a simple and accessible way to identify crop diseases and receive reliable, personalized agricultural guidance, especially across diverse regional languages.",
-    "solution": "CropIntel combines computer vision, LLMs, Gemini AI, and a full-stack mobile backend to provide image-based disease analysis, intelligent farming chat, personalized news, and multilingual agricultural support through a Flutter application.",
+    "problem": "Raw spacecraft telemetry is highly scientific and difficult to translate directly into actionable operational information. Operators need more than isolated measurements: they need a system that can identify unusual behavior, quantify its severity, explain the parameters driving the anomaly, and organize individual anomalous observations into meaningful disturbance events.",
+    "solution": "A-LARM creates a complete scientific-to-operational pipeline that ingests Aditya-L1 SWIS Level-2 CDF data, preserves its scientific metadata and physical meaning, performs preprocessing and feature engineering, combines statistical SDI scoring with Isolation Forest anomaly detection, groups anomalous observations into candidate events, characterizes their physical signatures, and exposes the resulting structured intelligence through a FastAPI backend for Mission Control and Analytics.",
     "project": {
-      "title": "CropIntel",
-      "description": "CropIntel is a full-stack AI-powered mobile platform that combines Llama 3.2 Vision and Gemini AI for image-based disease detection, intelligent farming chat, agricultural insights, and multilingual support.",
+      "title": "A-LARM",
+      "description": "A-LARM is an end-to-end space-weather intelligence system built around Aditya-L1 SWIS observations. It processes native CDF telemetry, extracts scientific plasma and energy-flux features, applies statistical and machine-learning anomaly detection, characterizes candidate disturbance events, and exposes structured intelligence through a FastAPI backend for Mission Control and Analytics interfaces.",
       "features": [
-        "Llama 3.2 Vision-based image analysis for plant disease detection",
-        "Gemini AI-powered agricultural chat assistant",
-        "Support for 10+ Indian regional languages",
-        "Secure cloud backend with real-time data sync",
-        "AI-driven agricultural news personalization",
-        "Farmer-friendly mobile interface with voice input"
+        "Real Aditya-L1 SWIS Level-2 CDF data acquisition and processing",
+        "CDF-aware scientific variable extraction",
+        "Plasma parameter and energy-resolved flux analysis",
+        "Adaptive statistical Space-weather Disturbance Index (SDI)",
+        "Isolation Forest multivariate anomaly detection",
+        "Explainable anomaly scoring",
+        "Candidate disturbance event detection",
+        "Event characterization using plasma, flux, anomaly, and spacecraft context",
+        "Structured machine-readable event JSON",
+        "FastAPI backend for telemetry and intelligence services",
+        "Groq-powered Llama contextual briefings and root-cause explanations",
+        "Mission Control and Analytics interfaces",
+        "Historical event replay"
       ],
       "technologies": [
-        "Flutter",
-        "Llama 3.2 Vision",
-        "Gemini AI",
-        "FastAPI",
-        "MongoDB Atlas",
         "Python",
-        "C++"
+        "FastAPI",
+        "Groq",
+        "Llama 3.2-Instruct-Turbo",
+        "SciPy",
+        "NumPy",
+        "Pandas",
+        "scikit-learn"
       ],
       "github": "https://github.com/somesh-opps/a-larm",
       "demo": "",
@@ -559,34 +567,6 @@
     "highlights": [
       "Online coding contest",
       "Certificate ID: DB/2024/SG/C211"
-    ],
-    "links": {
-      "website": "",
-      "github": "",
-      "demo": "",
-      "video": ""
-    }
-  },
-  {
-    "id": "google-ai-essentials",
-    "order": 16,
-    "type": "academic",
-    "featured": false,
-    "title": "Google AI Essentials",
-    "shortDescription": "Completed Google's AI Essentials program focused on practical AI foundations and applications.",
-    "date": "Dec 2024",
-    "organization": "Google · Coursera",
-    "event": "Google AI Essentials",
-    "result": "Completed",
-    "images": [],
-    "certificates": [
-      "Google AI Essentials.pdf"
-    ],
-    "description": "Completed the Google AI Essentials program as a structured foundation in practical AI concepts and responsible AI use.",
-    "role": "Learner",
-    "highlights": [
-      "Google AI program",
-      "Certificate of completion"
     ],
     "links": {
       "website": "",
