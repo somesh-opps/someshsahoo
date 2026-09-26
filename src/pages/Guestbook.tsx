@@ -93,7 +93,7 @@ export default function Guestbook() {
   };
 
   return (
-    <main className="min-h-screen overflow-hidden bg-background text-foreground pt-32 pb-24">
+    <main className="min-h-screen overflow-hidden text-foreground pt-32 pb-24">
       <section className="relative px-5 sm:px-8 lg:px-12">
         <div className="hero-grid absolute inset-0 opacity-25" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,hsl(var(--primary)/0.08),transparent_42%)] pointer-events-none" />

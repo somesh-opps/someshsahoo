@@ -671,7 +671,7 @@ export default function Certificates() {
   const handleNavigate = useCallback((id: string) => setSelectedId(id), []);
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-background text-foreground pt-32 pb-24">
+    <main className="relative min-h-screen overflow-hidden text-foreground pt-32 pb-24">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,hsl(var(--primary)/0.07),transparent_45%)]" />
       <div className="hero-grid pointer-events-none absolute inset-0 opacity-20" />
 

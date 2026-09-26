@@ -229,7 +229,7 @@ export default function Achievements() {
 
   return (
     <>
-      <main className="relative min-h-screen overflow-hidden bg-background text-foreground pt-32 pb-24">
+      <main className="relative min-h-screen overflow-hidden text-foreground pt-32 pb-24">
         {/* Ambient background */}
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,hsl(var(--primary)/0.09),transparent_45%),radial-gradient(circle_at_85%_15%,hsl(var(--primary)/0.05),transparent_35%)]" />
         <div className="hero-grid absolute inset-0 opacity-25 pointer-events-none" />

@@ -118,15 +118,6 @@ All colors MUST be HSL.
     font-family: 'DM Sans', sans-serif;
   }
 
-  /* Custom cursor only on non-touch devices */
-  @media (pointer: fine) {
-    body {
-      cursor: none;
-    }
-    a, button, input, textarea, select {
-      cursor: none !important;
-    }
-  }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Cormorant Garamond', serif;
@@ -161,11 +152,6 @@ All colors MUST be HSL.
     backdrop-filter: blur(18px);
   }
 
-  .hero-grid {
-    background-image: linear-gradient(hsl(var(--foreground) / 0.06) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--foreground) / 0.06) 1px, transparent 1px);
-    background-size: 44px 44px;
-    mask-image: radial-gradient(circle at center, black, transparent 78%);
-  }
 
   .line-clamp-3 {
     display: -webkit-box;

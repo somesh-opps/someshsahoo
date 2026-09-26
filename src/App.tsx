@@ -4,7 +4,7 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { CursorAura } from "@/components/CursorAura";
+import ClickSpark from "@/components/ClickSpark";
 import { InitialLoader } from "@/components/InitialLoader";
 import { GlobalNavbar } from "@/components/GlobalNavbar";
 import Achievements from "./pages/Achievements";
@@ -26,26 +26,33 @@ const App = () => {
         <InitialLoader onComplete={() => setIsLoading(false)} />
       ) : (
         <>
-          <CursorAura />
-          <TooltipProvider>
-            <Toaster />
-            <Sonner />
-            <BrowserRouter>
-              {/* ── Single Global Navbar — rendered once, visible on every route ── */}
-              <GlobalNavbar />
+          <ClickSpark
+            sparkColor="#fff"
+            sparkSize={10}
+            sparkRadius={15}
+            sparkCount={8}
+            duration={400}
+          >
+            <TooltipProvider>
+              <Toaster />
+              <Sonner />
+              <BrowserRouter>
+                {/* ── Single Global Navbar — rendered once, visible on every route ── */}
+                <GlobalNavbar />
 
-              <Routes>
-                <Route path="/"              element={<Index />} />
-                <Route path="/achievements"  element={<Achievements />} />
-                <Route path="/certificates"  element={<Certificates />} />
-                <Route path="/experience"    element={<Navigate to="/#experience" replace />} />
-                <Route path="/guestbook"     element={<Guestbook />} />
-                <Route path="/projects"      element={<Projects />} />
-                <Route path="/resume"        element={<Resume />} />
-                <Route path="*"              element={<NotFound />} />
-              </Routes>
-            </BrowserRouter>
-          </TooltipProvider>
+                <Routes>
+                  <Route path="/"              element={<Index />} />
+                  <Route path="/achievements"  element={<Achievements />} />
+                  <Route path="/certificates"  element={<Certificates />} />
+                  <Route path="/experience"    element={<Navigate to="/#experience" replace />} />
+                  <Route path="/guestbook"     element={<Guestbook />} />
+                  <Route path="/projects"      element={<Projects />} />
+                  <Route path="/resume"        element={<Resume />} />
+                  <Route path="*"              element={<NotFound />} />
+                </Routes>
+              </BrowserRouter>
+            </TooltipProvider>
+          </ClickSpark>
         </>
       )}
     </QueryClientProvider>

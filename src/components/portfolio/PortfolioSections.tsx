@@ -98,6 +98,8 @@ function SectionShell({ id, eyebrow, title, children }: { id: string; eyebrow: s
   );
 }
 
+
+
 function HeroSection() {
   return (
     <section id="home" className="relative flex min-h-screen w-full items-center justify-center overflow-hidden pt-20">
@@ -105,7 +107,9 @@ function HeroSection() {
       <div className="blob-anim absolute -bottom-[80px] -left-[40px] h-[380px] w-[380px] rounded-full bg-[radial-gradient(circle,hsl(42,80%,55%),transparent_70%)] opacity-10 blur-[100px] pointer-events-none" style={{ animationDirection: 'alternate-reverse', animationDuration: '18s' }} />
       <div className="blob-anim absolute right-[28%] top-[45%] h-[280px] w-[280px] rounded-full bg-[radial-gradient(circle,hsl(330,80%,60%),transparent_70%)] opacity-5 blur-[100px] pointer-events-none" style={{ animationDuration: '10s' }} />
       
-      <div className="hero-grid absolute inset-0 pointer-events-none" />
+      <div className="absolute inset-0 pointer-events-none z-0">
+
+      </div>
       
       <motion.div 
         className="pointer-events-none absolute left-1/2 top-1/2 z-0 -translate-x-1/2 -translate-y-1/2 select-none whitespace-nowrap font-serif text-[clamp(110px,14vw,190px)] font-light tracking-[-0.02em] text-transparent"
@@ -786,64 +790,6 @@ function ContactSection() {
   );
 }
 
-function CustomCursor() {
-  const dotRef = useRef<HTMLDivElement>(null);
-  const ringRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    
-    if (isTouchDevice || prefersReducedMotion) return;
-
-    let dotX = window.innerWidth / 2;
-    let dotY = window.innerHeight / 2;
-    let ringX = dotX;
-    let ringY = dotY;
-    let requestRef: number;
-    
-    const onMouseMove = (e: MouseEvent) => {
-      dotX = e.clientX;
-      dotY = e.clientY;
-      if (dotRef.current) {
-        dotRef.current.style.transform = `translate3d(${dotX}px, ${dotY}px, 0) translate(-50%, -50%)`;
-      }
-    };
-
-    const animateRing = () => {
-      ringX += (dotX - ringX) * 0.15;
-      ringY += (dotY - ringY) * 0.15;
-      if (ringRef.current) {
-        ringRef.current.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
-      }
-      requestRef = requestAnimationFrame(animateRing);
-    };
-
-    window.addEventListener("mousemove", onMouseMove);
-    requestRef = requestAnimationFrame(animateRing);
-
-    return () => {
-      window.removeEventListener("mousemove", onMouseMove);
-      cancelAnimationFrame(requestRef);
-    };
-  }, []);
-
-  return (
-    <div className="pointer-events-none hidden sm:block">
-      <div 
-        ref={dotRef} 
-        className="fixed left-0 top-0 z-[9999] h-2 w-2 rounded-full bg-primary"
-        style={{ transform: "translate3d(-100px, -100px, 0) translate(-50%, -50%)" }}
-      />
-      <div 
-        ref={ringRef} 
-        className="fixed left-0 top-0 z-[9998] h-[36px] w-[36px] rounded-full border-[1.5px] border-primary/50"
-        style={{ transform: "translate3d(-100px, -100px, 0) translate(-50%, -50%)" }}
-      />
-    </div>
-  );
-}
-
 export function PortfolioPage() {
   useEffect(() => {
     if (window.location.hash) {
@@ -855,8 +801,7 @@ export function PortfolioPage() {
   }, []);
 
   return (
-    <main className="min-h-screen overflow-hidden bg-background text-foreground">
-      <CustomCursor />
+    <main className="min-h-screen overflow-hidden text-foreground">
       <HeroSection />
       <AboutSection />
       <ExperienceSection />
