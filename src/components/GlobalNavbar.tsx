@@ -15,7 +15,7 @@
  */
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useSpring, useTransform, useVelocity, useReducedMotion } from "framer-motion";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -45,6 +45,44 @@ const PAGE_LINKS: PageLink[] = [
 
 function scrollToId(id: string) {
   document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function ElasticNavIndicator({ activeRect }: { activeRect: { left: number; width: number; opacity: number } }) {
+  const prefersReducedMotion = useReducedMotion();
+  
+  const x = useSpring(activeRect.left, { 
+    stiffness: prefersReducedMotion ? 1000 : 400, 
+    damping: prefersReducedMotion ? 100 : 28, 
+    mass: 1 
+  });
+  const width = useSpring(activeRect.width, { 
+    stiffness: prefersReducedMotion ? 1000 : 400, 
+    damping: prefersReducedMotion ? 100 : 28, 
+    mass: 1 
+  });
+  
+  const xVelocity = useVelocity(x);
+  
+  const scaleX = useTransform(xVelocity, [-2000, 0, 2000], prefersReducedMotion ? [1, 1, 1] : [1.25, 1, 1.25]);
+  const scaleY = useTransform(xVelocity, [-2000, 0, 2000], prefersReducedMotion ? [1, 1, 1] : [0.85, 1, 0.85]);
+
+  useEffect(() => {
+    x.set(activeRect.left);
+    width.set(activeRect.width);
+  }, [activeRect, x, width]);
+
+  return (
+    <motion.div
+      className="absolute top-0 bottom-0 rounded-full bg-secondary/25 origin-center pointer-events-none"
+      style={{
+        left: x,
+        width: width,
+        scaleX,
+        scaleY,
+        opacity: activeRect.opacity
+      }}
+    />
+  );
 }
 
 // ─── Component ────────────────────────────────────────────────────────────────
@@ -88,6 +126,39 @@ export function GlobalNavbar() {
     }
     return location.pathname === link.path;
   };
+
+  const activeKey = useMemo(() => {
+    if (isHome) return activeScrollId;
+    const activePage = PAGE_LINKS.find(isPageLinkActive);
+    return activePage ? activePage.path : "";
+  }, [isHome, activeScrollId, location.pathname]);
+
+  const navRef = useRef<HTMLDivElement>(null);
+  const itemsRef = useRef<Map<string, HTMLElement>>(new Map());
+  const [activeRect, setActiveRect] = useState({ left: 0, width: 0, opacity: 0 });
+
+  useEffect(() => {
+    const update = () => {
+      const el = itemsRef.current.get(activeKey);
+      if (el && navRef.current) {
+        setActiveRect({
+          left: el.offsetLeft,
+          width: el.offsetWidth,
+          opacity: 1
+        });
+      } else {
+        setActiveRect(prev => ({ ...prev, opacity: 0 }));
+      }
+    };
+    
+    update();
+    
+    const observer = new ResizeObserver(() => {
+      requestAnimationFrame(update);
+    });
+    if (navRef.current) observer.observe(navRef.current);
+    return () => observer.disconnect();
+  }, [activeKey]);
 
   // ── Cross-route anchor navigation ───────────────────────────────────────
   const handleScrollItemClick = (item: ScrollItem) => {
@@ -151,7 +222,8 @@ export function GlobalNavbar() {
 
           {/* CENTER — pill nav (hidden on mobile, shown lg+) */}
           <div className="hidden lg:flex justify-self-center overflow-x-auto rounded-full border border-foreground/10 bg-card/75 p-1.5 shadow-[0_16px_45px_hsl(var(--background)/0.45)] backdrop-blur-xl">
-            <div className="flex min-w-max items-center gap-1.5">
+            <div className="relative flex min-w-max items-center gap-1.5" ref={navRef}>
+              <ElasticNavIndicator activeRect={activeRect} />
 
               {/* Homepage scroll-section links */}
               {SCROLL_ITEMS.map((item) => {
@@ -159,17 +231,13 @@ export function GlobalNavbar() {
                 return (
                   <button
                     key={item.id}
+                    ref={(el) => {
+                      if (el) itemsRef.current.set(item.id, el);
+                    }}
                     onClick={() => handleScrollItemClick(item)}
                     aria-current={active ? "page" : undefined}
                     className={`${pillBase} ${active ? "text-foreground" : "text-muted-foreground"}`}
                   >
-                    {active && (
-                      <motion.span
-                        layoutId="global-nav-active-pill"
-                        className="absolute inset-0 rounded-full bg-secondary/25"
-                        transition={{ type: "spring", stiffness: 380, damping: 34 }}
-                      />
-                    )}
                     <span className="relative z-[1]">{item.label}</span>
                   </button>
                 );
@@ -185,16 +253,12 @@ export function GlobalNavbar() {
                   <Link
                     key={link.path}
                     to={link.path}
+                    ref={(el) => {
+                      if (el) itemsRef.current.set(link.path, el);
+                    }}
                     aria-current={active ? "page" : undefined}
                     className={`${pillBase} ${active ? "text-foreground" : "text-muted-foreground"}`}
                   >
-                    {active && (
-                      <motion.span
-                        layoutId="global-nav-active-pill"
-                        className="absolute inset-0 rounded-full bg-secondary/25"
-                        transition={{ type: "spring", stiffness: 380, damping: 34 }}
-                      />
-                    )}
                     <span className="relative z-[1]">{link.label}</span>
                   </Link>
                 );
