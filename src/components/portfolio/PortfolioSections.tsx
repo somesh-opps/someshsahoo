@@ -4,7 +4,7 @@ import { ArrowRight, BookOpen, Brain, Code2, Cpu, Database, ExternalLink, Github
 import { Button } from "@/components/ui/button";
 import { SkillSphere } from "@/components/SkillSphere";
 import { Link } from "react-router-dom";
-import profileImage from "../../assets/profileimage.jpeg";
+import profileImage from "../../assets/profileimage.webp";
 import { projects as projectsData } from "../../lib/data/projects";
 import { workExperience, educationExperience } from "../../lib/data/experience";
 import { ProjectEditorialCard } from "./ProjectEditorialCard";
@@ -173,7 +173,7 @@ function HeroSection() {
               transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
             />
             <div className="relative h-[430px] w-[300px] overflow-hidden rounded-[165px_165px_120px_120px] shadow-[0_0_0_1px_hsl(var(--primary)/0.12),0_28px_72px_rgba(0,0,0,0.6),inset_0_0_50px_hsl(var(--primary)/0.1)]">
-              <img src={profileImage} alt="Somesh Kumar Sahoo" className="block h-full w-full object-cover object-[center_8%]" />
+              <img src={profileImage} alt="Somesh Kumar Sahoo" fetchPriority="high" className="block h-full w-full object-cover object-[center_8%]" />
               <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,hsl(var(--primary)/0.08)_0%,transparent_55%),linear-gradient(to_bottom,transparent_55%,hsl(var(--background)/0.6)_100%)]" />
               <div className="absolute bottom-0 left-0 right-0 z-10 px-[18px] pb-[18px] pt-[22px] text-center">
                 <div className="font-serif text-[16px] font-normal tracking-[0.08em] text-foreground">Somesh</div>
@@ -293,6 +293,7 @@ function AboutSection() {
           <img
             src={profileImage}
             alt="Somesh Kumar Sahoo"
+            loading="lazy"
             className="block aspect-[3/4] w-full rounded-[8px_8px_70px_8px] object-cover object-[center_10%] shadow-[0_40px_90px_rgba(0,0,0,0.55)]"
           />
 

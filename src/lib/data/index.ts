@@ -1,7 +1,7 @@
-import aegisImg from "../../assets/projects/AEGIS.png";
-import cropIntelImg from "../../assets/projects/CropIntel.png";
-import childSafetyImg from "../../assets/projects/Child_safety.png";
-import moneyMirrorImg from "../../assets/projects/moneymirror.png";
+import aegisImg from "../../assets/projects/AEGIS.webp";
+import cropIntelImg from "../../assets/projects/CropIntel.webp";
+import childSafetyImg from "../../assets/projects/Child_safety.webp";
+import moneyMirrorImg from "../../assets/projects/moneymirror.webp";
 
 import rawProjects from "../../data/projects.json";
 import rawExperience from "../../data/experience.json";
@@ -89,7 +89,7 @@ export interface Certification {
   verificationUrl?: string;
   /**
    * Primary asset: exact filename inside src/assets/certifications/
-   * e.g. "Google AI Essentials.pdf" or "CSS (Basic) Certificate.png"
+   * e.g. "Google AI Essentials.pdf" or "CSS (Basic) Certificate.webp"
    * Resolved at runtime via resolveCertificateAsset().
    */
   asset?: string;
@@ -194,10 +194,10 @@ export interface Achievement {
 }
 
 const projectImageMap: Record<string, string> = {
-  "AEGIS.png": aegisImg,
-  "CropIntel.png": cropIntelImg,
-  "Child_safety.png": childSafetyImg,
-  "moneymirror.png": moneyMirrorImg,
+  "AEGIS.webp": aegisImg,
+  "CropIntel.webp": cropIntelImg,
+  "Child_safety.webp": childSafetyImg,
+  "moneymirror.webp": moneyMirrorImg,
   "a-larm": aegisImg,
   "cropintel": cropIntelImg,
   "ai-child-safety": childSafetyImg,

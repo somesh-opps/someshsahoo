@@ -76,7 +76,7 @@ export function SocialLinks({ variant = "icon-only", type }: { variant?: "icon-o
         const Icon = iconMap[link.icon.toLowerCase()] || iconMap.default;
         return (
           <a key={link.id} href={link.url} target="_blank" rel="noreferrer" aria-label={`Visit my ${link.name}`} className="transition hover:text-primary focus:outline-none focus:text-primary">
-            <Icon className="h-4 w-4" />
+            <Icon className="h-4 w-4" aria-hidden="true" />
           </a>
         );
       })}

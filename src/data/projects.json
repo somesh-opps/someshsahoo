@@ -40,7 +40,7 @@
       "C++", "IOT", "Voice Assistant", "MongoDB Atlas",
       "Gemini AI", "Qwen2.5", "Uvicorn"
     ],
-    "image": "AEGIS.png",
+    "image": "AEGIS.webp",
     "gallery": [],
     "github": "https://github.com/somesh-opps/AEGIS-Guardian",
     "demo": "",
@@ -92,7 +92,7 @@
       "Flutter", "Flask/FastAPI", "MongoDB Atlas","Firebase Authentication",
       "Llama 3.2 Vision", "Gemini AI", "Ollama", "ESP32", "BLE"
     ],
-    "image": "CropIntel.png",
+    "image": "CropIntel.webp",
     "gallery": [],
     "github": "https://github.com/somesh-opps/CropIntel",
     "demo": "",
@@ -148,7 +148,7 @@
       "Retina Face", "FaceNet",
       "OpenCV", "MongoDB Atlas", "WhatsApp alerts", "PySerial"
     ],
-    "image": "Child_safety.png",
+    "image": "Child_safety.webp",
     "gallery": [],
     "github": "https://github.com/somesh-opps/aibasedchildsafetysystem",
     "demo": "",
@@ -305,7 +305,7 @@
     "Computer Vision",
     "Voice Input"
   ],
-  "image": "Symtomate.png",
+  "image": "Symtomate.webp",
   "gallery": [],
   "github": "https://github.com/somesh-opps/Symtomate",
   "demo": "https://symtomate.vercel.app",
@@ -398,7 +398,7 @@
     "MQ-2",
     "Servo Motor"
   ],
-  "image": "SmartPark.png",
+  "image": "SmartPark.webp",
   "gallery": [],
   "github": "https://github.com/somesh-opps/SmartPark",
   "demo": "",
@@ -433,7 +433,7 @@
     "technologies": [
       "React", "TypeScript", "Python", "FastAPI", "MongoDB", "AI", "Gemini", "Grok"
     ],
-    "image": "moneymirror.png",
+    "image": "moneymirror.webp",
     "gallery": [],
     "github": "https://github.com/somesh-opps/MoneyMirrorAI",
     "demo": "https://money-mirror-ai.vercel.app",

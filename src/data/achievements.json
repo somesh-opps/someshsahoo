@@ -11,10 +11,10 @@
     "event": "HexaFalls 2",
     "result": "Winner",
     "images": [
-      "Hexafalls2.jpg"
+      "Hexafalls2.webp"
     ],
     "certificates": [
-      "Hexafalls.jpg"
+      "Hexafalls.webp"
     ],
     "description": "Won the 36-hour HexaFalls 2 hackathon at JIS University, building and presenting AEGIS Mission Control as a functional hardware-integrated emergency response prototype.",
     "role": "Team Lead · Full-Stack Developer",
@@ -79,7 +79,7 @@
     "result": "Winner · 1st Place",
     "images": [],
     "certificates": [
-      "Innovation Battle.jpg"
+      "Innovation Battle.webp"
     ],
     "description": "Won first place in the Innovation Battle Project Competition at UEM Kolkata, where technical projects were presented for evaluation.",
     "role": "Team Lead · Full-Stack Developer",
@@ -278,7 +278,7 @@
     "result": "Finalist",
     "images": [],
     "certificates": [
-      "Pivot Point.png"
+      "Pivot Point.webp"
     ],
     "description": "Built and presented a functional software project during the Codexify hackathon at Urekon, UEM Kolkata.",
     "role": "Team Lead · Full-Stack Developer",
@@ -384,7 +384,7 @@
     "images": [],
     "certificates": [
       "Ignite India.pdf",
-      "Ignite India.jpg"
+      "Ignite India.webp"
     ],
     "description": "Completed Ignite India at the University of Engineering & Management, Kolkata, gaining hands-on entrepreneurial skills through coursework, assessments, and a MycoZen-based activity.",
     "role": "Participant",
@@ -414,7 +414,7 @@
     "images": [],
     "certificates": [
       "Ignite Bootcamp.pdf",
-      "Ignite Bootcamp.jpg"
+      "Ignite Bootcamp.webp"
     ],
     "description": "Successfully participated in the Ignite Bootcamp — Idea to Plan, gaining skills in ideation, prototyping, business modeling, and financial planning.",
     "role": "Participant",
@@ -475,7 +475,7 @@
     "result": "Participant",
     "images": [],
     "certificates": [
-      "Coading Ninja.jpg"
+      "Coading Ninja.webp"
     ],
     "description": "Participated in Coding Ninja, an online coding competition held on 19 October 2025.",
     "role": "Participant",
@@ -503,7 +503,7 @@
     "result": "Participant",
     "images": [],
     "certificates": [
-      "Hack Snippet 3.0.png"
+      "Hack Snippet 3.0.webp"
     ],
     "description": "Participated in the HackSnippet 3.0 hackathon held at UEM Kolkata on 8 February 2025.",
     "role": "Participant",
@@ -531,7 +531,7 @@
     "result": "Participant",
     "images": [],
     "certificates": [
-      "MystiCanvas.png"
+      "MystiCanvas.webp"
     ],
     "description": "Participated in MystiCanvas, an online flyer-making competition held on 24 September 2025.",
     "role": "Participant",
@@ -560,7 +560,7 @@
     "images": [],
     "certificates": [
       "Script Grid.pdf",
-      "script grid 2.0.png"
+      "script grid 2.0.webp"
     ],
     "description": "Participated in the Script Grid coding contest under DriveBlaze 2025, hosted by the GeeksforGeeks Student Chapter at UEM Kolkata.",
     "role": "Participant",

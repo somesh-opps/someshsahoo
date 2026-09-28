@@ -87,12 +87,17 @@ export function SkillSphere({ skills }: { skills: SkillNode[] }) {
       ctx.strokeStyle = `hsla(264, 80%, 60%, ${0.18 * p})`;
       ctx.lineWidth = 0.8;
 
+      const isMobile = W < 768;
+      const latCount = isMobile ? 8 : 14;
+      const lonCount = isMobile ? 10 : 18;
+      const segments = isMobile ? 36 : 72;
+
       // Latitude lines (more lines = denser grid)
-      for (let i = 0; i <= 14; i++) {
-        const phi = (Math.PI * i) / 14;
+      for (let i = 0; i <= latCount; i++) {
+        const phi = (Math.PI * i) / latCount;
         ctx.beginPath();
-        for (let j = 0; j <= 72; j++) {
-          const theta = (2 * Math.PI * j) / 72;
+        for (let j = 0; j <= segments; j++) {
+          const theta = (2 * Math.PI * j) / segments;
           const [px, py] = rot3(Math.sin(phi) * Math.cos(theta), Math.cos(phi), Math.sin(phi) * Math.sin(theta), rx, ry);
           j === 0 ? ctx.moveTo(cx + px * R, cy + py * R) : ctx.lineTo(cx + px * R, cy + py * R);
         }
@@ -100,11 +105,11 @@ export function SkillSphere({ skills }: { skills: SkillNode[] }) {
       }
 
       // Longitude lines (more lines = denser grid)
-      for (let i = 0; i < 18; i++) {
-        const theta = (2 * Math.PI * i) / 18;
+      for (let i = 0; i < lonCount; i++) {
+        const theta = (2 * Math.PI * i) / lonCount;
         ctx.beginPath();
-        for (let j = 0; j <= 72; j++) {
-          const phi = (Math.PI * j) / 72;
+        for (let j = 0; j <= segments; j++) {
+          const phi = (Math.PI * j) / segments;
           const [px, py] = rot3(Math.sin(phi) * Math.cos(theta), Math.cos(phi), Math.sin(phi) * Math.sin(theta), rx, ry);
           j === 0 ? ctx.moveTo(cx + px * R, cy + py * R) : ctx.lineTo(cx + px * R, cy + py * R);
         }
@@ -234,7 +239,7 @@ export function SkillSphere({ skills }: { skills: SkillNode[] }) {
             >
               {Icon ? (
                 // @ts-ignore
-                <Icon className="h-7 w-7" color={skill.color} />
+                <Icon className="h-7 w-7" color={skill.color} aria-label={skill.name} role="img" />
               ) : (
                 <span className="text-xl font-black" style={skill.color ? { color: skill.color } : {}}>{skill.mark}</span>
               )}

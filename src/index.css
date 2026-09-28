@@ -144,6 +144,17 @@ All colors MUST be HSL.
   }
 }
 
+/* Mobile Performance Mode */
+@media (max-width: 768px) {
+  .blob-anim {
+    animation: none !important;
+    display: none !important;
+  }
+  .animate-shine, .animate-pulse-glow, .animate-float {
+    animation: none !important;
+  }
+}
+
 @layer utilities {
   .glass-panel {
     background: hsl(var(--glass));

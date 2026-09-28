@@ -516,7 +516,7 @@
     "role": "",
     "credentialId": "",
     "verificationUrl": "",
-    "asset": "CSS (Basic) Certificate.png",
+    "asset": "CSS (Basic) Certificate.webp",
     "links": {
       "event": "",
       "organization": ""
@@ -537,7 +537,7 @@
     "role": "",
     "credentialId": "",
     "verificationUrl": "",
-    "asset": "JavaScript (Basic) Certificate.png",
+    "asset": "JavaScript (Basic) Certificate.webp",
     "links": {
       "event": "",
       "organization": ""
@@ -558,7 +558,7 @@
     "role": "",
     "credentialId": "",
     "verificationUrl": "",
-    "asset": "JavaScript (Intermediate) Certificate.png",
+    "asset": "JavaScript (Intermediate) Certificate.webp",
     "links": {
       "event": "",
       "organization": ""
@@ -579,7 +579,7 @@
     "role": "",
     "credentialId": "",
     "verificationUrl": "",
-    "asset": "Python (Basic) Certificate.png",
+    "asset": "Python (Basic) Certificate.webp",
     "links": {
       "event": "",
       "organization": ""
