@@ -1,0 +1,127 @@
+{
+  "name": "Somesh Kumar Sahoo",
+  "contact": {
+    "phone": "+91 9614175335",
+    "email": "someshkumarsahoo28@gmail.com",
+    "location": "Kolkata, West Bengal, India",
+    "linkedin": "linkedin.com/in/someshkumarsahoo",
+    "github": "github.com/somesh-opps"
+  },
+  "summary": "Computer Science and Technology undergraduate specializing in Artificial Intelligence, Machine Learning, Computer Vision, IoT, and Edge AI. Experienced in Python, deep learning, computer vision, backend development, and embedded systems, with research and project experience in intelligent agriculture, space-weather analytics, biometric security, and anomaly detection.",
+  "skills": {
+    "Languages": "Python, C, Java, JavaScript, Dart",
+    "AI/ML": "Machine Learning, Deep Learning, Computer Vision, TensorFlow, PyTorch, Keras, Scikit-learn, DeepFace, FaceNet",
+    "Data & Scientific Computing": "NumPy, Pandas, SciPy",
+    "Frameworks": "Flutter, React.js, FastAPI, Flask, REST API",
+    "Cloud & Databases": "AWS, Google Cloud, MongoDB, Firebase",
+    "IoT & Embedded": "ESP32, Raspberry Pi, Arduino, BLE, MQTT, WebSockets",
+    "Tools": "Git, GitHub, Docker, Linux, VS Code, Google Colab, Android Studio, Ollama"
+  },
+  "experience": [
+    {
+      "title": "Research Intern",
+      "date": "Dec 2025 – Jan 2026",
+      "company": "IEDC Lab - Dept. of CST/CSIT/CSE(CS) & CSE(NW), UEM Kolkata",
+      "location": "Kolkata, WB",
+      "points": [
+        "Designed and prototyped a BLE multi-beacon spatial quorum system using ESP32 to eliminate proxy attendance, achieving verified presence detection within a 2-metre accuracy radius",
+        "Investigated multi-beacon spatial quorum and Raspberry Pi-based architectures to prevent proxy attendance",
+        "Studied facial recognition and liveness detection for reliable identity verification"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Tamper-Resistant Smart Attendance System using BLE & Facial Biometrics",
+      "date": "Nov 2025 –Aug 2026",
+      "points": [
+        "Developed a tamper-resistant BLE + facial biometrics attendance system achieving 96% recognition accuracy across a 200+ student deployment environment",
+        "Implemented multi-beacon spatial verification using ESP32 and Raspberry Pi",
+        "Integrated facial recognition and liveness detection for secure identity verification"
+      ],
+      "tools": "Flutter, Python, FastAPI, MongoDB, Raspberry Pi, ESP32, DeepFace, FaceNet, TensorFlow/Keras, OpenCV, MQTT, WebSockets, Arduino/C++"
+    },
+    {
+      "name": "AI-Powered Smart Farming Assistant — CropIntel",
+      "date": "Feb 2026 – Present",
+      "link": "GitHub",
+      "points": [
+        "Developed an AI-powered smart farming assistant for crop disease detection and agricultural guidance",
+        "Integrated Llama 3.2 Vision and Gemini AI for image-based diagnosis and intelligent farming chat",
+        "Enabled multilingual support for 10+ Indian regional languages, expanding potential user reach to 500M+ non-English speakers",
+        "Built a Flutter mobile application with Flask/FastAPI backend and MongoDB Atlas"
+      ],
+      "tools": "Flutter, Python, Flask, FastAPI, MongoDB Atlas, Ollama, Llama 3.2 Vision, Gemini 2.0 Flash, ESP32, BLE"
+    },
+    {
+      "name": "A-LARM — Aditya-L1 Space-Weather Intelligence & Early-Warning System",
+      "date": "Aug 2026 – Present",
+      "link": "GitHub",
+      "points": [
+        "Developed an AI-powered space-weather monitoring system using Aditya-L1 SWIS data",
+        "Implemented Isolation Forest anomaly detection on 12 months of Aditya-L1 SWIS satellite data, flagging disturbances with <5% false positive rate",
+        "Built a FastAPI-based backend with AI-powered insights and MongoDB integration"
+      ],
+      "tools": "Python, FastAPI, MongoDB Atlas, Scikit-learn, NumPy, Pandas, SciPy, CDFLib, Groq API, Llama 3, Pydantic, Uvicorn"
+    },
+    {
+      "name": "AI-Based Child Safety System",
+      "date": "July 2025 – Present",
+      "link": "GitHub",
+      "points": [
+        "Developed an AI-powered child safety system using RFID and facial recognition",
+        "Implemented secure child and guardian verification using OpenCV",
+        "Integrated Arduino, Google Sheets, and WhatsApp alerts for real-time monitoring"
+      ],
+      "tools": "Python, OpenCV, Arduino UNO R3, RFID (MFRC522), Google Sheets API, PySerial"
+    }
+  ],
+  "education": [
+    {
+      "institution": "Institute of Engineering and Management",
+      "location": "Kolkata, WB",
+      "degree": "Bachelor of Technology (B.Tech) – Computer Science and Technology",
+      "date": "July 2024 – July 2028",
+      "details": [
+        "Currently in 3rd year",
+        "Current CGPA: 8.31"
+      ]
+    },
+    {
+      "institution": "Contai Town R.C. Vidyapith, WBCHSE",
+      "location": "Contai, WB",
+      "degree": "Higher Secondary Education (Class XII) – Science Stream",
+      "date": "Feb 2024",
+      "details": [
+        "Score: 75.33%"
+      ]
+    },
+    {
+      "institution": "Contai Town R.C. Vidyapith, WBBSE",
+      "location": "Contai, WB",
+      "degree": "Secondary Education (Class X)",
+      "date": "Feb 2022",
+      "details": [
+        "Score: 94.14%"
+      ]
+    }
+  ],
+  "achievements": [
+    "Winner – HexaFalls 2, 36-Hour Hackathon, JIS University, 2026",
+    "Winner – Codexify, 8-Hour Hackathon, Urekon, UEM Kolkata, 2026",
+    "Winner – Innovation Battle Project Competition, Dept. of CST/CSIT/CSE(CS) & CSE(NW), UEM Kolkata, 2025"
+  ],
+  "certifications": [
+    "Advanced System Security Topics - University of Colorado, Coursera, Nov 2025",
+    "Introduction to Information Technology and AWS Cloud - Amazon Web Services, Coursera, Oct 2025",
+    "Introduction to Security Principles in Cloud Computing - Google Cloud Security, Coursera , Oct 2025",
+    "Cyber Security Fundamentals - University of London, Coursera, Oct 2025",
+    "Google AI Essentials - Google, Coursera, Dec 2024",
+    "Information Theory - The Chinese University of Hong Kong , Coursera, Mar 2026"
+  ],
+  "languages": [
+    "English [Fluent]",
+    "Hindi [Fluent]",
+    "Bengali [Native]"
+  ]
+}

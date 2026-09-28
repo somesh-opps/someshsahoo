@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { useEffect } from "react";
 import { Briefcase, GraduationCap } from "lucide-react";
-import { experience } from "../data/experience";
+import { experience } from "../lib/data/experience";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },

@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { projects, Project } from "../data";
+import { projects, Project } from "../lib/data";
 import { ProjectEditorialCard } from "../components/portfolio/ProjectEditorialCard";
 import { ProjectModal } from "../components/ProjectModal";
 

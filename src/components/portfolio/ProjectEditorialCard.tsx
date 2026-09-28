@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Github, ExternalLink } from "lucide-react";
-import { Project } from "@/data";
+import { Project } from "@/lib/data";
 
 export interface ProjectEditorialCardProps {
   project: Project;

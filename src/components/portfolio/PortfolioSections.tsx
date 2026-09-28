@@ -5,11 +5,11 @@ import { Button } from "@/components/ui/button";
 import { SkillSphere } from "@/components/SkillSphere";
 import { Link } from "react-router-dom";
 import profileImage from "../../assets/profileimage.jpeg";
-import { projects as projectsData } from "../../data/projects";
-import { workExperience, educationExperience } from "../../data/experience";
+import { projects as projectsData } from "../../lib/data/projects";
+import { workExperience, educationExperience } from "../../lib/data/experience";
 import { ProjectEditorialCard } from "./ProjectEditorialCard";
 import { ProjectModal } from "../ProjectModal";
-import { Project } from "../../data";
+import { Project } from "../../lib/data";
 import { SocialLinks } from "@/components/SocialLinks";
 import { SiJavascript, SiTypescript, SiReact, SiVite, SiTailwindcss, SiFlutter, SiPython, SiMongodb, SiGit, SiDocker, SiLinux, SiVercel, SiRaspberrypi, SiEspressif, SiOllama, SiFigma, SiDart, SiGooglecloud, SiArduino, SiPytorch, SiFirebase, SiFastapi, SiOpencv } from "react-icons/si";
 import { FaJava, FaAws, FaBrain, FaDatabase } from "react-icons/fa6";
@@ -142,7 +142,7 @@ function HeroSection() {
               <div className="mt-2 text-[11px] uppercase tracking-[0.14em] text-muted-foreground">Projects</div>
             </div>
             <div className="text-right">
-              <div className="font-serif text-[38px] leading-none text-foreground">15<span className="text-[18px] text-primary">+</span></div>
+              <div className="font-serif text-[38px] leading-none text-foreground">20<span className="text-[18px] text-primary">+</span></div>
               <div className="mt-2 text-[11px] uppercase tracking-[0.14em] text-muted-foreground">Hackathons</div>
             </div>
             <div className="text-right">

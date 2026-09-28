@@ -1,13 +1,13 @@
-import aegisImg from "../assets/projects/AEGIS.png";
-import cropIntelImg from "../assets/projects/CropIntel.png";
-import childSafetyImg from "../assets/projects/Child_safety.png";
-import moneyMirrorImg from "../assets/projects/moneymirror.png";
+import aegisImg from "../../assets/projects/AEGIS.png";
+import cropIntelImg from "../../assets/projects/CropIntel.png";
+import childSafetyImg from "../../assets/projects/Child_safety.png";
+import moneyMirrorImg from "../../assets/projects/moneymirror.png";
 
-import rawProjects from "./projects.json";
-import rawExperience from "./experience.json";
-import rawEducation from "./education.json";
-import rawCertifications from "./certifications.json";
-import rawAchievements from "./achievements.json";
+import rawProjects from "../../data/projects.json";
+import rawExperience from "../../data/experience.json";
+import rawEducation from "../../data/education.json";
+import rawCertifications from "../../data/certifications.json";
+import rawAchievements from "../../data/achievements.json";
 
 export interface ProjectTechGroup {
   category: string;

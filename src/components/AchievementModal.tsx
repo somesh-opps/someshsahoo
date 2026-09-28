@@ -4,7 +4,7 @@ import { X, Github, ExternalLink, Video, Globe, Calendar, Download, FileText, Im
 import { Document, Page, pdfjs } from "react-pdf";
 import "react-pdf/dist/Page/AnnotationLayer.css";
 import "react-pdf/dist/Page/TextLayer.css";
-import { Achievement } from "@/data";
+import { Achievement } from "@/lib/data";
 import { AchievementGallery, resolveAchievementAsset } from "./AchievementCollage";
 
 // Guard: pdfjs worker is already set by AchievementCollage when both are loaded.

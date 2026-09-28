@@ -7,7 +7,7 @@ import { Send, MessageSquare, Loader2, Link2, Github, Linkedin, Briefcase } from
 import { Button } from "@/components/ui/button";
 import { getApprovedEntries, submitGuestbookEntry } from "../services/guestbook";
 import { isSupabaseConfigured } from "../lib/supabase";
-import { GuestbookEntry } from "../data/guestbookTypes";
+import { GuestbookEntry } from "../lib/data/guestbookTypes";
 import { toast } from "sonner";
 
 const fadeUp = {
@@ -107,40 +107,40 @@ export default function Guestbook() {
           <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr]">
             
             <div className="space-y-8">
-               <div className="bg-card/40 border border-foreground/10 rounded-2xl p-8 backdrop-blur-sm">
-                 <h2 className="text-2xl font-bold mb-4 flex items-center gap-2"><MessageSquare className="h-5 w-5 text-primary"/> Sign the Guestbook</h2>
-                 <p className="text-muted-foreground mb-6 leading-relaxed">
-                   Thank you for visiting my portfolio! Feel free to leave a trace of your visit. It could be feedback on my work, a potential collaboration, or just a friendly hello.
-                 </p>
-                 <div className="flex items-center gap-4 text-sm font-medium text-foreground/80">
-                   <div className="px-4 py-2 bg-primary/10 rounded-full text-primary">
-                     {entries.length} Approved {entries.length === 1 ? 'Note' : 'Notes'}
-                   </div>
-                 </div>
-               </div>
+              <div className="bg-card/40 border border-foreground/10 rounded-2xl p-8 backdrop-blur-sm">
+                <h2 className="text-2xl font-bold mb-4 flex items-center gap-2"><MessageSquare className="h-5 w-5 text-primary"/> Sign the Guestbook</h2>
+                <p className="text-muted-foreground mb-6 leading-relaxed">
+                  Thank you for visiting my portfolio! Feel free to leave a trace of your visit. It could be feedback on my work, a potential collaboration, or just a friendly hello.
+                </p>
+                <div className="flex items-center gap-4 text-sm font-medium text-foreground/80">
+                  <div className="px-4 py-2 bg-primary/10 rounded-full text-primary">
+                    {entries.length} Approved {entries.length === 1 ? 'Note' : 'Notes'}
+                  </div>
+                </div>
+              </div>
 
-               <div className="space-y-6">
-                 {isLoading ? (
-                   <div className="flex justify-center p-8"><Loader2 className="h-6 w-6 animate-spin text-primary" /></div>
-                 ) : entries.length > 0 ? (
-                   entries.map(entry => (
-                     <motion.div key={entry.id} className="bg-card/20 border border-foreground/5 rounded-xl p-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-                       <p className="text-foreground/90 leading-relaxed italic">"{entry.message}"</p>
-                       <div className="mt-4 flex items-center justify-between">
-                         <div>
-                           <p className="font-semibold text-sm">{entry.name}</p>
-                           {entry.role && <p className="text-xs text-muted-foreground flex items-center gap-1 mt-0.5"><Briefcase className="h-3 w-3"/> {entry.role}</p>}
-                         </div>
-                         <div className="flex items-center gap-2">
-                            {entry.website && <a href={entry.website} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary"><Link2 className="h-4 w-4"/></a>}
-                            {entry.github && <a href={entry.github} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary"><Github className="h-4 w-4"/></a>}
-                            {entry.linkedin && <a href={entry.linkedin} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary"><Linkedin className="h-4 w-4"/></a>}
-                         </div>
-                       </div>
-                     </motion.div>
-                   ))
-                                   ) : !isSupabaseConfigured ? (
-                    <div className="text-center p-8 text-muted-foreground text-sm border border-dashed border-foreground/10 rounded-xl">
+              <div className="space-y-6">
+                {isLoading ? (
+                  <div className="flex justify-center p-8"><Loader2 className="h-6 w-6 animate-spin text-primary" /></div>
+                ) : entries.length > 0 ? (
+                  entries.map(entry => (
+                    <motion.div key={entry.id} className="bg-card/20 border border-foreground/5 rounded-xl p-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+                      <p className="text-foreground/90 leading-relaxed italic">"{entry.message}"</p>
+                      <div className="mt-4 flex items-center justify-between">
+                        <div>
+                          <p className="font-semibold text-sm">{entry.name}</p>
+                          {entry.role && <p className="text-xs text-muted-foreground flex items-center gap-1 mt-0.5"><Briefcase className="h-3 w-3"/> {entry.role}</p>}
+                        </div>
+                        <div className="flex items-center gap-2">
+                          {entry.website && <a href={entry.website} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary"><Link2 className="h-4 w-4"/></a>}
+                          {entry.github && <a href={entry.github} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary"><Github className="h-4 w-4"/></a>}
+                          {entry.linkedin && <a href={entry.linkedin} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary"><Linkedin className="h-4 w-4"/></a>}
+                        </div>
+                      </div>
+                    </motion.div>
+                  ))
+                ) : !isSupabaseConfigured ? (
+                  <div className="text-center p-8 text-muted-foreground text-sm border border-dashed border-foreground/10 rounded-xl">
                       Guestbook is getting connected. Messages will appear here soon.
                     </div>
                   ) : (
@@ -148,7 +148,7 @@ export default function Guestbook() {
                       No notes yet. Be the first to say hi!
                     </div>
                   )}
-               </div>
+              </div>
             </div>
 
             <div>

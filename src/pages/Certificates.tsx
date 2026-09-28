@@ -30,8 +30,8 @@ import { Document, Page, pdfjs } from "react-pdf";
 import "react-pdf/dist/Page/AnnotationLayer.css";
 import "react-pdf/dist/Page/TextLayer.css";
 
-import { certificates } from "../data/certificates";
-import type { Certification } from "../data/index";
+import { certificates } from "../lib/data/certificates";
+import type { Certification } from "../lib/data/index";
 import { resolveCertificateAsset } from "@/lib/certificateAssets";
 import type { CertAsset } from "@/lib/certificateAssets";
 import { Button } from "@/components/ui/button";

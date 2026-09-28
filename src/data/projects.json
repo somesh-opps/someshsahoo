@@ -2,7 +2,7 @@
   {
     "slug": "AEGIS",
     "title": "AEGIS Mission Control",
-    "category": "AI / Disaster Management",
+    "category": "Disaster Management",
     "year": "2026",
     "order": 1,
     "featured": true,
@@ -49,7 +49,7 @@
   {
     "slug": "cropintel",
     "title": "CropIntel : Farmers Friend",
-    "category": "AI / Smart Farming",
+    "category": "Smart Farming",
     "year": "2026",
     "order": 2,
     "featured": true,
@@ -164,7 +164,6 @@
   "shortDescription": "AI-powered Aditya-L1 space-weather intelligence pipeline that transforms SWIS scientific telemetry into explainable anomaly and early-warning insights.",
   "description": "A-LARM is an end-to-end space-weather intelligence system built around Aditya-L1 SWIS observations. It processes native CDF telemetry, extracts scientific plasma and energy-flux features, applies statistical and machine-learning anomaly detection, characterizes candidate disturbance events, and exposes structured intelligence through a FastAPI backend for Mission Control and Analytics interfaces.",
   "role":"AI/ML & Backend Developer",
-
   "contributions": [
     "Implemented Isolation Forest-based multivariate anomaly detection",
     "Developed candidate event grouping and event characterization logic",
@@ -208,57 +207,34 @@
     "Converted anomaly streams into structured candidate disturbance events",
     "Built an API-first backend architecture for telemetry, alerts, replay, and intelligence services"
   ],
-
   "technologies": [
-    "Python",
-    "NumPy",
-    "Pandas",
     "SciPy",
     "CDFLib",
-    "Scikit-learn",
     "Isolation Forest",
-    "FastAPI",
     "Asyncio",
     "Pydantic",
     "Uvicorn",
-    "MongoDB Atlas",
-    "Motor",
-    "Groq API",
     "Llama 3 70B",
     "CDF",
     "Feature Engineering",
     "Time-Series Analysis"
   ],
-
   "image": "",
-
   "gallery": [],
-
   "github": "https://github.com/somesh-opps/a-larm",
-
   "demo": "https://a-larm.vercel.app",
-
   "video": ""
 },
 {
   "slug": "Symtomate",
-
   "title": "Symtomate",
-
   "category": "AI / Healthcare",
-
   "year": "2026",
-
   "order": 5,
-
   "featured": true,
-
   "shortDescription": "Private AI-powered health companion for symptom understanding, image triage, and care guidance.",
-
   "description": "Symtomate is a private, AI-powered health companion designed to help users understand their symptoms and know when to seek care. It accepts symptom descriptions through text and voice, supports image-based triage for conditions such as wounds or rashes, stores conversation history, and provides structured guidance using locally running AI models through Ollama. The system includes a Python backend, Flutter mobile application, and web application with MongoDB Atlas integration.",
-
   "role": "AI / Full-Stack Developer",
-
   "contributions": [
     "AI Health Assistant: Integrated locally running AI models through Ollama to provide structured symptom guidance and health-related responses.",
     "Symptom & Image Triage: Built the application flow for text-based symptom descriptions and image-based analysis of wounds or rashes.",
@@ -266,11 +242,8 @@
     "Backend Integration: Connected the frontend applications with the Python backend and AI microservice for processing requests.",
     "Data & Authentication: Integrated MongoDB Atlas for application data and implemented email OTP-based account functionality."
   ],
-
   "problem": "People often struggle to understand whether their symptoms require urgent medical attention, routine care, or simple monitoring. Access to initial health guidance can also be limited by platform availability and privacy concerns around sending sensitive health information to external services.",
-
   "solution": "Symtomate provides a private health companion that lets users describe symptoms naturally and receive structured guidance about possible interpretations, next steps, and situations that warrant professional care. AI processing runs locally through Ollama, while the application combines text, voice, and image-based interactions with account and conversation-history features.",
-
   "features": [
     "Symptom chat with structured health guidance",
     "Image triage for wounds and rashes",
@@ -280,7 +253,6 @@
     "Local AI processing through Ollama",
     "Cross-platform support for Android, iOS, Windows, macOS, and Web"
   ],
-
   "techStack": [
     {
       "category": "AI/ML",
@@ -313,7 +285,6 @@
       ]
     }
   ],
-
   "results": [
     "Private local AI processing for health-related conversations",
     "Multimodal interaction through text, voice, and images",
@@ -321,7 +292,6 @@
     "Cross-platform application support",
     "Integrated backend, AI service, mobile, and web architecture"
   ],
-
   "technologies": [
     "Python",
     "Flask",
@@ -335,36 +305,22 @@
     "Computer Vision",
     "Voice Input"
   ],
-
   "image": "Symtomate.png",
-
   "gallery": [],
-
   "github": "https://github.com/somesh-opps/Symtomate",
-
   "demo": "https://symtomate.vercel.app",
-
   "video": ""
 },
 {
   "slug": "SmartPark",
-
   "title": "SmartPark",
-
   "category": "IoT / Smart Parking",
-
   "year": "2026",
-
   "order": 6,
-
   "featured": true,
-
   "shortDescription": "Real-time smart parking system connecting IoT sensors, cloud data, and a live mobile dashboard.",
-
   "description": "SmartPark is an end-to-end smart parking system designed for real-time parking visibility. ESP32-powered sensor nodes monitor parking slots using ultrasonic distance sensors and IR-based gate detection, while Firebase Realtime Database synchronizes live telemetry. A lightweight FastAPI backend exposes REST APIs, and a Flutter application displays real-time slot availability, occupancy status, and parking statistics.",
-
-  "role": "IoT & Full-Stack Developer",
-
+  "role": "Flutter and Backend Development",
   "contributions": [
     "IoT Sensor System: Integrated ESP32-based parking slot monitoring using ultrasonic distance sensors and IR gate detection.",
     "Backend Development: Built the FastAPI backend to read Firebase Realtime Database data and expose REST endpoints for parking and sensor information.",
@@ -372,11 +328,8 @@
     "Safety Monitoring: Integrated DHT11 temperature and MQ-2 gas sensors for environmental and parking-area safety monitoring.",
     "System Integration: Connected the hardware, Firebase cloud layer, FastAPI API layer, and Flutter application into a unified real-time parking system."
   ],
-
   "problem": "Drivers often have limited visibility into parking availability before entering a parking area. Traditional parking systems may not provide real-time information about occupied and available slots, resulting in unnecessary searching and inefficient parking management.",
-
   "solution": "SmartPark connects physical parking sensors with a cloud-backed data pipeline and mobile dashboard. ESP32 nodes collect parking and environmental data, Firebase Realtime Database synchronizes the telemetry, FastAPI exposes structured REST endpoints, and the Flutter application presents current parking availability and occupancy information to users.",
-
   "features": [
     "Real-time parking slot occupancy monitoring",
     "ESP32-based wireless sensor nodes",
@@ -460,7 +413,7 @@
     "featured": true,
     "shortDescription": "Upload Your Transactions → Understand Your Future in Under 60 Seconds",
     "description": "AI-driven personal finance app that parses transaction logs and forecasts financial trajectories using LLMs and intelligent data analytics.",
-    "role": "",
+    "role": "Full-Stack Developer",
     "contributions": [],
     "problem": "Personal finance tracking tools are often passive, retrospective, and tedious to populate manually, leaving users without actionable predictive insights.",
     "solution": "MoneyMirror AI instantly processes transaction uploads, applies LLM pattern recognition to analyze spending habits, and generates predictive future trajectory models in under 60 seconds.",
@@ -482,8 +435,8 @@
     ],
     "image": "moneymirror.png",
     "gallery": [],
-    "github": "",
-    "demo": "",
+    "github": "https://github.com/somesh-opps/MoneyMirrorAI",
+    "demo": "https://money-mirror-ai.vercel.app",
     "video": ""
   }
 ]

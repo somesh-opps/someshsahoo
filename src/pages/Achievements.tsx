@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { achievements } from "../data";
-import { Achievement, AchievementType } from "../data";
+import { achievements } from "../lib/data";
+import { Achievement, AchievementType } from "../lib/data";
 import { AchievementCollage } from "../components/AchievementCollage";
 import { AchievementModal } from "../components/AchievementModal";
 

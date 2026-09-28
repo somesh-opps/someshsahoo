@@ -1,5 +1,5 @@
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
-import { GuestbookEntry } from '../data/guestbookTypes';
+import { GuestbookEntry } from '../lib/data/guestbookTypes';
 
 export async function getApprovedEntries(): Promise<GuestbookEntry[]> {
   if (!isSupabaseConfigured || !supabase) {

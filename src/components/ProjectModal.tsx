@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Github, ExternalLink, Video } from "lucide-react";
-import { Project } from "@/data";
+import { Project } from "@/lib/data";
 
 export interface ProjectModalProps {
   project: Project | null;
